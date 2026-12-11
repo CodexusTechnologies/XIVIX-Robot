@@ -1,0 +1,314 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+
+WorldInfo {
+  lineScale 1
+}
+Viewpoint {
+  orientation 0.14654127148935778 0.656861175483671 -0.7396344042109538 0.7234194554881328
+  position -3.849188730474964 2.7336897514479235 3.9828300014540536
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  translation 1.71 0 0
+  floorSize 5 5
+}
+Robot {
+  translation 0 0 0.69
+  children [
+    DEF joint_1 HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor 0.05 0 0.6
+        minStop -1.5708
+      }
+      device [
+        RotationalMotor {
+          name "RotationalMotor_1"
+          maxTorque 0.18
+        }
+      ]
+      endPoint Solid {
+        translation -8.326672684688674e-17 0 -1.7763568394002505e-15
+        rotation 0 1 0 0
+        children [
+          DEF horn_2 Solid {
+            children [
+              DEF horn_2 Shape {
+                appearance PBRAppearance {
+                  roughness 1
+                  metalness 0
+                }
+                geometry Mesh {
+                  url [
+                    "../meshes/horn_2.stl"
+                  ]
+                }
+              }
+            ]
+            name "solid(2)"
+            boundingObject USE horn_2
+            physics Physics {
+              density -1
+              mass 0.002
+            }
+          }
+          DEF servo_2 Solid {
+            children [
+              DEF servo_2 Shape {
+                appearance PBRAppearance {
+                  baseColor 0.207843 0.517647 0.894118
+                  roughness 1
+                  metalness 0
+                }
+                geometry Mesh {
+                  url [
+                    "../meshes/servo_2.stl"
+                  ]
+                }
+              }
+            ]
+            name "servo_2"
+            boundingObject USE servo_2
+            physics Physics {
+              density -1
+              mass 0.009
+            }
+          }
+          DEF joint_2 HingeJoint {
+            jointParameters HingeJointParameters {
+              anchor 0.5 0 0.64
+              minStop -3.1416
+              maxStop 3.1416
+              dampingConstant 2
+            }
+            device [
+              RotationalMotor {
+                name "RotationalMotor_2"
+                maxTorque 60
+              }
+            ]
+            endPoint Solid {
+              translation -2.220446049250313e-16 -4.1640139687021405e-17 -5.551115123125783e-16
+              rotation 1 0 0 0
+              children [
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                    axis 0 0 1
+                    anchor 1.06 -0.05 0
+                    minStop -1.5708
+                    dampingConstant 2
+                  }
+                  device [
+                    RotationalMotor {
+                      name "RotationalMotor_3"
+                      maxTorque 60
+                    }
+                  ]
+                  endPoint Solid {
+                    translation -8.881784197001252e-16 2.914335439641036e-16 0
+                    children [
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis 0 1 0
+                          anchor 1.955 0.1 0.595
+                          minStop -1.5708
+                          dampingConstant 2
+                        }
+                        device [
+                          RotationalMotor {
+                            name "RotationalMotor_4"
+                            maxTorque 60
+                          }
+                        ]
+                        endPoint Solid {
+                          translation 5.10702591327572e-15 4.440892098500626e-16 1.1102230246251565e-15
+                          rotation 0 1 0 0
+                          children [
+                            Shape {
+                              appearance PBRAppearance {
+                                baseColor 0.466667 0.462745 0.482353
+                                roughness 1
+                                metalness 0
+                              }
+                              geometry Mesh {
+                                url [
+                                  "../meshes/hand_2.stl"
+                                ]
+                              }
+                            }
+                            Shape {
+                              appearance PBRAppearance {
+                                baseColor 0.466667 0.462745 0.482353
+                                roughness 1
+                                metalness 0
+                              }
+                              geometry Mesh {
+                                url [
+                                  "../meshes/hand_1.stl"
+                                ]
+                              }
+                            }
+                            Shape {
+                              appearance PBRAppearance {
+                                roughness 1
+                                metalness 0
+                              }
+                              geometry Mesh {
+                                url [
+                                  "../meshes/horn_5.stl"
+                                ]
+                              }
+                            }
+                          ]
+                          physics Physics {
+                          }
+                        }
+                      }
+                      Shape {
+                        appearance PBRAppearance {
+                          baseColor 0.207843 0.517647 0.894118
+                          roughness 1
+                          metalness 0
+                        }
+                        geometry Mesh {
+                          url [
+                            "../meshes/servo_4.stl"
+                          ]
+                        }
+                      }
+                      Shape {
+                        appearance PBRAppearance {
+                          baseColor 0.466667 0.462745 0.482353
+                          roughness 1
+                          metalness 0
+                        }
+                        geometry Mesh {
+                          url [
+                            "../meshes/lower_arm.stl"
+                          ]
+                        }
+                      }
+                      Shape {
+                        appearance PBRAppearance {
+                          roughness 1
+                          metalness 0
+                        }
+                        geometry Mesh {
+                          url [
+                            "../meshes/horn_4.stl"
+                          ]
+                        }
+                      }
+                    ]
+                    physics Physics {
+                    }
+                  }
+                }
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.207843 0.517647 0.894118
+                    roughness 1
+                    metalness 0
+                  }
+                  geometry Mesh {
+                    url [
+                      "../meshes/servo_3.stl"
+                    ]
+                  }
+                }
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.466667 0.462745 0.482353
+                    roughness 1
+                    metalness 0
+                  }
+                  geometry Mesh {
+                    url [
+                      "../meshes/upper_arm.stl"
+                    ]
+                  }
+                }
+                Shape {
+                  appearance PBRAppearance {
+                    roughness 1
+                    metalness 0
+                  }
+                  geometry Mesh {
+                    url [
+                      "../meshes/horn_3.stl"
+                    ]
+                  }
+                }
+              ]
+              physics Physics {
+              }
+            }
+          }
+          DEF shoulder_2 Shape {
+            appearance PBRAppearance {
+              baseColor 0.466667 0.462745 0.482353
+              roughness 1
+              metalness 0
+            }
+            geometry Mesh {
+              url [
+                "../meshes/shoulder_2.stl"
+              ]
+            }
+          }
+        ]
+        boundingObject USE shoulder_2
+        physics Physics {
+          density 350
+        }
+      }
+    }
+    DEF horn_1 Shape {
+      appearance PBRAppearance {
+        roughness 1
+        metalness 0
+      }
+      geometry Mesh {
+        url [
+          "../meshes/horn_1.stl"
+        ]
+        name "horn_1"
+      }
+    }
+    DEF servo_1 Shape {
+      appearance PBRAppearance {
+        baseColor 0.207843 0.517647 0.894118
+        roughness 1
+        metalness 0
+      }
+      geometry Mesh {
+        url [
+          "../meshes/servo_1.stl"
+        ]
+        name "servo_1"
+      }
+    }
+    DEF shoulder_1 Shape {
+      appearance PBRAppearance {
+        baseColor 0.466667 0.462745 0.482353
+        roughness 1
+        metalness 0
+      }
+      geometry Mesh {
+        url [
+          "../meshes/shoulder_1.stl"
+        ]
+        name "shoulder_1"
+      }
+    }
+  ]
+  name "solid"
+  controller "shoulder_controller"
+}
