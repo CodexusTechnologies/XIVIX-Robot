@@ -44,11 +44,11 @@ joints:
   - {name: l_shoulder_pitch, parent: trunk,      child: l_shoulder,  axis: y, lim: [-170, 60],  group: arm,      id: 13}
   - {name: l_shoulder_roll,  parent: l_shoulder, child: l_arm_a,     axis: x, lim: [-3, 70] ,   group: arm,      id: 14}
   - {name: l_shoulder_yaw,   parent: l_arm_a,    child: l_upper_arm, axis: z, lim: [-90, 10],   group: arm,      id: 15}
-  - {name: l_elbow,          parent: l_upper_arm, child: l_forearm,  axis: y, lim: [-80, 0],    group: arm,      id: 16}
+  - {name: l_elbow,          parent: l_upper_arm, child: l_forearm,  axis: y, lim: [-85, 0],    group: arm,      id: 16}
   - {name: r_shoulder_pitch, parent: trunk,      child: r_shoulder,  axis: y, lim: [-170, 60],  group: arm,      id: 17}
   - {name: r_shoulder_roll,  parent: r_shoulder, child: r_arm_a,     axis: x, lim: [-70, 3] ,   group: arm,      id: 18}
   - {name: r_shoulder_yaw,   parent: r_arm_a,    child: r_upper_arm, axis: z, lim: [-10, 90],   group: arm,      id: 19}
-  - {name: r_elbow,          parent: r_upper_arm, child: r_forearm,  axis: y, lim: [-80, 0],    group: arm,      id: 20}
+  - {name: r_elbow,          parent: r_upper_arm, child: r_forearm,  axis: y, lim: [-85, 0],    group: arm,      id: 20}
   - {name: head_yaw,         parent: trunk,      child: neck,        axis: z, lim: [-80, 80],   group: head,     id: 21}
   - {name: head_pitch,       parent: neck,       child: head,        axis: y, lim: [-30, 40],   group: head,     id: 22}
 

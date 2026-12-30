@@ -67,7 +67,7 @@ function Shell({ user, out, relabel }: { user: User; out: () => void; relabel: (
 
 function LiveTwin({ robot, get, now, fresh, lag, send, can, say }: { robot: Robot; get: () => Telemetry | null; now: Telemetry | null; fresh: boolean; lag?: number; send: (c: string, x?: object) => Promise<boolean>; can: boolean; say: (m: string) => void }) {
   const hot = now ? now.temp.indexOf(Math.max(...now.temp)) : 0, st = now?.state ?? ''
-  const s = robot.size === 'mini' ? .2 : robot.size === 'junior' ? .5 : 1, vmax = .2 * s / (.8 * Math.sqrt(s)), [pace, setPace] = useState(.6)
+  const s = robot.size === 'mini' ? .25 : robot.size === 'junior' ? .5 : 1, vmax = .2 * s / (.8 * Math.sqrt(s)), [pace, setPace] = useState(.6)
   const hold = useRef<number>(0), stop = () => { if (hold.current) { clearInterval(hold.current); hold.current = 0; send('stop') } }
   const go = (x: number, y: number, w: number) => { stop(); const f = () => send('walk', { vx: +(x * vmax * pace).toFixed(3), vy: +(y * vmax * .25).toFixed(3), wz: +(w * .16 / (.8 * Math.sqrt(s))).toFixed(3) }).then(ok => { if (!ok && hold.current) { clearInterval(hold.current); hold.current = 0 } }); f(); hold.current = window.setInterval(f, 400) }
   useEffect(() => { const b = () => stop(); addEventListener('blur', b); return () => { removeEventListener('blur', b); stop() } }, [robot.id])

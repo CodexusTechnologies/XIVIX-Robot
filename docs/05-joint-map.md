@@ -20,11 +20,11 @@
 | 13 | `l_shoulder_pitch` | y | -170° to 60° | XL330-M288 | RS05 | RS00 |
 | 14 | `l_shoulder_roll` | x | -3° to 70° | XL330-M288 | RS05 | RS00 |
 | 15 | `l_shoulder_yaw` | z | -90° to 10° | XL330-M288 | RS05 | RS00 |
-| 16 | `l_elbow` | y | -80° to 0° | XL330-M288 | RS05 | RS00 |
+| 16 | `l_elbow` | y | -85° to 0° | XL330-M288 | RS05 | RS00 |
 | 17 | `r_shoulder_pitch` | y | -170° to 60° | XL330-M288 | RS05 | RS00 |
 | 18 | `r_shoulder_roll` | x | -70° to 3° | XL330-M288 | RS05 | RS00 |
 | 19 | `r_shoulder_yaw` | z | -10° to 90° | XL330-M288 | RS05 | RS00 |
-| 20 | `r_elbow` | y | -80° to 0° | XL330-M288 | RS05 | RS00 |
+| 20 | `r_elbow` | y | -85° to 0° | XL330-M288 | RS05 | RS00 |
 | 21 | `head_yaw` | z | -80° to 80° | XL330-M288 | RS05 | RS05 |
 | 22 | `head_pitch` | y | -30° to 40° | XL330-M288 | RS05 | RS05 |
 

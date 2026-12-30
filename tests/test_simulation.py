@@ -49,3 +49,9 @@ def test_exterior_matches_the_geometry_and_fits():
     for a, b in dict(HIP_Y="hip_offset_y", THIGH="thigh", SHIN="shin", ANKLE_H="ankle_height", SH_Y="shoulder_offset_y", SH_Z="shoulder_height", ARM_Y="shoulder_drop_y", UARM="upper_arm", YAW_X="shoulder_yaw_x", FARM="forearm", NECK_Z="neck_height", N2H="neck_to_head").items(): assert abs(c[a] - G[b]*1000) < 1e-6, a
     fit = json.loads((ROOT / "mechanical/generated/fit.json").read_text()); assert fit["same_shape_error_mm"] < .01
     for s in SIZES: assert not fit[s]["clashes"] and not fit[s]["clashes_moving"] and min(fit[s]["inside_shell"].values()) > .97
+
+
+def test_ayubowan_hands_meet_in_front_of_the_chest():
+    s = Sim("mini", seed=4); s.stand_up(); s.ctl.command("gesture", "ayubowan"); s.run(2.2); r = s.r; k = r.s
+    T = r.fk({j.name: float(s.d.joint(j.name).qpos[0]) for j in r.joints}); tip = [(T[f"{x}_forearm"] @ [0, 0, -.395*k, 1])[:3] / k for x in "lr"]
+    assert np.linalg.norm(tip[0] - tip[1]) < .07 and all(.50 < t[2] < .64 and t[0] > .3 for t in tip)
