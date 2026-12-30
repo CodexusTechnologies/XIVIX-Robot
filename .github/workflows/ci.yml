@@ -4,8 +4,9 @@ permissions: {contents: read}
 jobs:
   core:
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: pip install -r requirements.txt
@@ -13,25 +14,28 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ngspice && python electronics/simulation/run_spice.py
   cloud:
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
-      - run: sudo apt-get update && sudo apt-get install -y mosquitto postgresql && sudo systemctl stop mosquitto postgresql
+      - run: sudo apt-get update && sudo apt-get install -y mosquitto postgresql && sudo systemctl stop mosquitto postgresql && (sudo apparmor_parser -R /etc/apparmor.d/usr.sbin.mosquitto || true)
       - run: pip install -r requirements.txt -r cloud/api/requirements.txt httpx websockets
-      - run: python -m pytest -q cloud/api/tests
+      - run: python -m pytest -v -o faulthandler_timeout=120 cloud/api/tests
   stm32:
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi
       - run: cd firmware/stm32 && ./get_deps.sh && for s in mini junior human; do make SIZE=$s; done
       - uses: actions/upload-artifact@v4
         with: {name: stm32, path: firmware/stm32/build/*/xivix.bin}
   platformio:
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install platformio && firmware/stm32/get_deps.sh
@@ -39,15 +43,17 @@ jobs:
       - run: cd firmware && pio run -e esp32
   dashboard:
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: npm, cache-dependency-path: dashboard/package-lock.json}
       - run: cd dashboard && npm ci && npm run build
   containers:
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: cloud/setup.sh ci@example.com localhost
       - run: cd cloud && docker compose up -d --build
       - run: |

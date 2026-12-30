@@ -17,8 +17,8 @@ openssl req -newkey rsa:2048 -nodes -subj "/CN=$2" -keyout $C/server.key -out $C
 printf 'subjectAltName=DNS:%s,DNS:broker,DNS:localhost,IP:127.0.0.1\nextendedKeyUsage=serverAuth\nkeyUsage=digitalSignature,keyEncipherment\n' "$2" > $C/ext
 openssl x509 -req -in $C/server.csr -CA $C/ca.crt -CAkey $C/ca.key -CAcreateserial -days 825 -extfile $C/ext -out $C/server.crt 2>/dev/null
 rm $C/server.csr $C/ext
-if command -v mosquitto_ctrl >/dev/null 2>&1; then mosquitto_ctrl dynsec init secrets/broker/dynamic-security.json xivix-admin "$MQ" >/dev/null
-else docker run --rm -v "$PWD/secrets/broker:/d" eclipse-mosquitto:2.0.20 mosquitto_ctrl dynsec init /d/dynamic-security.json xivix-admin "$MQ" >/dev/null; fi
-chmod 700 secrets; chmod 755 secrets/certs; chmod 644 $C/ca.crt $C/server.crt $C/server.key; chmod -R a+rwX secrets/broker
+if command -v mosquitto_ctrl >/dev/null 2>&1; then mosquitto_ctrl dynsec init secrets/broker/dynamic-security.json xivix-admin "$MQ" >/dev/null; chmod -R a+rwX secrets/broker
+else docker run --rm -v "$PWD/secrets/broker:/d" eclipse-mosquitto:2.0.20 sh -c 'mosquitto_ctrl dynsec init /d/dynamic-security.json xivix-admin "$0" && chown -R mosquitto:mosquitto /d' "$MQ" >/dev/null; fi
+chmod 700 secrets; chmod 755 secrets/certs; chmod 644 $C/ca.crt $C/server.crt $C/server.key
 echo "Ready. Sign in as $1 with the ADMIN_PASSWORD in cloud/.env, then change nothing in secrets/ by hand."
 echo "Start with: docker compose up -d --build"

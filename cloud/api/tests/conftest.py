@@ -19,7 +19,7 @@ class Stack:
         sh("openssl", "x509", "-req", "-in", c/"s.csr", "-CA", c/"ca.crt", "-CAkey", c/"ca.key", "-CAcreateserial", "-days", "2", "-extfile", c/"x", "-out", c/"s.crt")
         self.mport, self.port, pg = free(), free(), free(); mq = "broker-password-1"
         sh("mosquitto_ctrl", "dynsec", "init", self.d/"dyn.json", "xivix-admin", mq)
-        plug = glob.glob("/usr/lib/**/mosquitto_dynamic_security.so", recursive=True)[0]
+        plug = next(p for q in ("/usr/lib/*/", "/usr/lib/", "/opt/homebrew/lib/") for p in glob.glob(q + "mosquitto_dynamic_security.so"))
         (self.d/"m.conf").write_text(f"per_listener_settings false\nlistener {self.mport}\ncafile {c}/ca.crt\ncertfile {c}/s.crt\nkeyfile {c}/s.key\nallow_anonymous false\nplugin {plug}\nplugin_opt_config_file {self.d}/dyn.json\n" + ("user root\n" if os.getuid() == 0 else ""))
         self.mlog = open(self.d/"m.log", "w"); self.broker()
         b = sorted(glob.glob("/usr/lib/postgresql/*/bin"))[-1]; data = self.d/"pg"; pre = []
