@@ -54,6 +54,7 @@ const xv_config_t xv_config_{size} = {{
     .qd_max = {arr(dy('speed'))},
     .cells = {b['cells']}, .v_cell_warn = 3.4f, .v_cell_cut = 3.1f, .i_batt_max = {f(b['max_a'])},
     .t_warn = 60.f, .t_trip = 72.f, .bus = {'XV_BUS_CAN' if r.sz['bus'] == 'can' else 'XV_BUS_SERVO'},
+    .belt = {arr(dy('belt'))},
 }};
 """
 

@@ -17,7 +17,7 @@
 
 1. Engineer review of the board. Quotes for servos.
 2. Print and assemble one leg. Compare its current with the simulation.
-3. Finish the brackets and screw posts in CAD.
+3. Finish the brackets, rods, belts and screw posts in CAD.
 4. Order the boards.
 5. Record real voices.
 

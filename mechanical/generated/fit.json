@@ -2,49 +2,220 @@
  "mini": {
   "clashes": [],
   "inside_shell": {
-   "l_hip_yaw": 1.0,
-   "l_shoulder_pitch": 1.0,
-   "brain_board": 1.0,
-   "battery": 1.0,
-   "l_hip_pitch": 0.864,
-   "l_knee": 0.444,
-   "l_ankle_pitch": 0.444,
-   "l_shoulder_roll": 0.778,
-   "l_shoulder_yaw": 0.97,
-   "l_elbow": 0.556,
-   "head_pitch": 0.997
-  }
+   "l_hip_yaw": 0.9996,
+   "l_hip_roll": 1.0,
+   "l_hip_pitch": 1.0,
+   "l_knee": 0.9999,
+   "l_ankle_pitch": 0.9873,
+   "l_ankle_roll": 0.9928,
+   "l_shoulder_pitch": 0.9908,
+   "l_shoulder_roll": 0.9937,
+   "l_shoulder_yaw": 0.9892,
+   "l_elbow": 0.9825,
+   "head_yaw": 1.0,
+   "head_pitch": 0.9937,
+   "brain_board": 0.9986,
+   "battery": 0.998
+  },
+  "clashes_moving": {},
+  "hip_back_free_deg": 40
  },
  "junior": {
   "clashes": [],
   "inside_shell": {
    "l_hip_yaw": 1.0,
-   "l_shoulder_pitch": 0.993,
-   "brain_board": 1.0,
-   "battery": 1.0,
-   "l_hip_pitch": 0.735,
-   "l_knee": 0.265,
-   "l_ankle_pitch": 0.122,
+   "l_hip_roll": 1.0,
+   "l_hip_pitch": 1.0,
+   "l_knee": 1.0,
+   "l_ankle_pitch": 1.0,
+   "l_ankle_roll": 0.9913,
+   "l_shoulder_pitch": 0.9855,
    "l_shoulder_roll": 1.0,
-   "l_shoulder_yaw": 0.959,
-   "l_elbow": 0.234,
-   "head_pitch": 0.735
-  }
+   "l_shoulder_yaw": 0.9964,
+   "l_elbow": 0.9771,
+   "head_yaw": 0.995,
+   "head_pitch": 1.0,
+   "brain_board": 1.0,
+   "battery": 0.9997
+  },
+  "clashes_moving": {},
+  "hip_back_free_deg": 40
  },
  "human": {
   "clashes": [],
   "inside_shell": {
    "l_hip_yaw": 1.0,
-   "l_shoulder_pitch": 1.0,
-   "brain_board": 1.0,
-   "battery": 1.0,
-   "l_hip_pitch": 0.735,
-   "l_knee": 0.122,
-   "l_ankle_pitch": 0.122,
+   "l_hip_roll": 1.0,
+   "l_hip_pitch": 1.0,
+   "l_knee": 1.0,
+   "l_ankle_pitch": 1.0,
+   "l_ankle_roll": 1.0,
+   "l_shoulder_pitch": 0.9971,
    "l_shoulder_roll": 1.0,
-   "l_shoulder_yaw": 0.667,
-   "l_elbow": 0.122,
-   "head_pitch": 0.878
+   "l_shoulder_yaw": 1.0,
+   "l_elbow": 1.0,
+   "head_yaw": 1.0,
+   "head_pitch": 1.0,
+   "brain_board": 1.0,
+   "battery": 0.9997
+  },
+  "clashes_moving": {},
+  "hip_back_free_deg": 40
+ },
+ "motion": {
+  "straight": [],
+  "stand": [],
+  "walk": [],
+  "sway": [],
+  "sway_back": [
+   {
+    "a": "l_thigh",
+    "b": "trunk",
+    "cm3": 3.2
+   }
+  ],
+  "arms_out": [
+   {
+    "a": "r_arm_a",
+    "b": "trunk",
+    "cm3": 1.9
+   },
+   {
+    "a": "l_arm_a",
+    "b": "trunk",
+    "cm3": 1.9
+   }
+  ],
+  "ayubowan": [],
+  "wave": [],
+  "celebrate": [],
+  "celebrate_out": [],
+  "point": [],
+  "look_left": [],
+  "look_down": [],
+  "look_up": []
+ },
+ "range": {
+  "l_hip_yaw": {
+   "armour_free_deg": [
+    -34,
+    40
+   ],
+   "limit_deg": [
+    -40,
+    40
+   ]
+  },
+  "l_hip_roll": {
+   "armour_free_deg": [
+    -3,
+    21
+   ],
+   "limit_deg": [
+    -20,
+    40
+   ]
+  },
+  "l_hip_pitch": {
+   "armour_free_deg": [
+    -45,
+    40
+   ],
+   "limit_deg": [
+    -75,
+    40
+   ]
+  },
+  "l_knee": {
+   "armour_free_deg": [
+    0,
+    100
+   ],
+   "limit_deg": [
+    0,
+    100
+   ]
+  },
+  "l_ankle_pitch": {
+   "armour_free_deg": [
+    -55,
+    40
+   ],
+   "limit_deg": [
+    -55,
+    40
+   ]
+  },
+  "l_ankle_roll": {
+   "armour_free_deg": [
+    -30,
+    30
+   ],
+   "limit_deg": [
+    -30,
+    30
+   ]
+  },
+  "l_shoulder_pitch": {
+   "armour_free_deg": [
+    -170,
+    60
+   ],
+   "limit_deg": [
+    -170,
+    60
+   ]
+  },
+  "l_shoulder_roll": {
+   "armour_free_deg": [
+    -3,
+    62
+   ],
+   "limit_deg": [
+    -3,
+    70
+   ]
+  },
+  "l_shoulder_yaw": {
+   "armour_free_deg": [
+    -90,
+    10
+   ],
+   "limit_deg": [
+    -90,
+    10
+   ]
+  },
+  "l_elbow": {
+   "armour_free_deg": [
+    -80,
+    0
+   ],
+   "limit_deg": [
+    -80,
+    0
+   ]
+  },
+  "head_yaw": {
+   "armour_free_deg": [
+    -80,
+    80
+   ],
+   "limit_deg": [
+    -80,
+    80
+   ]
+  },
+  "head_pitch": {
+   "armour_free_deg": [
+    -30,
+    40
+   ],
+   "limit_deg": [
+    -30,
+    40
+   ]
   }
- }
+ },
+ "same_shape_error_mm": 0.0
 }

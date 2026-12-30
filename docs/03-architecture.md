@@ -19,6 +19,9 @@ flowchart LR
 | Decision | Why |
 |---|---|
 | One parameter file, `config/xivix.yaml` | CAD, URDF, simulators, firmware constants and reports cannot disagree |
+| One exterior for every size, `mechanical/skin.py` | Mini, Junior and Human are the same solids times 0.25, 0.5 and 1. Motors were placed to suit the body, not the other way round |
+| Hip-roll motors in the thighs, ankle motors in the calves, elbow motors in the forearms, driven by rods | Slim limbs, a clean back, less weight at the foot |
+| Belt or rod reductions in the Junior's legs, 1:1 belts in the Human's | Full-size round modules do not fit on every joint axis inside the shared limbs |
 | Control core in plain C with no hardware access | The same code runs on the STM32, in MuJoCo, in Webots and in the tests |
 | Two processors | Wi-Fi trouble can never delay balance. The STM32 is safe on its own |
 | STM32F446RE | 180 MHz with FPU, two CAN, enough fast UARTs, 64 pins |

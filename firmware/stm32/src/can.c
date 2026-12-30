@@ -19,13 +19,14 @@ static bool put(uint16_t id, const uint8_t d[8]) {
         if (board_us() - t > 150) return false;
     }
 }
-static xv_joint_range_t range(const xv_config_t *c, int j) { return (xv_joint_range_t){6.2832f, c->qd_max[j], c->tau_stall[j]}; }
+static xv_joint_range_t range(const xv_config_t *c, int j) { return (xv_joint_range_t){6.2832f, c->qd_max[j] * c->belt[j], c->tau_stall[j] / c->belt[j]}; }   /* motor side of the belt */
 void can_cycle(const xv_config_t *c, const float q[XV_NJ], const float limit[XV_NJ]) {
     /* 11 joints per 2 ms cycle: 250 Hz per joint keeps the bus below 75 % load */
     static int half; half ^= 1;
     for (int j = half; j < XV_NJ; j += 2) {
         xv_joint_range_t r = range(c, j); uint8_t d[8];
-        xv_joint_cmd_t m = {q[j], 0, 0, limit[j] * c->tau_stall[j] / 0.05f, limit[j] * c->tau_stall[j] / 0.05f * 0.025f};
+        float n = c->belt[j], kp = limit[j] * c->tau_stall[j] / 0.05f / (n * n);
+        xv_joint_cmd_t m = {q[j] * n, 0, 0, kp, kp * 0.025f};
         xv_can_pack_cmd(d, &m, &r);
         if (!put((uint16_t)(XV_CAN_CMD << 6 | (j + 1)), d)) return;
     }
@@ -36,7 +37,7 @@ void can_collect(const xv_config_t *c, servo_state_t *st) {
         memcpy(d, (const void *)&b->RDLR, 4); memcpy(d + 4, (const void *)&b->RDHR, 4); CAN1->RF0R |= CAN_RF0R_RFOM0;
         int j = (id & 63) - 1; if (id >> 6 != XV_CAN_STATUS || j < 0 || j >= XV_NJ) continue;
         xv_joint_range_t r = range(c, j); xv_joint_status_t s; xv_can_unpack_status(d, &s, &r);
-        st->q[j] = s.q; st->qd[j] = s.qd; st->cur[j] = s.tau; st->temp[j] = s.temp; st->ok |= 1u << j; miss[j] = 0;
+        float n = c->belt[j]; st->q[j] = s.q / n; st->qd[j] = s.qd / n; st->cur[j] = s.tau * n; st->temp[j] = s.temp; st->ok |= 1u << j; miss[j] = 0;
     }
     for (int j = 0; j < XV_NJ; j++) if (miss[j] < 255 && ++miss[j] > 10) st->ok &= ~(1u << j);
 }

@@ -41,7 +41,7 @@ def mjcf(r: Robot, meshes=False, floor=True):
         elif n.endswith("shin"):
             hull("capsule", (.055*s, g["shin"]*.5 - .09*s), (0, 0, -g["shin"]*.45))
         elif n.endswith("upper_arm"):
-            hull("capsule", (.045*s, g["upper_arm"]*.5 - .05*s), (0, 0, -g["upper_arm"]*.5))
+            hull("capsule", (.045*s, g["upper_arm"]*.5 - .05*s), (-g["shoulder_yaw_x"], 0, -g["upper_arm"]*.5))
         elif n.endswith("forearm"):
             hull("capsule", (.04*s, g["forearm"]*.5 + .03*s), (0, 0, -g["forearm"]*.5 - .06*s))
         elif n == "head":

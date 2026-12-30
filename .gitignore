@@ -15,3 +15,4 @@ simulation/webots/controllers/xivix_controller/xivix_controller
 *-backups/
 fp-info-cache
 freerouting.json
+*.FCBak

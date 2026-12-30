@@ -1,6 +1,7 @@
 """Closed-loop checks in MuJoCo: physics, noise, delay and motor limits around the firmware core."""
-import pytest
-from xivix.model import Robot, SIZES
+import json, re
+import numpy as np, pytest
+from xivix.model import Robot, ROOT, SIZES
 from xivix.sim import Sim
 from xivix.study import unit
 
@@ -32,6 +33,19 @@ def test_estop_and_joint_loss_in_motion():
     s = Sim("mini", seed=8); s.stand_up(); s.estop = True; s.step(); assert not s.power
 
 
-def test_scaling_laws():
-    m, h = Robot("mini"), Robot("human"); assert .19 < m.g["height"]/h.g["height"] < .215; assert abs(m.gait["step_time"]/h.gait["step_time"] - .2**.5) < 1e-6
-    for s in SIZES: r = Robot(s); assert len(r.joints) == 22 and r.mass > 0
+def test_one_body_three_scales():
+    """The three sizes are the same robot times a scale: every joint position, link and wall."""
+    ref = Robot("human")
+    for n, k in (("mini", .25), ("junior", .5)):
+        r = Robot(n); assert r.s == k and abs(r.g["height"] - 1.70*k) < 1e-6 and len(r.joints) == 22 and r.mass > 0
+        assert all(abs(r.g[q] - ref.g[q]*k) < 1e-9 for q in ref.g)
+        assert all(np.allclose(a.origin, b.origin*k) and (a.lo, a.hi) == (b.lo, b.hi) for a, b in zip(r.joints, ref.joints))
+        assert abs(r.gait["step_time"]/ref.gait["step_time"] - k**.5) < 1e-6
+
+
+def test_exterior_matches_the_geometry_and_fits():
+    src = (ROOT / "mechanical/skin.py").read_text(); G = Robot("human").cfg["geometry"]; c = {}
+    for names, vals in re.findall(r"^([A-Z_0-9, ]+?) = ([-\d., ]+?)(?: *#.*)?$", src, re.M): c.update(zip(names.split(", "), map(float, vals.split(", "))))
+    for a, b in dict(HIP_Y="hip_offset_y", THIGH="thigh", SHIN="shin", ANKLE_H="ankle_height", SH_Y="shoulder_offset_y", SH_Z="shoulder_height", ARM_Y="shoulder_drop_y", UARM="upper_arm", YAW_X="shoulder_yaw_x", FARM="forearm", NECK_Z="neck_height", N2H="neck_to_head").items(): assert abs(c[a] - G[b]*1000) < 1e-6, a
+    fit = json.loads((ROOT / "mechanical/generated/fit.json").read_text()); assert fit["same_shape_error_mm"] < .01
+    for s in SIZES: assert not fit[s]["clashes"] and not fit[s]["clashes_moving"] and min(fit[s]["inside_shell"].values()) > .97

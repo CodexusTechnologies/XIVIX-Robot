@@ -1,248 +1,82 @@
 {
- "trunk": {
-  "white": [
-   "pelvis_shell",
-   "pelvis_belt",
-   "torso_shell",
-   "chest_plate"
-  ],
-  "black": [
-   "waist",
-   "collar",
-   "logo",
-   "l_hip_yaw_act",
-   "l_shoulder_pitch_act",
-   "l_shoulder_shaft",
-   "r_hip_yaw_act",
-   "r_shoulder_pitch_act",
-   "r_shoulder_shaft",
-   "head_yaw_act",
-   "neck_shroud"
-  ],
-  "cyan": [
-   "slits"
-  ]
- },
- "l_hip_a": {
-  "black": [
-   "l_hip_roll_act",
-   "l_hip_yoke_a",
-   "l_hip_cover"
-  ]
- },
- "l_hip_b": {
-  "black": [
-   "l_hip_yoke_b"
-  ]
- },
- "l_thigh": {
-  "white": [
-   "l_thigh_shell"
-  ],
-  "black": [
-   "l_thigh_groove",
-   "l_thigh_cap",
-   "l_hip_pitch_act",
-   "l_knee_act",
-   "l_knee_disc",
-   "l_knee_ring"
-  ]
- },
- "l_shin": {
-  "white": [
-   "l_shin_shell",
-   "l_kneecap"
-  ],
-  "black": [
-   "l_ankle_pitch_act",
-   "l_ankle_disc",
-   "l_knee_bracket"
-  ]
- },
- "l_ankle": {
-  "black": [
-   "l_ankle_cross"
-  ]
- },
- "l_foot": {
-  "black": [
-   "l_heel_cover",
-   "l_ankle_roll_act"
-  ],
-  "white": [
-   "l_foot_v"
-  ]
- },
- "r_hip_a": {
-  "black": [
-   "r_hip_roll_act",
-   "r_hip_yoke_a",
-   "r_hip_cover"
-  ]
- },
- "r_hip_b": {
-  "black": [
-   "r_hip_yoke_b"
-  ]
- },
- "r_thigh": {
-  "white": [
-   "r_thigh_shell"
-  ],
-  "black": [
-   "r_thigh_groove",
-   "r_thigh_cap",
-   "r_hip_pitch_act",
-   "r_knee_act",
-   "r_knee_disc",
-   "r_knee_ring"
-  ]
- },
- "r_shin": {
-  "white": [
-   "r_shin_shell",
-   "r_kneecap"
-  ],
-  "black": [
-   "r_ankle_pitch_act",
-   "r_ankle_disc",
-   "r_knee_bracket"
-  ]
- },
- "r_ankle": {
-  "black": [
-   "r_ankle_cross"
-  ]
- },
- "r_foot": {
-  "black": [
-   "r_heel_cover",
-   "r_ankle_roll_act"
-  ],
-  "white": [
-   "r_foot_v"
-  ]
- },
- "l_shoulder": {
-  "black": [
-   "l_shoulder_hub",
-   "l_shoulder_roll_act"
-  ]
- },
- "l_arm_a": {
-  "white": [
-   "l_pauldron_shell"
-  ],
-  "black": [
-   "l_pauldron_btn"
-  ]
- },
- "l_forearm": {
-  "black": [
-   "l_elbow_act",
-   "l_wrist",
-   "l_palm",
-   "l_f0j",
-   "l_f1j",
-   "l_f2j",
-   "l_f3j",
-   "l_thumb_j_r"
-  ],
-  "white": [
-   "l_forearm_shell",
-   "l_handback",
-   "l_f0a",
-   "l_f0b",
-   "l_f1a",
-   "l_f1b",
-   "l_f2a",
-   "l_f2b",
-   "l_f3a",
-   "l_f3b",
-   "l_thumb_r"
-  ],
-  "cyan": [
-   "l_forearm_glow"
-  ]
- },
- "l_upper_arm": {
-  "white": [
-   "l_upper_arm_shell"
-  ],
-  "black": [
-   "l_shoulder_yaw_act",
-   "l_elbow_disc"
-  ]
- },
- "r_shoulder": {
-  "black": [
-   "r_shoulder_hub",
-   "r_shoulder_roll_act"
-  ]
- },
- "r_arm_a": {
-  "white": [
-   "r_pauldron_shell"
-  ],
-  "black": [
-   "r_pauldron_btn"
-  ]
- },
- "r_forearm": {
-  "black": [
-   "r_elbow_act",
-   "r_wrist",
-   "r_palm",
-   "r_f0j",
-   "r_f1j",
-   "r_f2j",
-   "r_f3j",
-   "r_thumb_j_r"
-  ],
-  "white": [
-   "r_forearm_shell",
-   "r_handback",
-   "r_f0a",
-   "r_f0b",
-   "r_f1a",
-   "r_f1b",
-   "r_f2a",
-   "r_f2b",
-   "r_f3a",
-   "r_f3b",
-   "r_thumb_r"
-  ],
-  "cyan": [
-   "r_forearm_glow"
-  ]
- },
- "r_upper_arm": {
-  "white": [
-   "r_upper_arm_shell"
-  ],
-  "black": [
-   "r_shoulder_yaw_act",
-   "r_elbow_disc"
-  ]
- },
- "neck": {
-  "black": [
-   "neck_ring"
-  ]
- },
- "head": {
-  "white": [
-   "head_v",
-   "ear_0",
-   "ear_1",
-   "earin_0",
-   "earin_1"
-  ],
-  "black": [
-   "visor",
-   "head_pitch_act",
-   "earring_0",
-   "earring_1"
-  ]
- }
+ "trunk": [
+  "black",
+  "cyan",
+  "white"
+ ],
+ "l_hip_b": [
+  "black"
+ ],
+ "l_thigh": [
+  "black",
+  "white"
+ ],
+ "l_shin": [
+  "black",
+  "white"
+ ],
+ "l_ankle": [
+  "black"
+ ],
+ "l_foot": [
+  "black",
+  "white"
+ ],
+ "r_hip_b": [
+  "black"
+ ],
+ "r_thigh": [
+  "black",
+  "white"
+ ],
+ "r_shin": [
+  "black",
+  "white"
+ ],
+ "r_ankle": [
+  "black"
+ ],
+ "r_foot": [
+  "black",
+  "white"
+ ],
+ "l_shoulder": [
+  "black"
+ ],
+ "l_arm_a": [
+  "black",
+  "white"
+ ],
+ "l_upper_arm": [
+  "black",
+  "white"
+ ],
+ "l_forearm": [
+  "black",
+  "cyan",
+  "white"
+ ],
+ "r_shoulder": [
+  "black"
+ ],
+ "r_arm_a": [
+  "black",
+  "white"
+ ],
+ "r_upper_arm": [
+  "black",
+  "white"
+ ],
+ "r_forearm": [
+  "black",
+  "cyan",
+  "white"
+ ],
+ "neck": [
+  "black"
+ ],
+ "head": [
+  "black",
+  "white"
+ ]
 }

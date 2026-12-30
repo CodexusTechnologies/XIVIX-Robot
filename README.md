@@ -2,19 +2,19 @@
 
 **One design. Every size.** An open humanoid robot platform by Codexus Technologies, designed in Sri Lanka.
 
-![XIVIX Mini, Junior and Human, generated from the same parameters](docs/images/xivix_family.png)
+![XIVIX Mini, Junior and Human side by side, true to scale](docs/images/xivix_lineup.png)
 
-One parameter file produces a 35 cm Mini, an 85 cm Junior and a 1.7 m Human: body, motors, simulation and firmware settings. All three walk in simulation with the same control code that runs on the robot's processor.
+One body, three scales: a 43 cm Mini (1:4), an 85 cm Junior (1:2) and a 1.7 m Human (1:1). They look exactly alike; only the size and the motors inside change. All three walk in simulation with the same control code that runs on the robot's processor.
 
 > **Status: designed and tested in simulation. Not built yet.** Have an engineer review the circuit board before you order it. See [project status](docs/14-status.md).
 
 | | Mini | Junior | Human |
 |---|--:|--:|--:|
-| Height | 35 cm | 86 cm | 170 cm |
-| Mass | 0.91 kg | 11.8 kg | 48.7 kg |
+| Height | 43 cm | 85 cm | 170 cm |
+| Mass | 0.88 kg | 8.5 kg | 39.5 kg |
 | Joints | 22 | 22 | 22 |
-| Walking time per charge | 67 min | 82 min | 133 min |
-| Randomised walks finished | 10 of 10 | 10 of 10 | 10 of 10 |
+| Walking time per charge | 72 min | 110 min | 164 min |
+| Randomised walks finished | 30 of 30 | 30 of 30 | 30 of 30 |
 
 ![The Mini greets with ayubowan and walks, in simulation](docs/images/xivix_mini_walk.gif)
 

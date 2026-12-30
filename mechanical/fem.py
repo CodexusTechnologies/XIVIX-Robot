@@ -8,17 +8,17 @@ from pathlib import Path
 import numpy as np, gmsh
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent / "python"))
 from xivix.model import Robot, SIZES
-MAT = {"mini": ("PETG, 100 % infill, across layers", 1900, .38, 28), "junior": ("Aluminium 6061-T6", 69000, .33, 276), "human": ("Aluminium 7075-T6", 71700, .33, 503)}   # MPa
+MAT = {"mini": ("Aluminium 5052-H32 sheet, 2 mm", 70300, .33, 193), "junior": ("Aluminium 6061-T6", 69000, .33, 276), "human": ("Aluminium 7075-T6", 71700, .33, 503)}   # MPa
 
 
 def run(size, torque):
-    r = Robot(size); name, E, nu, fy = MAT[size]; tb = r.sz["fit"]["bracket"]*1000; d = r.act("knee")["size"][2]*1000; W = r.mass*9.81*2
+    r = Robot(size); name, E, nu, fy = MAT[size]; tb = r.sz["bracket"]*1000; W = r.mass*9.81*2
     gmsh.initialize(); gmsh.option.setNumber("General.Terminal", 0); gmsh.model.occ.importShapes(str(HERE / f"generated/step/{size}_knee_bracket.step")); gmsh.model.occ.synchronize()
     gmsh.option.setNumber("Mesh.MeshSizeMax", tb*.75); gmsh.option.setNumber("Mesh.MeshSizeMin", tb*.25); gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 14); gmsh.model.mesh.generate(3); gmsh.model.mesh.setOrder(2)
     ids, xyz, _ = gmsh.model.mesh.getNodes(); X = dict(zip(ids, xyz.reshape(-1, 3))); et, en, enn = gmsh.model.mesh.getElements(3); tet = enn[0].reshape(-1, 10)
     z0 = min(p[2] for p in X.values()); used = set(tet.ravel()); gmsh.finalize()
     fix = [n for n in used if X[n][2] < z0 + 1e-3]                                   # underside of the web, clamped by the shin frame
-    w = r.act("knee")["size"][0]*1000; R = w*.09
+    w = r.knee_yoke[0]*1000; R = w*.09
     horn = [n for n in used if abs(np.hypot(X[n][0], X[n][2]) - R) < R*.04]          # both horn holes
     ang = np.array([np.arctan2(X[n][2], X[n][0]) for n in horn]); ft = torque*1000/R/len(horn); fz = -W/len(horn)
     inp = ["*NODE"] + [f"{n}, {X[n][0]:.6f}, {X[n][1]:.6f}, {X[n][2]:.6f}" for n in sorted(used)] + ["*ELEMENT, TYPE=C3D10, ELSET=E"]

@@ -1,9 +1,9 @@
 {
  "baseline_windows": 20,
  "healthy_windows": 45,
- "detected_window": 70,
- "friction_at_detection_fraction_of_stall": 0.088,
- "false_alarm_windows": 4,
+ "detected_window": 72,
+ "friction_at_detection_fraction_of_stall": 0.095,
+ "false_alarm_windows": 0,
  "still_walking": true,
  "window_seconds": 3
 }

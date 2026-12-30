@@ -6,26 +6,28 @@
 | ID | Joint | Axis | Range | Mini | Junior | Human |
 |--:|---|:-:|--:|---|---|---|
 | 1 | `l_hip_yaw` | z | -40° to 40° | XL330-M288 | RS05 | RS06 |
-| 2 | `l_hip_roll` | x | -25° to 40° | XL330-M288 | RS00 | RS04 |
-| 3 | `l_hip_pitch` | y | -95° to 40° | XL330-M288 | RS00 | RS04 |
-| 4 | `l_knee` | y | 0° to 125° | XC330-M288 | RS06 | RS04 |
-| 5 | `l_ankle_pitch` | y | -65° to 10° | XL330-M288 | RS02 | RS04 |
-| 6 | `l_ankle_roll` | x | -30° to 30° | XL330-M288 | RS00 | RS03 |
+| 2 | `l_hip_roll` | x | -20° to 40° | XC330-M288 | RS05 2.5:1 | RS04 |
+| 3 | `l_hip_pitch` | y | -75° to 40° | XL330-M288 | RS05 | RS03 |
+| 4 | `l_knee` | y | 0° to 100° | XC330-M288 | RS05 3:1 | RS04 |
+| 5 | `l_ankle_pitch` | y | -55° to 40° | XC330-M288 | RS05 2.5:1 | RS04 |
+| 6 | `l_ankle_roll` | x | -30° to 30° | XL330-M288 | RS05 2:1 | RS03 |
 | 7 | `r_hip_yaw` | z | -40° to 40° | XL330-M288 | RS05 | RS06 |
-| 8 | `r_hip_roll` | x | -40° to 25° | XL330-M288 | RS00 | RS04 |
-| 9 | `r_hip_pitch` | y | -95° to 40° | XL330-M288 | RS00 | RS04 |
-| 10 | `r_knee` | y | 0° to 125° | XC330-M288 | RS06 | RS04 |
-| 11 | `r_ankle_pitch` | y | -65° to 10° | XL330-M288 | RS02 | RS04 |
-| 12 | `r_ankle_roll` | x | -30° to 30° | XL330-M288 | RS00 | RS03 |
+| 8 | `r_hip_roll` | x | -40° to 20° | XC330-M288 | RS05 2.5:1 | RS04 |
+| 9 | `r_hip_pitch` | y | -75° to 40° | XL330-M288 | RS05 | RS03 |
+| 10 | `r_knee` | y | 0° to 100° | XC330-M288 | RS05 3:1 | RS04 |
+| 11 | `r_ankle_pitch` | y | -55° to 40° | XC330-M288 | RS05 2.5:1 | RS04 |
+| 12 | `r_ankle_roll` | x | -30° to 30° | XL330-M288 | RS05 2:1 | RS03 |
 | 13 | `l_shoulder_pitch` | y | -170° to 60° | XL330-M288 | RS05 | RS00 |
-| 14 | `l_shoulder_roll` | x | -5° to 150° | XL330-M288 | RS05 | RS00 |
-| 15 | `l_shoulder_yaw` | z | -90° to 90° | XL330-M288 | RS05 | RS00 |
-| 16 | `l_elbow` | y | -130° to 0° | XL330-M288 | RS05 | RS00 |
+| 14 | `l_shoulder_roll` | x | -3° to 70° | XL330-M288 | RS05 | RS00 |
+| 15 | `l_shoulder_yaw` | z | -90° to 10° | XL330-M288 | RS05 | RS00 |
+| 16 | `l_elbow` | y | -80° to 0° | XL330-M288 | RS05 | RS00 |
 | 17 | `r_shoulder_pitch` | y | -170° to 60° | XL330-M288 | RS05 | RS00 |
-| 18 | `r_shoulder_roll` | x | -150° to 5° | XL330-M288 | RS05 | RS00 |
-| 19 | `r_shoulder_yaw` | z | -90° to 90° | XL330-M288 | RS05 | RS00 |
-| 20 | `r_elbow` | y | -130° to 0° | XL330-M288 | RS05 | RS00 |
+| 18 | `r_shoulder_roll` | x | -70° to 3° | XL330-M288 | RS05 | RS00 |
+| 19 | `r_shoulder_yaw` | z | -10° to 90° | XL330-M288 | RS05 | RS00 |
+| 20 | `r_elbow` | y | -80° to 0° | XL330-M288 | RS05 | RS00 |
 | 21 | `head_yaw` | z | -80° to 80° | XL330-M288 | RS05 | RS05 |
 | 22 | `head_pitch` | y | -30° to 40° | XL330-M288 | RS05 | RS05 |
 
-The Mini's ankles stop at +10° (toe down) because the ankle-roll servo sits behind the shin. Junior and Human stop at +15°.
+All sizes share the same limits. `RS05 2:1` means the motor drives the joint through a reduction: 2 motor turns per joint turn.
+
+Moved alone from the straight pose, the armour itself touches first at (degrees): hip_yaw -34 to 40, hip_roll -3 to 21, hip_pitch -45 to 40, shoulder_roll -3 to 62. Reaching the full limit there needs softer edges or a neighbouring joint moved too.

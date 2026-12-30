@@ -5,7 +5,7 @@
   <material name="black"><color rgba="0.05 0.05 0.06 1"/></material>
   <material name="cyan"><color rgba="0.1 0.85 1 1"/></material>
   <link name="trunk">
-    <inertial><origin xyz="-0.00577779 0 0.280072"/><mass value="17.2034"/><inertia ixx="0.460021" iyy="0.391394" izz="0.137946" ixy="-2.71051e-20" ixz="-0.00820789" iyz="0"/></inertial>
+    <inertial><origin xyz="0.000334221 4.38889e-19 0.29325"/><mass value="15.8102"/><inertia ixx="0.412929" iyy="0.359974" izz="0.127587" ixy="-2.8017e-23" ixz="-0.0202141" iyz="2.48759e-20"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/trunk_white.stl" scale="0.001 0.001 0.001"/></geometry><material name="white"/></visual>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/trunk_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/trunk_cyan.stl" scale="0.001 0.001 0.001"/></geometry><material name="cyan"/></visual>
@@ -13,140 +13,138 @@
     <collision><origin xyz="0 0 0.035"/><geometry><box size="0.18 0.26 0.16"/></geometry></collision>
   </link>
   <link name="l_hip_a">
-    <inertial><origin xyz="-0.0861893 0 0.00201944"/><mass value="2.78143"/><inertia ixx="0.00663178" iyy="0.00581078" izz="0.00555955" ixy="0" ixz="-0.000315611" iyz="0"/></inertial>
-    <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/l_hip_a_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
+    <inertial><origin xyz="-0.03 0 0.02"/><mass value="0.224677"/><inertia ixx="0.000243401" iyy="0.000361356" izz="0.00042127" ixy="0" ixz="0" iyz="0"/></inertial>
   </link>
   <link name="l_hip_b">
-    <inertial><origin xyz="0 0 0"/><mass value="0.213486"/><inertia ixx="0.000265078" iyy="0.000174347" izz="0.000265078" ixy="0" ixz="0" iyz="0"/></inertial>
+    <inertial><origin xyz="0 0 0"/><mass value="0.170789"/><inertia ixx="0.000212063" iyy="0.000139478" izz="0.000212063" ixy="0" ixz="0" iyz="0"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/l_hip_b_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
   </link>
   <link name="l_thigh">
-    <inertial><origin xyz="0.00267666 0 -0.19"/><mass value="4.26799"/><inertia ixx="0.123467" iyy="0.126559" izz="0.0103254" ixy="0" ixz="0" iyz="0"/></inertial>
+    <inertial><origin xyz="0.00323255 0.000810831 -0.141516"/><mass value="4.69088"/><inertia ixx="0.0492086" iyy="0.0526587" izz="0.00938919" ixy="-2.91899e-06" ixz="0.000509458" iyz="8.93211e-05"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/l_thigh_white.stl" scale="0.001 0.001 0.001"/></geometry><material name="white"/></visual>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/l_thigh_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
     <collision><origin xyz="0 0 -0.19"/><geometry><cylinder radius="0.07" length="0.24"/></geometry></collision>
   </link>
   <link name="l_shin">
-    <inertial><origin xyz="0 0 -0.290158"/><mass value="2.26507"/><inertia ixx="0.0283416" iyy="0.0298632" izz="0.0041652" ixy="0" ixz="0" iyz="0"/></inertial>
+    <inertial><origin xyz="-0.00898753 0 -0.167489"/><mass value="3.01762"/><inertia ixx="0.0160154" iyy="0.0181758" izz="0.00510778" ixy="0" ixz="0.000455279" iyz="0"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/l_shin_white.stl" scale="0.001 0.001 0.001"/></geometry><material name="white"/></visual>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/l_shin_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
     <collision><origin xyz="0 0 -0.162"/><geometry><cylinder radius="0.055" length="0.24"/></geometry></collision>
   </link>
   <link name="l_ankle">
-    <inertial><origin xyz="0 0 0"/><mass value="0.136843"/><inertia ixx="9.69306e-05" iyy="8.21059e-05" izz="9.69306e-05" ixy="0" ixz="0" iyz="0"/></inertial>
+    <inertial><origin xyz="0 0 0"/><mass value="0.109475"/><inertia ixx="7.75445e-05" iyy="6.56847e-05" izz="7.75445e-05" ixy="0" ixz="0" iyz="0"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/l_ankle_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
   </link>
   <link name="l_foot">
-    <inertial><origin xyz="-0.055931 0 -0.0213282"/><mass value="2.40954"/><inertia ixx="0.00742579" iyy="0.0178978" izz="0.0161603" ixy="0" ixz="0.00441609" iyz="0"/></inertial>
+    <inertial><origin xyz="0.0295 0 -0.066"/><mass value="0.547428"/><inertia ixx="0.00119595" iyy="0.00422048" izz="0.00496937" ixy="0" ixz="0" iyz="0"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/l_foot_white.stl" scale="0.001 0.001 0.001"/></geometry><material name="white"/></visual>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/l_foot_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
-    <collision><origin xyz="0.03 0 -0.08"/><geometry><box size="0.3 0.15 0.04"/></geometry></collision>
+    <collision><origin xyz="0.0295 0 -0.08"/><geometry><box size="0.296 0.146 0.04"/></geometry></collision>
   </link>
   <link name="r_hip_a">
-    <inertial><origin xyz="-0.0861893 0 0.00201944"/><mass value="2.78143"/><inertia ixx="0.00663178" iyy="0.00581078" izz="0.00555955" ixy="0" ixz="-0.000315611" iyz="0"/></inertial>
-    <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/r_hip_a_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
+    <inertial><origin xyz="-0.03 0 0.02"/><mass value="0.224677"/><inertia ixx="0.000243401" iyy="0.000361356" izz="0.00042127" ixy="0" ixz="0" iyz="0"/></inertial>
   </link>
   <link name="r_hip_b">
-    <inertial><origin xyz="0 0 0"/><mass value="0.213486"/><inertia ixx="0.000265078" iyy="0.000174347" izz="0.000265078" ixy="0" ixz="0" iyz="0"/></inertial>
+    <inertial><origin xyz="0 0 0"/><mass value="0.170789"/><inertia ixx="0.000212063" iyy="0.000139478" izz="0.000212063" ixy="0" ixz="0" iyz="0"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/r_hip_b_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
   </link>
   <link name="r_thigh">
-    <inertial><origin xyz="0.00267666 0 -0.19"/><mass value="4.26799"/><inertia ixx="0.123467" iyy="0.126559" izz="0.0103254" ixy="0" ixz="0" iyz="0"/></inertial>
+    <inertial><origin xyz="0.00323255 -0.000810831 -0.141516"/><mass value="4.69088"/><inertia ixx="0.0492086" iyy="0.0526587" izz="0.00938919" ixy="2.91899e-06" ixz="0.000509458" iyz="-8.93211e-05"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/r_thigh_white.stl" scale="0.001 0.001 0.001"/></geometry><material name="white"/></visual>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/r_thigh_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
     <collision><origin xyz="0 0 -0.19"/><geometry><cylinder radius="0.07" length="0.24"/></geometry></collision>
   </link>
   <link name="r_shin">
-    <inertial><origin xyz="0 0 -0.290158"/><mass value="2.26507"/><inertia ixx="0.0283416" iyy="0.0298632" izz="0.0041652" ixy="0" ixz="0" iyz="0"/></inertial>
+    <inertial><origin xyz="-0.00898753 0 -0.167489"/><mass value="3.01762"/><inertia ixx="0.0160154" iyy="0.0181758" izz="0.00510778" ixy="0" ixz="0.000455279" iyz="0"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/r_shin_white.stl" scale="0.001 0.001 0.001"/></geometry><material name="white"/></visual>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/r_shin_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
     <collision><origin xyz="0 0 -0.162"/><geometry><cylinder radius="0.055" length="0.24"/></geometry></collision>
   </link>
   <link name="r_ankle">
-    <inertial><origin xyz="0 0 0"/><mass value="0.136843"/><inertia ixx="9.69306e-05" iyy="8.21059e-05" izz="9.69306e-05" ixy="0" ixz="0" iyz="0"/></inertial>
+    <inertial><origin xyz="0 0 0"/><mass value="0.109475"/><inertia ixx="7.75445e-05" iyy="6.56847e-05" izz="7.75445e-05" ixy="0" ixz="0" iyz="0"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/r_ankle_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
   </link>
   <link name="r_foot">
-    <inertial><origin xyz="-0.055931 0 -0.0213282"/><mass value="2.40954"/><inertia ixx="0.00742579" iyy="0.0178978" izz="0.0161603" ixy="0" ixz="0.00441609" iyz="0"/></inertial>
+    <inertial><origin xyz="0.0295 0 -0.066"/><mass value="0.547428"/><inertia ixx="0.00119595" iyy="0.00422048" izz="0.00496937" ixy="0" ixz="0" iyz="0"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/r_foot_white.stl" scale="0.001 0.001 0.001"/></geometry><material name="white"/></visual>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/r_foot_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
-    <collision><origin xyz="0.03 0 -0.08"/><geometry><box size="0.3 0.15 0.04"/></geometry></collision>
+    <collision><origin xyz="0.0295 0 -0.08"/><geometry><box size="0.296 0.146 0.04"/></geometry></collision>
   </link>
   <link name="l_shoulder">
-    <inertial><origin xyz="0 0 0"/><mass value="0.496701"/><inertia ixx="0.000401569" iyy="0.000389333" izz="0.000345769" ixy="0" ixz="0" iyz="0"/></inertial>
+    <inertial><origin xyz="0 0 0"/><mass value="0.149361"/><inertia ixx="0.000124467" iyy="0.000159318" izz="0.000124467" ixy="0" ixz="0" iyz="0"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/l_shoulder_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
   </link>
   <link name="l_arm_a">
-    <inertial><origin xyz="0 0.012 0.01"/><mass value="0.829551"/><inertia ixx="0.00272369" iyy="0.00332512" izz="0.00293799" ixy="0" ixz="0" iyz="0"/></inertial>
+    <inertial><origin xyz="0 0.030391 -0.0302638"/><mass value="1.17495"/><inertia ixx="0.00396364" iyy="0.00391809" izz="0.00264804" ixy="0" ixz="0" iyz="0.000374979"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/l_arm_a_white.stl" scale="0.001 0.001 0.001"/></geometry><material name="white"/></visual>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/l_arm_a_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
   </link>
   <link name="l_upper_arm">
-    <inertial><origin xyz="0 0 -0.10451"/><mass value="0.723556"/><inertia ixx="0.00291092" iyy="0.00296385" izz="0.000882309" ixy="0" ixz="0" iyz="0"/></inertial>
+    <inertial><origin xyz="-0.03 0 -0.2"/><mass value="0.196576"/><inertia ixx="0.00034296" iyy="0.000375395" izz="0.000321927" ixy="0" ixz="0" iyz="0"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/l_upper_arm_white.stl" scale="0.001 0.001 0.001"/></geometry><material name="white"/></visual>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/l_upper_arm_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
-    <collision><origin xyz="0 0 -0.125"/><geometry><cylinder radius="0.045" length="0.175"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.138"/><geometry><cylinder radius="0.045" length="0.1932"/></geometry></collision>
   </link>
   <link name="l_forearm">
-    <inertial><origin xyz="0 0 -0.122291"/><mass value="0.908245"/><inertia ixx="0.0137427" iyy="0.0139856" izz="0.000810762" ixy="0" ixz="0" iyz="0"/></inertial>
+    <inertial><origin xyz="0 0 -0.13971"/><mass value="0.929051"/><inertia ixx="0.00914717" iyy="0.00948388" izz="0.0011026" ixy="0" ixz="0" iyz="0"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/l_forearm_white.stl" scale="0.001 0.001 0.001"/></geometry><material name="white"/></visual>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/l_forearm_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/l_forearm_cyan.stl" scale="0.001 0.001 0.001"/></geometry><material name="cyan"/></visual>
     <collision><origin xyz="0 0 -0.135"/><geometry><cylinder radius="0.04" length="0.27"/></geometry></collision>
   </link>
   <link name="r_shoulder">
-    <inertial><origin xyz="0 0 0"/><mass value="0.496701"/><inertia ixx="0.000401569" iyy="0.000389333" izz="0.000345769" ixy="0" ixz="0" iyz="0"/></inertial>
+    <inertial><origin xyz="0 0 0"/><mass value="0.149361"/><inertia ixx="0.000124467" iyy="0.000159318" izz="0.000124467" ixy="0" ixz="0" iyz="0"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/r_shoulder_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
   </link>
   <link name="r_arm_a">
-    <inertial><origin xyz="0 -0.012 0.01"/><mass value="0.829551"/><inertia ixx="0.00272369" iyy="0.00332512" izz="0.00293799" ixy="0" ixz="0" iyz="0"/></inertial>
+    <inertial><origin xyz="0 -0.030391 -0.0302638"/><mass value="1.17495"/><inertia ixx="0.00396364" iyy="0.00391809" izz="0.00264804" ixy="0" ixz="0" iyz="-0.000374979"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/r_arm_a_white.stl" scale="0.001 0.001 0.001"/></geometry><material name="white"/></visual>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/r_arm_a_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
   </link>
   <link name="r_upper_arm">
-    <inertial><origin xyz="0 0 -0.10451"/><mass value="0.723556"/><inertia ixx="0.00291092" iyy="0.00296385" izz="0.000882309" ixy="0" ixz="0" iyz="0"/></inertial>
+    <inertial><origin xyz="-0.03 0 -0.2"/><mass value="0.196576"/><inertia ixx="0.00034296" iyy="0.000375395" izz="0.000321927" ixy="0" ixz="0" iyz="0"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/r_upper_arm_white.stl" scale="0.001 0.001 0.001"/></geometry><material name="white"/></visual>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/r_upper_arm_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
-    <collision><origin xyz="0 0 -0.125"/><geometry><cylinder radius="0.045" length="0.175"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.138"/><geometry><cylinder radius="0.045" length="0.1932"/></geometry></collision>
   </link>
   <link name="r_forearm">
-    <inertial><origin xyz="0 0 -0.122291"/><mass value="0.908245"/><inertia ixx="0.0137427" iyy="0.0139856" izz="0.000810762" ixy="0" ixz="0" iyz="0"/></inertial>
+    <inertial><origin xyz="0 0 -0.13971"/><mass value="0.929051"/><inertia ixx="0.00914717" iyy="0.00948388" izz="0.0011026" ixy="0" ixz="0" iyz="0"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/r_forearm_white.stl" scale="0.001 0.001 0.001"/></geometry><material name="white"/></visual>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/r_forearm_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/r_forearm_cyan.stl" scale="0.001 0.001 0.001"/></geometry><material name="cyan"/></visual>
     <collision><origin xyz="0 0 -0.135"/><geometry><cylinder radius="0.04" length="0.27"/></geometry></collision>
   </link>
   <link name="neck">
-    <inertial><origin xyz="0 0 0.02"/><mass value="0.498567"/><inertia ixx="0.00030745" iyy="0.00030745" izz="0.000407163" ixy="0" ixz="0" iyz="0"/></inertial>
+    <inertial><origin xyz="0 0 0.034"/><mass value="0.500013"/><inertia ixx="0.000541681" iyy="0.000541681" izz="0.000675018" ixy="0" ixz="0" iyz="0"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/neck_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
   </link>
   <link name="head">
-    <inertial><origin xyz="0.00791112 0 0.0672445"/><mass value="0.914364"/><inertia ixx="0.0053107" iyy="0.00605267" izz="0.00351074" ixy="0" ixz="-0.000128437" iyz="0"/></inertial>
+    <inertial><origin xyz="0 0 0.0656615"/><mass value="0.799245"/><inertia ixx="0.00438329" iyy="0.00521309" izz="0.00332146" ixy="0" ixz="0" iyz="0"/></inertial>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/head_white.stl" scale="0.001 0.001 0.001"/></geometry><material name="white"/></visual>
     <visual><geometry><mesh filename="../../mechanical/generated/meshes/human/head_black.stl" scale="0.001 0.001 0.001"/></geometry><material name="black"/></visual>
     <collision><origin xyz="0 0 0.09"/><geometry><sphere radius="0.095"/></geometry></collision>
   </link>
   <joint name="l_hip_yaw" type="revolute"><parent link="trunk"/><child link="l_hip_a"/><origin xyz="0 0.1 0"/><axis xyz="0 0 1"/><limit lower="-0.69813" upper="0.69813" effort="36" velocity="50.3"/><dynamics damping="0.03579" friction="1.08"/></joint>
-  <joint name="l_hip_roll" type="revolute"><parent link="l_hip_a"/><child link="l_hip_b"/><origin xyz="0 0 0"/><axis xyz="1 0 0"/><limit lower="-0.43633" upper="0.69813" effort="120" velocity="20.9"/><dynamics damping="0.2871" friction="3.6"/></joint>
-  <joint name="l_hip_pitch" type="revolute"><parent link="l_hip_b"/><child link="l_thigh"/><origin xyz="0 0 0"/><axis xyz="0 1 0"/><limit lower="-1.6581" upper="0.69813" effort="120" velocity="20.9"/><dynamics damping="0.2871" friction="3.6"/></joint>
-  <joint name="l_knee" type="revolute"><parent link="l_thigh"/><child link="l_shin"/><origin xyz="0 0 -0.38"/><axis xyz="0 1 0"/><limit lower="0" upper="2.1817" effort="120" velocity="20.9"/><dynamics damping="0.2871" friction="3.6"/></joint>
-  <joint name="l_ankle_pitch" type="revolute"><parent link="l_shin"/><child link="l_ankle"/><origin xyz="0 0 -0.36"/><axis xyz="0 1 0"/><limit lower="-1.1345" upper="0.2618" effort="120" velocity="20.9"/><dynamics damping="0.2871" friction="3.6"/></joint>
+  <joint name="l_hip_roll" type="revolute"><parent link="l_hip_a"/><child link="l_hip_b"/><origin xyz="0 0 0"/><axis xyz="1 0 0"/><limit lower="-0.34907" upper="0.69813" effort="120" velocity="20.9"/><dynamics damping="0.2871" friction="3.6"/></joint>
+  <joint name="l_hip_pitch" type="revolute"><parent link="l_hip_b"/><child link="l_thigh"/><origin xyz="0 0 0"/><axis xyz="0 1 0"/><limit lower="-1.309" upper="0.69813" effort="60" velocity="20.4"/><dynamics damping="0.1471" friction="1.8"/></joint>
+  <joint name="l_knee" type="revolute"><parent link="l_thigh"/><child link="l_shin"/><origin xyz="0 0 -0.38"/><axis xyz="0 1 0"/><limit lower="0" upper="1.7453" effort="120" velocity="20.9"/><dynamics damping="0.2871" friction="3.6"/></joint>
+  <joint name="l_ankle_pitch" type="revolute"><parent link="l_shin"/><child link="l_ankle"/><origin xyz="0 0 -0.36"/><axis xyz="0 1 0"/><limit lower="-0.95993" upper="0.69813" effort="120" velocity="20.9"/><dynamics damping="0.2871" friction="3.6"/></joint>
   <joint name="l_ankle_roll" type="revolute"><parent link="l_ankle"/><child link="l_foot"/><origin xyz="0 0 0"/><axis xyz="1 0 0"/><limit lower="-0.5236" upper="0.5236" effort="60" velocity="20.4"/><dynamics damping="0.1471" friction="1.8"/></joint>
   <joint name="r_hip_yaw" type="revolute"><parent link="trunk"/><child link="r_hip_a"/><origin xyz="0 -0.1 0"/><axis xyz="0 0 1"/><limit lower="-0.69813" upper="0.69813" effort="36" velocity="50.3"/><dynamics damping="0.03579" friction="1.08"/></joint>
-  <joint name="r_hip_roll" type="revolute"><parent link="r_hip_a"/><child link="r_hip_b"/><origin xyz="0 0 0"/><axis xyz="1 0 0"/><limit lower="-0.69813" upper="0.43633" effort="120" velocity="20.9"/><dynamics damping="0.2871" friction="3.6"/></joint>
-  <joint name="r_hip_pitch" type="revolute"><parent link="r_hip_b"/><child link="r_thigh"/><origin xyz="0 0 0"/><axis xyz="0 1 0"/><limit lower="-1.6581" upper="0.69813" effort="120" velocity="20.9"/><dynamics damping="0.2871" friction="3.6"/></joint>
-  <joint name="r_knee" type="revolute"><parent link="r_thigh"/><child link="r_shin"/><origin xyz="0 0 -0.38"/><axis xyz="0 1 0"/><limit lower="0" upper="2.1817" effort="120" velocity="20.9"/><dynamics damping="0.2871" friction="3.6"/></joint>
-  <joint name="r_ankle_pitch" type="revolute"><parent link="r_shin"/><child link="r_ankle"/><origin xyz="0 0 -0.36"/><axis xyz="0 1 0"/><limit lower="-1.1345" upper="0.2618" effort="120" velocity="20.9"/><dynamics damping="0.2871" friction="3.6"/></joint>
+  <joint name="r_hip_roll" type="revolute"><parent link="r_hip_a"/><child link="r_hip_b"/><origin xyz="0 0 0"/><axis xyz="1 0 0"/><limit lower="-0.69813" upper="0.34907" effort="120" velocity="20.9"/><dynamics damping="0.2871" friction="3.6"/></joint>
+  <joint name="r_hip_pitch" type="revolute"><parent link="r_hip_b"/><child link="r_thigh"/><origin xyz="0 0 0"/><axis xyz="0 1 0"/><limit lower="-1.309" upper="0.69813" effort="60" velocity="20.4"/><dynamics damping="0.1471" friction="1.8"/></joint>
+  <joint name="r_knee" type="revolute"><parent link="r_thigh"/><child link="r_shin"/><origin xyz="0 0 -0.38"/><axis xyz="0 1 0"/><limit lower="0" upper="1.7453" effort="120" velocity="20.9"/><dynamics damping="0.2871" friction="3.6"/></joint>
+  <joint name="r_ankle_pitch" type="revolute"><parent link="r_shin"/><child link="r_ankle"/><origin xyz="0 0 -0.36"/><axis xyz="0 1 0"/><limit lower="-0.95993" upper="0.69813" effort="120" velocity="20.9"/><dynamics damping="0.2871" friction="3.6"/></joint>
   <joint name="r_ankle_roll" type="revolute"><parent link="r_ankle"/><child link="r_foot"/><origin xyz="0 0 0"/><axis xyz="1 0 0"/><limit lower="-0.5236" upper="0.5236" effort="60" velocity="20.4"/><dynamics damping="0.1471" friction="1.8"/></joint>
-  <joint name="l_shoulder_pitch" type="revolute"><parent link="trunk"/><child link="l_shoulder"/><origin xyz="0 0.225 0.545"/><axis xyz="0 1 0"/><limit lower="-2.9671" upper="1.0472" effort="14" velocity="33.0"/><dynamics damping="0.02121" friction="0.42"/></joint>
-  <joint name="l_shoulder_roll" type="revolute"><parent link="l_shoulder"/><child link="l_arm_a"/><origin xyz="0 0 0"/><axis xyz="1 0 0"/><limit lower="-0.087266" upper="2.618" effort="14" velocity="33.0"/><dynamics damping="0.02121" friction="0.42"/></joint>
-  <joint name="l_shoulder_yaw" type="revolute"><parent link="l_arm_a"/><child link="l_upper_arm"/><origin xyz="0 0 0"/><axis xyz="0 0 1"/><limit lower="-1.5708" upper="1.5708" effort="14" velocity="33.0"/><dynamics damping="0.02121" friction="0.42"/></joint>
-  <joint name="l_elbow" type="revolute"><parent link="l_upper_arm"/><child link="l_forearm"/><origin xyz="0 0 -0.25"/><axis xyz="0 1 0"/><limit lower="-2.2689" upper="0" effort="14" velocity="33.0"/><dynamics damping="0.02121" friction="0.42"/></joint>
-  <joint name="r_shoulder_pitch" type="revolute"><parent link="trunk"/><child link="r_shoulder"/><origin xyz="0 -0.225 0.545"/><axis xyz="0 1 0"/><limit lower="-2.9671" upper="1.0472" effort="14" velocity="33.0"/><dynamics damping="0.02121" friction="0.42"/></joint>
-  <joint name="r_shoulder_roll" type="revolute"><parent link="r_shoulder"/><child link="r_arm_a"/><origin xyz="0 0 0"/><axis xyz="1 0 0"/><limit lower="-2.618" upper="0.087266" effort="14" velocity="33.0"/><dynamics damping="0.02121" friction="0.42"/></joint>
-  <joint name="r_shoulder_yaw" type="revolute"><parent link="r_arm_a"/><child link="r_upper_arm"/><origin xyz="0 0 0"/><axis xyz="0 0 1"/><limit lower="-1.5708" upper="1.5708" effort="14" velocity="33.0"/><dynamics damping="0.02121" friction="0.42"/></joint>
-  <joint name="r_elbow" type="revolute"><parent link="r_upper_arm"/><child link="r_forearm"/><origin xyz="0 0 -0.25"/><axis xyz="0 1 0"/><limit lower="-2.2689" upper="0" effort="14" velocity="33.0"/><dynamics damping="0.02121" friction="0.42"/></joint>
-  <joint name="head_yaw" type="revolute"><parent link="trunk"/><child link="neck"/><origin xyz="0 0 0.625"/><axis xyz="0 0 1"/><limit lower="-1.3963" upper="1.3963" effort="5.5" velocity="50.3"/><dynamics damping="0.005467" friction="0.165"/></joint>
-  <joint name="head_pitch" type="revolute"><parent link="neck"/><child link="head"/><origin xyz="0 0 0.045"/><axis xyz="0 1 0"/><limit lower="-0.5236" upper="0.69813" effort="5.5" velocity="50.3"/><dynamics damping="0.005467" friction="0.165"/></joint>
+  <joint name="l_shoulder_pitch" type="revolute"><parent link="trunk"/><child link="l_shoulder"/><origin xyz="0 0.2 0.538"/><axis xyz="0 1 0"/><limit lower="-2.9671" upper="1.0472" effort="14" velocity="33.0"/><dynamics damping="0.02121" friction="0.42"/></joint>
+  <joint name="l_shoulder_roll" type="revolute"><parent link="l_shoulder"/><child link="l_arm_a"/><origin xyz="0 0 0"/><axis xyz="1 0 0"/><limit lower="-0.05236" upper="1.2217" effort="14" velocity="33.0"/><dynamics damping="0.02121" friction="0.42"/></joint>
+  <joint name="l_shoulder_yaw" type="revolute"><parent link="l_arm_a"/><child link="l_upper_arm"/><origin xyz="0.03 0.04 0"/><axis xyz="0 0 1"/><limit lower="-1.5708" upper="0.17453" effort="14" velocity="33.0"/><dynamics damping="0.02121" friction="0.42"/></joint>
+  <joint name="l_elbow" type="revolute"><parent link="l_upper_arm"/><child link="l_forearm"/><origin xyz="-0.03 0 -0.276"/><axis xyz="0 1 0"/><limit lower="-1.3963" upper="0" effort="14" velocity="33.0"/><dynamics damping="0.02121" friction="0.42"/></joint>
+  <joint name="r_shoulder_pitch" type="revolute"><parent link="trunk"/><child link="r_shoulder"/><origin xyz="0 -0.2 0.538"/><axis xyz="0 1 0"/><limit lower="-2.9671" upper="1.0472" effort="14" velocity="33.0"/><dynamics damping="0.02121" friction="0.42"/></joint>
+  <joint name="r_shoulder_roll" type="revolute"><parent link="r_shoulder"/><child link="r_arm_a"/><origin xyz="0 0 0"/><axis xyz="1 0 0"/><limit lower="-1.2217" upper="0.05236" effort="14" velocity="33.0"/><dynamics damping="0.02121" friction="0.42"/></joint>
+  <joint name="r_shoulder_yaw" type="revolute"><parent link="r_arm_a"/><child link="r_upper_arm"/><origin xyz="0.03 -0.04 0"/><axis xyz="0 0 1"/><limit lower="-0.17453" upper="1.5708" effort="14" velocity="33.0"/><dynamics damping="0.02121" friction="0.42"/></joint>
+  <joint name="r_elbow" type="revolute"><parent link="r_upper_arm"/><child link="r_forearm"/><origin xyz="-0.03 0 -0.276"/><axis xyz="0 1 0"/><limit lower="-1.3963" upper="0" effort="14" velocity="33.0"/><dynamics damping="0.02121" friction="0.42"/></joint>
+  <joint name="head_yaw" type="revolute"><parent link="trunk"/><child link="neck"/><origin xyz="0 0 0.612"/><axis xyz="0 0 1"/><limit lower="-1.3963" upper="1.3963" effort="5.5" velocity="50.3"/><dynamics damping="0.005467" friction="0.165"/></joint>
+  <joint name="head_pitch" type="revolute"><parent link="neck"/><child link="head"/><origin xyz="0 0 0.058"/><axis xyz="0 1 0"/><limit lower="-0.5236" upper="0.69813" effort="5.5" velocity="50.3"/><dynamics damping="0.005467" friction="0.165"/></joint>
   <link name="imu"/><joint name="imu_fixed" type="fixed"><parent link="trunk"/><child link="imu"/><origin xyz="0 0 0.36"/></joint>
 </robot>

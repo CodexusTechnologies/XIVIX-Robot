@@ -4,7 +4,7 @@ Builds links, masses, inertias and actuator placement from config/xivix.yaml. If
 been exported, shell masses come from the CAD volume report instead of the analytic estimate.
 """
 from __future__ import annotations
-import json, math
+import copy, json, math
 from dataclasses import dataclass, field
 from pathlib import Path
 import numpy as np, yaml
@@ -65,7 +65,6 @@ class Robot:
         self.sz.update(overrides or {})
         self.s = s = float(self.sz["scale"])
         self.g = {k: v * s for k, v in self.cfg["geometry"].items()}
-        self.g.update({k: v * s for k, v in self.sz["fit"]["geometry"].items()})
         self.g["height"] = self.g["hip_height"] + self.g["neck_height"] + self.g["neck_to_head"] + self.g["head_height"]
         self.pl = self._placement()
         self.gait = self._gait()
@@ -84,38 +83,51 @@ class Robot:
                     max_step=[g["max_step"][0]*s, g["max_step"][1]*s, math.radians(g["max_step"][2])],
                     preview_n=g["preview_n"], preview_time=g["preview_time"]*t)
 
-    def act(self, group): return self.catalogue[self.sz["actuators"][group]]
+    def act(self, group):
+        """Actuator seen from the joint: catalogue values, after the belt ratio if there is one."""
+        name, _, ratio = self.sz["actuators"][group].partition(" "); a = copy.deepcopy(self.catalogue[name]); a["belt"] = 1.0
+        if ratio:
+            k = a["belt"] = float(ratio.split(":")[0])
+            for q in ("stall", "rated"): a[q] = round(a[q] * k, 4)
+            a["speed"] = round(a["speed"] / k, 4); a["armature"] *= k * k
+        return a
 
     @property
-    def clr(self): return 0.0004 + 0.0002 * self.s
-
-    def limb_need(self, name):
-        """Smallest outer width (y) and depth (x) that encloses the limb's actuators."""
-        a = self.act({"thigh": "knee", "shin": "ankle_pitch", "upper_arm": "arm", "forearm": "arm"}[name])["size"]
-        pad = 2 * (self.sz["shell"]["thickness"] + self.clr)
-        return a[2] + pad, (a[1] if name == "upper_arm" else a[0]) + pad
-
-    def limb_box(self, name):
-        """Outer width and depth: the concept proportion, but never too small for the actuator."""
-        c = {"thigh": (0.150, 0.165), "shin": (0.110, 0.125), "upper_arm": (0.092, 0.100), "forearm": (0.080, 0.090)}[name]
-        w, d = self.limb_need(name)
-        return max(c[0] * self.s, w), max(c[1] * self.s, d)
+    def knee_yoke(self):
+        """Width across and thickness along the axis of the part the knee bracket straddles: servo, or belt pulley."""
+        a = self.act("knee")["size"]
+        return (a[0], a[2]) if self.sz["bus"] == "servo" else (0.080 * self.s, 0.096 * self.s)
 
     def _placement(self):
-        """Actuator positions in their link frames. CAD and simulation both read this table."""
-        s, g, A = self.s, self.g, self.act
-        w, h, d = 0, 1, 2
-        ya, ro, hp, an, ap, ar, hd = (A(k) for k in ("hip_yaw", "hip_roll", "hip_pitch", "ankle_roll", "ankle_pitch", "arm", "head"))
-        off = lambda a: a["size"][h] / 2 - a["axis_from_end"]      # axis to body centre
-        pl = {}
-        pl["hyaw"] = (off(ya), g["hip_offset_y"], hp["axis_from_end"] + 0.001 + ya["size"][d]/2)
-        pl["hroll"] = (-(hp["size"][w]/2 + 0.001 + ro["size"][d]/2), 0, off(ro))
-        pl["hpitch"] = (0, 0, -off(hp)); pl["knee"] = (0, 0, -g["thigh"] + off(A("knee"))); pl["apitch"] = (0, 0, -g["shin"] + off(ap))
-        pl["aroll"] = (-(max(0.040*s, self.limb_need("shin")[1]/2 + 0.0005) + an["size"][d]/2), 0, off(an))
-        pl["spitch"] = (0, .1325*s*self.sz["fit"]["torso"] - ar["size"][d]/2, g["shoulder_height"] - off(ar))
-        pl["sroll"] = (0, 0, -off(ar)); pl["syaw"] = (off(ar) * 0, 0, -(ar["size"][h] - ar["axis_from_end"]) - .0005 - ar["size"][d]/2)
-        pl["elbow"] = (0, 0, -off(ar))
-        pl["hdyaw"] = (0, 0, g["neck_height"] - .001 - hd["size"][d]/2); pl["hdpitch"] = (0, 0, off(hd))
+        """Where every motor sits in its link frame: {key: (xyz, envelope xyz, round axis or None)}.
+
+        CAD, packaging check and simulation all read this table. Joints are driven directly where the motor fits on
+        the axis. Elsewhere rods (hip yaw, hip roll, ankle) or a toothed belt (Junior and Human knee) carry the motion,
+        which is what lets all three sizes share the same slim limbs. The elbow motor lies in the forearm and drives by rod. The hip-roll motor sits in the thigh: its rod ends on
+        the hip-pitch axis, so swinging the leg does not disturb it."""
+        s, g, A, servo = self.s, self.g, self.act, self.sz["bus"] == "servo"
+        ya, ro, hp, kn, an, ap, ar, hd = (A(k) for k in ("hip_yaw", "hip_roll", "hip_pitch", "knee", "ankle_roll", "ankle_pitch", "arm", "head"))
+        off = lambda a: a["size"][1] / 2 - a["axis_from_end"]      # axis to body centre
+        def env(a, ax, flat=False):
+            w, h, d = a["size"]
+            return {"y": (h, d, w) if flat else (w, d, h), "x": (d, w, h), "z": (h, w, d)}[ax], None if servo else ax
+        R = lambda a: a["size"][0] / 2; drum = .058*s; pl = {}
+        # pelvis: both yaw motors side by side on the centre line
+        pl["hyaw"] = ((0, ya["size"][0]/2 + .001*s, drum + ya["size"][2]/2), *env(ya, "z"))
+        if servo:
+            pl["hpitch"] = ((0, 0, -off(hp)), *env(hp, "y")); pl["knee"] = ((0, 0, -g["thigh"] + off(kn)), *env(kn, "y"))
+            pl["hroll"] = ((.002*s, 0, -.103*s - ro["size"][1]/2), *env(ro, "x"))
+            z = -.060*s; pl["apitch"] = ((-.014*s, 0, z - ap["size"][0]/2), *env(ap, "y", True)); z -= ap["size"][0] + .003*s
+            pl["aroll"] = ((-.004*s, 0, z - an["size"][1]/2), *env(an, "x"))
+            aw, ah, ad = ar["size"]; pl["spitch"] = ((0, .1445*s - ad/2, g["shoulder_height"] - off(ar)), *env(ar, "y"))
+            pl["sroll"] = ((0, off(ar), 0), (ad, ah, aw), None); pl["syaw"] = ((0, g["shoulder_drop_y"], -aw/2 - .0005 - ad/2), *env(ar, "z")); pl["elbow"] = ((0, 0, -.030*s - ah/2), *env(ar, "x"))
+            pl["hdyaw"] = ((-off(hd), 0, g["neck_height"] - .066*s - hd["size"][2]/2), *env(hd, "z")); pl["hdpitch"] = ((0, 0, off(hd)), *env(hd, "y"))
+        else:
+            pl["hpitch"] = ((0, 0, 0), *env(hp, "y")); z = -.058*s; pl["hroll"] = ((.004*s, 0, z - R(ro)), *env(ro, "y")); z -= 2*R(ro) + .001*s; pl["knee"] = ((.004*s, 0, z - R(kn)), *env(kn, "y"))
+            z = -.058*s; pl["apitch"] = ((-.012*s, 0, z - R(ap)), *env(ap, "y")); z -= 2*R(ap) + .001*s; pl["aroll"] = ((-.005*s, 0, z - R(an)), *env(an, "y"))
+            pl["spitch"] = ((0, .1445*s - ar["size"][2]/2, g["shoulder_height"] - max(0, R(ar) - .040*s)), *env(ar, "y"))
+            pl["sroll"] = ((0, g["shoulder_drop_y"] if R(ar) > .038*s else 0, 0), *env(ar, "x")); pl["syaw"] = ((0, g["shoulder_drop_y"], -R(ar) - .001*s - ar["size"][2]/2), *env(ar, "z")); pl["elbow"] = ((0, 0, -.034*s - R(ar)), *env(ar, "y"))
+            pl["hdyaw"] = ((0, 0, g["neck_height"] - .001 - hd["size"][2]/2), *env(hd, "z")); pl["hdpitch"] = ((0, 0, .020*s), *env(hd, "y"))
         return pl
 
     # ------------------------------------------------------------------ build
@@ -125,7 +137,7 @@ class Robot:
         if self.cad and name in self.cad["parts"]:
             return self.cad["parts"][name]["volume_m3"] * sh["density"] * sh["frame_factor"]
         area = 2 * (w*h + d*h) + 2 * w*d * 0.6
-        return 0.85 * area * sh["thickness"] * sh["density"] * sh["frame_factor"]
+        return 0.85 * area * self.cfg["wall"] * self.s * sh["density"] * sh["frame_factor"]
 
     def _build(self):
         g, s, pl = self.g, self.s, self.pl
@@ -134,53 +146,43 @@ class Robot:
             L[link].parts.append(Body(part, self._shell(part, w, d, h, link), np.array(pos, float), np.array([d, w, h], float)))
         def lump(link, name, m, pos, size):
             L[link].parts.append(Body(name, m, np.array(pos, float), np.array(size, float)))
-        def act(link, name, group, pos, axis):
-            a = self.act(group); w, h, d = a["size"]
-            box = {"y": (w, d, h), "x": (d, w, h), "z": (h, w, d)}[axis]
-            lump(link, name, a["mass"], pos, box)
+        def act(link, name, group, key, sg=1):
+            p, e, _ = pl[key]; lump(link, name, self.act(group)["mass"], (p[0], sg*p[1], p[2]), e)
 
         A = self.act
         # trunk frame origin: midpoint between the hip centres
-        shell("trunk", "pelvis", (0, 0, 0.035*s), .27*s, .20*s, .20*s)
-        shell("trunk", "waist", (0, 0, 0.165*s), .17*s, .15*s, .06*s)
-        shell("trunk", "torso", (0.005*s, 0, 0.385*s), .34*s, .22*s, .40*s)
-        lump("trunk", "battery", self.sz["battery"]["mass"], (-0.025*s, 0, 0.28*s), (.10*s, .22*s, .12*s))
-        lump("trunk", "electronics", self.sz["electronics"]["mass"], (0.03*s, 0, 0.42*s), (.03*s, .26*s, .26*s))
-        off = {}
+        shell("trunk", "pelvis", (0, 0, 0.060*s), .26*s, .18*s, .22*s)
+        shell("trunk", "waist", (0, 0, 0.180*s), .16*s, .16*s, .03*s)
+        shell("trunk", "torso", (0.008*s, 0, 0.400*s), .35*s, .23*s, .40*s)
+        lump("trunk", "battery", self.sz["battery"]["mass"], (-0.020*s, 0, 0.265*s), (.09*s, .22*s, .12*s))
+        lump("trunk", "electronics", self.sz["electronics"]["mass"], (0.070*s, 0, 0.42*s), (.03*s, .20*s, .22*s))
         for side, sg in (("l", 1), ("r", -1)):
-            hy = sg * g["hip_offset_y"]
-            act("trunk", f"{side}_hip_yaw_act", "hip_yaw", (pl["hyaw"][0], sg*pl["hyaw"][1], pl["hyaw"][2]), "z")
-            act(f"{side}_hip_a", f"{side}_hip_roll_act", "hip_roll", pl["hroll"], "x")
+            act("trunk", f"{side}_hip_yaw_act", "hip_yaw", "hyaw", sg)
+            act(f"{side}_thigh", f"{side}_hip_roll_act", "hip_roll", "hroll")
             shell(f"{side}_hip_a", "hip_yoke_a", (-.03*s, 0, .02*s), .09*s, .12*s, .07*s)
-            shell(f"{side}_hip_a", "hip_cover", pl["hroll"], .12*s, .08*s, .13*s)
             shell(f"{side}_hip_b", "hip_yoke_b", (0, 0, 0), .10*s, .07*s, .07*s)
-            tw, td = self.limb_box("thigh")
-            shell(f"{side}_thigh", "thigh", (0.008*s, 0, -g["thigh"]*.5), tw, td, g["thigh"]*.9)
-            act(f"{side}_thigh", f"{side}_hip_pitch_act", "hip_pitch", pl["hpitch"], "y")
-            act(f"{side}_thigh", f"{side}_knee_act", "knee", pl["knee"], "y")
-            sw, sd = self.limb_box("shin")
-            shell(f"{side}_shin", "shin", (0, 0, -g["shin"]*.48), sw, sd, g["shin"]*.86)
-            act(f"{side}_shin", f"{side}_ankle_pitch_act", "ankle_pitch", pl["apitch"], "y")
+            shell(f"{side}_thigh", "thigh", (0.004*s, sg*.004*s, -.165*s), .150*s, .165*s, .34*s)
+            act(f"{side}_thigh", f"{side}_hip_pitch_act", "hip_pitch", "hpitch")
+            act(f"{side}_thigh", f"{side}_knee_act", "knee", "knee")
+            shell(f"{side}_shin", "shin", (-.008*s, 0, -.185*s), .115*s, .135*s, .28*s)
+            act(f"{side}_shin", f"{side}_ankle_pitch_act", "ankle_pitch", "apitch")
+            act(f"{side}_shin", f"{side}_ankle_roll_act", "ankle_roll", "aroll")
             shell(f"{side}_ankle", "ankle_cross", (0, 0, 0), .07*s, .06*s, .06*s)
-            shell(f"{side}_foot", "foot", (g["foot_center_x"], 0, -g["ankle_height"]*.72), g["foot_width"], g["foot_length"], .055*s)
-            act(f"{side}_foot", f"{side}_ankle_roll_act", "ankle_roll", pl["aroll"], "x")
-            shell(f"{side}_foot", "heel_cover", pl["aroll"], .10*s, .06*s, .12*s)
+            shell(f"{side}_foot", "foot", (g["foot_center_x"], 0, -g["ankle_height"]*.66), g["foot_width"], g["foot_length"], .07*s)
             # arms
-            act("trunk", f"{side}_shoulder_pitch_act", "arm", (0, sg*pl["spitch"][1], pl["spitch"][2]), "y")
+            act("trunk", f"{side}_shoulder_pitch_act", "arm", "spitch", sg)
             shell(f"{side}_shoulder", "shoulder_yoke", (0, 0, 0), .06*s, .08*s, .08*s)
-            act(f"{side}_shoulder", f"{side}_shoulder_roll_act", "arm", pl["sroll"], "x")
-            shell(f"{side}_arm_a", "pauldron", (0, sg*.012*s, 0.01*s), .13*s, .16*s, .15*s)
-            uw, ud = self.limb_box("upper_arm")
-            shell(f"{side}_upper_arm", "upper_arm", (0, 0, -g["upper_arm"]*.55), uw, ud, g["upper_arm"]*.8)
-            act(f"{side}_upper_arm", f"{side}_shoulder_yaw_act", "arm", pl["syaw"], "z")
-            fw, fd = self.limb_box("forearm")
-            shell(f"{side}_forearm", "forearm", (0, 0, -g["forearm"]*.5), fw, fd, g["forearm"]*.85)
-            act(f"{side}_forearm", f"{side}_elbow_act", "arm", pl["elbow"], "y")
+            act(f"{side}_arm_a", f"{side}_shoulder_roll_act", "arm", "sroll", sg)
+            shell(f"{side}_arm_a", "pauldron", (0, sg*.042*s, -0.030*s), .124*s, .155*s, .20*s)
+            shell(f"{side}_upper_arm", "upper_arm", (-g["shoulder_yaw_x"], 0, -.20*s), .094*s, .104*s, .11*s)
+            act(f"{side}_arm_a", f"{side}_shoulder_yaw_act", "arm", "syaw", sg)
+            shell(f"{side}_forearm", "forearm", (0, 0, -.115*s), .092*s, .115*s, .19*s)
+            act(f"{side}_forearm", f"{side}_elbow_act", "arm", "elbow")
             shell(f"{side}_forearm", "hand", (0, 0, -g["forearm"] - g["hand"]*.45), .035*s, .09*s, g["hand"]*.8)
-        act("trunk", "head_yaw_act", "head", pl["hdyaw"], "z")
-        shell("neck", "neck_ring", (0, 0, .02*s), .07*s, .07*s, .05*s)
-        shell("head", "head", (.01*s, 0, .085*s), .150*s, .185*s, .215*s)
-        act("head", "head_pitch_act", "head", pl["hdpitch"], "y")
+        act("trunk", "head_yaw_act", "head", "hdyaw")
+        shell("neck", "neck_ring", (0, 0, .034*s), .09*s, .09*s, .07*s)
+        shell("head", "head", (0, 0, .080*s), .155*s, .200*s, .225*s)
+        act("head", "head_pitch_act", "head", "hdpitch")
         self.links = L
 
         def org(n):
@@ -188,14 +190,10 @@ class Robot:
             return {"hip_yaw": (0, side*g["hip_offset_y"], 0), "hip_roll": (0,)*3, "hip_pitch": (0,)*3,
                     "knee": (0, 0, -g["thigh"]), "ankle_pitch": (0, 0, -g["shin"]), "ankle_roll": (0,)*3,
                     "shoulder_pitch": (0, side*g["shoulder_offset_y"], g["shoulder_height"]), "shoulder_roll": (0,)*3,
-                    "shoulder_yaw": (0,)*3, "elbow": (0, 0, -g["upper_arm"]),
+                    "shoulder_yaw": (g["shoulder_yaw_x"], side*g["shoulder_drop_y"], 0), "elbow": (-g["shoulder_yaw_x"], 0, -g["upper_arm"]),
                     "head_yaw": (0, 0, g["neck_height"]), "head_pitch": (0, 0, g["neck_to_head"])}[n[2:] if n[1] == "_" else n]
-        self.joints = [Joint(j["name"], j["parent"], j["child"], j["axis"], *np.radians(self._lim(j)), j["group"], j["id"],
+        self.joints = [Joint(j["name"], j["parent"], j["child"], j["axis"], *np.radians(j["lim"]), j["group"], j["id"],
                              np.array(org(j["name"]), float), A(j["group"]), self.sz["actuators"][j["group"]]) for j in self.cfg["joints"]]
-
-    def _lim(self, j):
-        lo, hi = j["lim"]
-        return (lo, min(hi, self.sz["fit"]["ankle_pitch_max"])) if j["group"] == "ankle_pitch" else (lo, hi)
 
     # ------------------------------------------------------------- kinematics
     @property

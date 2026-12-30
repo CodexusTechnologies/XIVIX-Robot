@@ -9,4 +9,4 @@ python3 -m xivix.export                           # URDF, MuJoCo, Webots, dashbo
 python3 -m xivix.study                            # torque, power, walking, push and standing results
 cd ..
 python3 mechanical/fem.py                         # knee-bracket stress with the new loads
-python3 mechanical/fit_check.py                   # do the real parts fit inside the shells?
+python3 mechanical/fit_check.py                   # do the motors fit, does the armour clear itself, are the sizes identical?

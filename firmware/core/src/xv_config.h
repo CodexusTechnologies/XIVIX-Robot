@@ -34,6 +34,7 @@ typedef struct {
     float v_cell_warn, v_cell_cut; int cells; float i_batt_max;
     float t_warn, t_trip;
     xv_bus_t bus;
+    float belt[XV_NJ];          /* motor turns per joint turn; torque and speed above are at the joint */
 } xv_config_t;
 
 extern const xv_config_t xv_config_mini, xv_config_junior, xv_config_human;

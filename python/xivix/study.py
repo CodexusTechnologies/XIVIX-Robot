@@ -48,7 +48,7 @@ def main():
     with mp.Pool(max(1, mp.cpu_count())) as p:
         t = dict(p.map(torque, SIZES, 1)); (OUT/"torque.json").write_text(json.dumps(t, indent=1)); print("torque done", flush=True)
         for s in SIZES: print(s, t[s]["ok"], t[s]["mass_kg"], "kg", t[s]["walk_power_w"], "W", t[s]["runtime_min"], "min", {g: (v["p99_nm"], v["peak_margin"], v["thermal_use"]) for g, v in t[s]["joints"].items()}, flush=True)
-        w = p.map(walk_trial, [(s, i) for s in SIZES for i in range(10)], 1); walk = {s: dict(passed=sum(r[2] for r in w if r[0] == s), trials=10, runs=[r[1:] for r in w if r[0] == s]) for s in SIZES}; print({s: walk[s]["passed"] for s in SIZES}, flush=True)
+        w = p.map(walk_trial, [(s, i) for s in SIZES for i in range(30)], 1); walk = {s: dict(passed=sum(r[2] for r in w if r[0] == s), trials=30, runs=[r[1:] for r in w if r[0] == s]) for s in SIZES}; print({s: walk[s]["passed"] for s in SIZES}, flush=True)
         F = (.2, .4, .6, .8); q = p.map(push_trial, [(s, f, a, m) for s in SIZES for f in F for a in np.linspace(0, 2*np.pi, 8, endpoint=False) for m in (False, True)], 1)
         push = {s: {("walking" if m else "standing"): {str(f): sum(r[3] for r in q if r[:3] == (s, f, m)) for f in F} for m in (False, True)} | dict(unit_impulse_ns=round(next(r[4] for r in q if r[0] == s and r[1] == .2)/.2, 3), directions=8) for s in SIZES}; print(push, flush=True)
         st = p.map(stand10, SIZES, 1) if full else []

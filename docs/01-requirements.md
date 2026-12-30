@@ -30,17 +30,17 @@ Main uses: greet visitors, perform a gesture on request, walk under remote contr
 
 | Target | Goal | Simulation | Hardware |
 |---|---|---|---|
-| Height, Mini | about 34 cm | 35 cm | not built |
-| Mass, Mini | 1.0 kg or less | 0.91 kg | not built |
+| Height, Mini | about 34 cm | 43 cm | not built |
+| Mass, Mini | 1.0 kg or less | 0.88 kg | not built |
 | Stand unaided | 10 min | 10 min, all sizes | to test |
-| Straight walk | 3 m, 8 of 10 | 10 of 10, all sizes | to test |
-| Runtime | 30 min | 67 min | to test |
+| Straight walk | 3 m, 8 of 10 | 30 of 30, all sizes | to test |
+| Runtime | 30 min | 72 min | to test |
 | E-stop removes power | under 100 ms | 53 ms worst case (ngspice) | to test |
 | Telemetry delivered | 99 % | no frame lost in the local end-to-end test | to test over Wi-Fi |
 | Dashboard delay | under 1 s | under 1 s, 99th percentile | to test over Wi-Fi |
 | Shared firmware between sizes | over 90 % | checked by a test | same code |
 
-The Mini is 1 cm taller than planned. A real neck servo does not fit in a pure 0.2-scale neck.
+The Mini is quarter scale, 43 cm, instead of the planned 34 cm. All three sizes share one body, and the smallest suitable servos do not fit inside its arms and shins below that size.
 
 ## Safety
 

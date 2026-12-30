@@ -9,6 +9,7 @@
 | Battery fire | low | high | Fuse, protected pack, voltage cut-off, checklist |
 | Child injury | low | high | Low power, rounded shells, pinch review, laboratory tests before sale |
 | Voice fails with real speakers | high | low | Trained on synthetic speech only. Record at least 50 people, retrain |
-| Human size underpowered | medium | medium | Three joints are below the 2x margin. Concept only |
+| Human size underpowered | medium | medium | Margins are only just 2x and the motor data are estimates. Concept only |
+| Rods and belts add play | medium | medium | Ball links without slack, belt tensioners, measure play on the first leg |
 | Part supply | medium | medium | Second source per part before ordering |
 | Security breach | low | high | TLS, per-robot accounts, hash-checked updates. Signed firmware is still to do |

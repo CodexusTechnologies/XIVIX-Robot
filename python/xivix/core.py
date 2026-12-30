@@ -22,7 +22,7 @@ class Config(C.Structure):
                 ("n_preview", C.c_int), ("dt_gait", C.c_float), ("ki", C.c_float), ("kx", C.c_float*3), ("kp", C.c_float*96),
                 ("k_tilt", C.c_float), ("k_rate", C.c_float), ("k_step", C.c_float), ("q_min", C.c_float*NJ), ("q_max", C.c_float*NJ),
                 ("tau_stall", C.c_float*NJ), ("tau_rated", C.c_float*NJ), ("qd_max", C.c_float*NJ), ("v_cell_warn", C.c_float), ("v_cell_cut", C.c_float),
-                ("cells", C.c_int), ("i_batt_max", C.c_float), ("t_warn", C.c_float), ("t_trip", C.c_float), ("bus", C.c_int)]
+                ("cells", C.c_int), ("i_batt_max", C.c_float), ("t_warn", C.c_float), ("t_trip", C.c_float), ("bus", C.c_int), ("belt", C.c_float*NJ)]
 
 
 class Outputs(C.Structure):

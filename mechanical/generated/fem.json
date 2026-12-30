@@ -1,32 +1,32 @@
 {
  "mini": {
-  "material": "PETG, 100 % infill, across layers",
-  "elements": 5410,
-  "torque_nm": 0.67,
-  "axial_n": 17.9,
-  "stress_mpa": 17.3,
-  "yield_mpa": 28,
-  "safety": 1.62,
-  "deflection_mm": 0.05
+  "material": "Aluminium 5052-H32 sheet, 2 mm",
+  "elements": 6644,
+  "torque_nm": 0.782,
+  "axial_n": 17.3,
+  "stress_mpa": 24.9,
+  "yield_mpa": 193,
+  "safety": 7.76,
+  "deflection_mm": 0.002
  },
  "junior": {
   "material": "Aluminium 6061-T6",
-  "elements": 9233,
-  "torque_nm": 19.44,
-  "axial_n": 232.2,
-  "stress_mpa": 13.6,
+  "elements": 5556,
+  "torque_nm": 13.86,
+  "axial_n": 167.3,
+  "stress_mpa": 46.8,
   "yield_mpa": 276,
-  "safety": 20.35,
-  "deflection_mm": 0.004
+  "safety": 5.9,
+  "deflection_mm": 0.007
  },
  "human": {
   "material": "Aluminium 7075-T6",
-  "elements": 6335,
-  "torque_nm": 139.2,
-  "axial_n": 955.1,
-  "stress_mpa": 27.3,
+  "elements": 5565,
+  "torque_nm": 112.8,
+  "axial_n": 775.6,
+  "stress_mpa": 46.3,
   "yield_mpa": 503,
-  "safety": 18.42,
-  "deflection_mm": 0.015
+  "safety": 10.87,
+  "deflection_mm": 0.014
  }
 }
