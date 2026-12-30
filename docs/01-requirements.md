@@ -15,7 +15,7 @@ Main uses: greet visitors, perform a gesture on request, walk under remote contr
 
 | ID | Requirement | Checked by |
 |---|---|---|
-| F1 | 22 joints: legs 6+6, arms 4+4, head 2 | `tests/test_simulation.py` |
+| F1 | 24 joints: legs 6+6, arms 5+5 with wrists, head 2 | `tests/test_simulation.py` |
 | F2 | Stand, balance, walk in all directions, turn, stop | simulation, two physics engines |
 | F3 | Eight gestures, all stable on two feet | `test_gestures_are_stable` |
 | F4 | Notice a fall, tuck, go limp | `test_hard_shove_triggers_safe_fall` |
@@ -31,10 +31,10 @@ Main uses: greet visitors, perform a gesture on request, walk under remote contr
 | Target | Goal | Simulation | Hardware |
 |---|---|---|---|
 | Height, Mini | about 34 cm | 43 cm | not built |
-| Mass, Mini | 1.0 kg or less | 0.88 kg | not built |
+| Mass, Mini | 1.0 kg or less | 0.93 kg | not built |
 | Stand unaided | 10 min | 10 min, all sizes | to test |
 | Straight walk | 3 m, 8 of 10 | 30 of 30, all sizes | to test |
-| Runtime | 30 min | 72 min | to test |
+| Runtime | 30 min | 71 min | to test |
 | E-stop removes power | under 100 ms | 53 ms worst case (ngspice) | to test |
 | Telemetry delivered | 99 % | no frame lost in the local end-to-end test | to test over Wi-Fi |
 | Dashboard delay | under 1 s | under 1 s, 99th percentile | to test over Wi-Fi |

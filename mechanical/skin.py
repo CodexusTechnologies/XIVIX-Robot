@@ -11,7 +11,7 @@ import Part
 V = App.Vector
 WALL = 5.2                       # shell wall at full scale: 1.3 mm Mini, 2.6 mm Junior, 5.2 mm Human
 HIP_Y, THIGH, SHIN, ANKLE_H = 100, 380, 360, 100
-SH_Y, SH_Z, UARM, YAW_X, ARM_Y, FARM = 200, 538, 276, 30, 40, 225
+SH_Y, SH_Z, UARM, YAW_X, ARM_Y, FARM = 200, 538, 318, 30, 40, 222
 NECK_Z, N2H = 612, 58
 R_HIP, R_KNEE, R_ANKLE, R_ELBOW = 50, 55, 31, 33     # black joint drums
 
@@ -76,6 +76,9 @@ def cyl(ax, cx, cy, cz, r, h, ch=0.0):
 def prism(pts, ax, lo, hi):
     """Extrude a polygon: ax 'x' takes (y, z) points, 'y' takes (x, z) points."""
     q = [V(lo, a, b) if ax == "x" else V(a, lo, b) for a, b in pts]; return Part.Face(Part.makePolygon(q + [q[0]])).extrude(V(hi - lo, 0, 0) if ax == "x" else V(0, hi - lo, 0))
+def slot(y, dy, grow=0.0):
+    """Rounded opening for the shoulder joint, along y."""
+    b = Part.makeBox(118 + 2*grow, dy, 92 + 2*grow, V(-59 - grow, y - dy/2, -46 - grow)); return b.makeFillet(24, [e for e in b.Edges if e.BoundBox.YLength > dy - 1 and e.BoundBox.XLength < 1])
 def fuse(*s): return s[0].multiFuse(list(s[1:])) if len(s) > 1 else s[0]
 def cut(a, *b): return a.cut(b[0] if len(b) == 1 else Part.makeCompound(list(b)))
 def both(p): return [p, p.mirror(V(0, 0, 0), V(0, 1, 0))]
@@ -187,41 +190,41 @@ def build():
         # pauldron: rounded armour bell around the roll and yaw motors; the arm hangs from its middle, ARM_Y out
         D = [(-138, octo(130, 80, -80, .56, .56, .28, .28, 26, 46)), (-124, octo(135, 82, -82, .56, .56, .28, .28, 27, 48)), (-50, octo(130, 81, -81, .56, .56, .28, .28, 28, 49)), (4, octo(122, 78, -78, .56, .56, .28, .28, 30, 48)), (40, octo(110, 70, -70, .60, .60, .28, .28, 30, 46)), (60, octo(86, 55, -55, .58, .58, .28, .28, 30, 43)), (71, octo(60, 39, -39, .58, .58, .28, .28, 22, 40))]
         D = [(z, o(p)) for z, p in D]; pa = soften(soften(loft(D), 8, [71]), 5, [-138]); d_core = loft(D, 3.6, -4, 4)
-        pa = groove(cut(pa, loft(D, WALL, -2, -WALL), box(0, -sg*20, -4, 92, 60, 92)), d_core, box(0, 0, -120, 400, 400, 3))
+        pa = groove(cut(pa, loft(D, WALL, -2, -WALL), slot(-sg*20, 60, 0)), d_core, box(0, 0, -120, 400, 400, 3))
         part(f"{side}_arm_a", f"{side}_pauldron", pa)
+        add(f"{side}_arm_a", "black", cut(slot(-sg*10.5, 5, -1.2), cyl("y", 0, -sg*10, 0, 30, 20)), cyl("y", 0, -sg*12, 0, 29, 12, 2))
         cuff = [(-150, inset(D[0][1], 8)), (-132, inset(D[1][1], 8))]; add(f"{side}_arm_a", "black", loft(cuff))
         ENV[f"{side}_arm_a"] = [loft(D, WALL, -2, -WALL), loft(cuff), box(0, -sg*20, -4, 110, 60, 92)]
         grow = loft([(z, inset(p, -2.2)) for z, p in D]); add(f"{side}_arm_a", "black", cyl("x", 80, sg*6, -92, 9, 60).common(grow).cut(d_core))
         # upper arm: slim and hollow. The link frame sits on the yaw axis, YAW_X ahead of the arm centre line
-        U = [(-268, octo(82, 42, -44, .56, .58, .30, .30, 20)), (-240, octo(88, 47, -49, .56, .58, .30, .30, 22)), (-195, octo(96, 53, -55, .54, .58, .31, .31, 24)), (-151, octo(94, 52, -54, .54, .58, .31, .31, 24))]
-        ua = soften(loft(U), 3, [-268]); u_core = loft(U, 3.6, -4, 4)
-        flex = prism([(400, -320), (400, -248), (50, -250), (20, -258), (-30, -266), (-400, -266), (-400, -320)], "y", -300, 300)
-        ua = groove(cut(ua, loft(U, WALL, -2, 2), flex, cyl("y", 0, 0, -UARM, R_ELBOW + 2, 300)), u_core, box(-3, 0, -205, 3.2, 300, 70))
-        ua.translate(V(-YAW_X, 0, 0)); part(f"{side}_upper_arm", f"{side}_upper_arm", ua); add(f"{side}_upper_arm", "black", cyl("z", -YAW_X, 0, -158, 38, 18))
+        U = [(-310, octo(80, 40, -52, .56, .60, .30, .30, 20)), (-285, octo(94, 51, -72, .75, .78, .20, .20, 14)), (-250, octo(99, 53, -75, .75, .78, .20, .20, 15)), (-200, octo(100, 54, -76, .75, .78, .20, .20, 15)), (-151, octo(99, 53, -74, .75, .78, .20, .20, 15))]
+        ua = soften(loft(U), 3, [-310]); u_core = loft(U, 3.6, -4, 4)
+        flex = prism([(400, -400), (400, -281), (54, -284), (20, -296), (-30, -307), (-400, -307), (-400, -400)], "y", -300, 300)
+        ua = groove(cut(ua, loft(U, WALL, -2, 2), flex, cyl("y", 0, 0, -UARM, R_ELBOW + 2, 300)), u_core, box(-11, 0, -222, 3.2, 300, 90))
+        e = loft(U, WALL, -2, 2); e.translate(V(-YAW_X, 0, 0)); ENV[f"{side}_upper_arm"] = [e]; ua.translate(V(-YAW_X, 0, 0)); part(f"{side}_upper_arm", f"{side}_upper_arm", ua); add(f"{side}_upper_arm", "black", cyl("z", -YAW_X - 6, 0, -151, 42, 6))
         for k in (1, -1):
             for q in (cut(cyl("y", -YAW_X, k*43, -UARM, 25, 8, 2), cyl("y", -YAW_X, k*47, -UARM, 17, 5)), cyl("y", -YAW_X, k*43, -UARM, 11, 9, 1.5)): add(f"{side}_upper_arm", "black", q)
         # forearm: fullest just below the elbow, tapering to the wrist
-        G = [(-212, octo(74, 38, -38, .56, .56, .30, .30, 16)), (-196, octo(79, 43, -43, .58, .58, .30, .30, 17)), (-166, octo(94, 58, -59, .72, .74, .22, .22, 15)), (-120, octo(98, 62, -63, .70, .74, .24, .24, 18)), (-70, octo(99, 62, -63, .70, .74, .24, .24, 18)), (-36, octo(96, 60, -61, .70, .74, .24, .24, 16)), (-12, octo(88, 49, -50, .58, .60, .30, .30, 18))]
-        fa = soften(loft(G), 4, [-212]); g_core = loft(G, 3.6, -4, 4)
-        fl = prism([(400, 60), (400, -45), (50, -42), (20, -34), (-30, -20), (-400, -15), (-400, 60)], "y", -300, 300)
-        fa = groove(cut(fa, loft(G, WALL, WALL, 2), fl, cyl("y", 0, 0, 0, R_ELBOW + 2, 300)), g_core, box(0, 0, -196, 300, 300, 3), box(70, sg*20, -130, 100, 2.6, 130))
+        G = [(-198, octo(78, 40, -56, .56, .60, .30, .30, 20)), (-186, octo(91, 50, -70, .75, .78, .20, .20, 14)), (-150, octo(95, 52, -73, .75, .78, .20, .20, 15)), (-100, octo(100, 54, -76, .75, .78, .20, .20, 15)), (-55, octo(98, 53, -75, .75, .78, .20, .20, 15)), (-14, octo(88, 46, -62, .60, .64, .28, .28, 18))]
+        fa = soften(loft(G), 3, [-198]); g_core = loft(G, 3.6, -4, 4)
+        fl = prism([(400, 60), (400, -56), (54, -50), (20, -36), (-30, -22), (-400, -17), (-400, 60)], "y", -300, 300)
+        fa = groove(cut(fa, loft(G, WALL, WALL, 2), fl, cyl("y", 0, 0, 0, R_ELBOW + 2, 300)), g_core, box(0, 0, -178, 300, 300, 3), box(70, sg*20, -118, 100, 2.6, 118))
         part(f"{side}_forearm", f"{side}_forearm", fa)
-        add(f"{side}_forearm", "black", cyl("y", 0, 0, 0, R_ELBOW - 1, 77, 3), loft(G, WALL - .6).common(box(0, 0, -29, 300, 300, 5)))
-        gl = loft([(z, inset(p, -1.4)) for z, p in G]); add(f"{side}_forearm", "cyan", box(70, sg*2, -72, 100, 8, 15).common(gl).cut(g_core), box(60, sg*8, -186, 100, 14, 4).common(gl).cut(g_core))
+        add(f"{side}_forearm", "black", cyl("y", 0, 0, 0, R_ELBOW - 1, 77, 3), loft(G, WALL - .6).common(box(0, 0, -46, 300, 300, 5)))
+        gl = loft([(z, inset(p, -1.4)) for z, p in G]); add(f"{side}_forearm", "cyan", box(70, sg*2, -78, 100, 9, 17).common(gl).cut(g_core), box(60, sg*8, -168, 100, 16, 4).common(gl).cut(g_core))
         ENV[f"{side}_forearm"] = [loft(G, WALL, WALL, 2)]
-        # hand: fingers hang down, palm towards the thigh
-        blk, wht = [cyl("z", 0, 0, -222, 25, 26, 2), cyl("z", 0, 0, -230, 29, 6, 1.5)], []
-        cuff = [(-262, octo(46, 41, -41, .6, .6, .3, .3, 8)), (-236, octo(52, 36, -36, .6, .6, .3, .3, 8))]; blk.append(loft([(-312, octo(28, 40, -40, .6, .6, .2, .2, 6)), (-270, octo(36, 42, -42, .6, .6, .2, .2, 8)), (-240, octo(34, 32, -32, .6, .6, .2, .2, 8))]))
-        plate = [(-306, octo(13, 39, -39, .6, .6, .12, .12, 4, sg*20)), (-270, octo(15, 41, -41, .6, .6, .12, .12, 4, sg*22)), (-240, octo(14, 33, -33, .6, .6, .12, .12, 4, sg*20))]; wht.append(soften(loft(plate), 2, [-306, -240]))
-        for fx, ln in ((30, .96), (10, 1.08), (-10, 1.0), (-29, .82)):
-            z = -314
-            blk.append(cyl("z", fx, 0, z - 38*ln, 6, 84*ln)); blk += [cyl("y", fx, 0, z, 8, 17, 1), cyl("y", fx, 0, z - 36*ln, 7.2, 15, 1)]
-            for a, b, w0, w1 in ((-4, -31*ln, 18, 16.5), (-41*ln, -60*ln, 16, 14.5), (-65*ln, -84*ln, 14.5, 9)):
-                wht.append(soften(loft([(z + b, octo(w1, fx + w1/2, fx - w1/2, .6, .6, .25, .25, 3)), (z + a, octo(w0, fx + w0/2, fx - w0/2, .6, .6, .25, .25, 3))]), 2, [z + a, z + b]))
-        for cx, cz, ln, w in ((50, -276, 30, 19), (63, -306, 28, 16.5)):
-            q = loft([(-ln/2, octo(w*.86, w*.43, -w*.43, .6, .6, .25, .25, 3)), (ln/2, octo(w, w/2, -w/2, .6, .6, .25, .25, 3))]); q.rotate(V(0, 0, 0), V(0, 1, 0), -24); q.translate(V(cx, -sg*6, cz)); wht.append(q)
-        t = cyl("z", 0, 0, 0, 6.5, 78); t.rotate(V(0, 0, 0), V(0, 1, 0), -24); t.translate(V(55, -sg*6, -287)); blk.append(t)
-        add(f"{side}_forearm", "black", *blk); add(f"{side}_forearm", "white", *wht)
+        # hand: own link, frame on the wrist axis. Fingers hang down, palm towards the thigh
+        add(f"{side}_forearm", "black", cyl("z", -4, 0, -198, 27, 8, 1.5), *[box(-4 + k*24, 0, -212, 7, 26, 34) for k in (1, -1)])
+        blk = [cyl("x", -4, 0, 0, 14, 40, 2), box(-4, 0, -12, 34, 22, 20), loft([(-88, octo(28, 38, -40, .6, .6, .2, .2, 6)), (-45, octo(33, 41, -43, .6, .6, .2, .2, 8)), (-17, octo(31, 32, -36, .6, .6, .2, .2, 8))])]
+        plate = [(-86, octo(12, 39, -41, .6, .6, .12, .12, 4, sg*19)), (-46, octo(15, 43, -45, .6, .6, .12, .12, 4, sg*21)), (-17, octo(14, 34, -38, .6, .6, .12, .12, 4, sg*20))]; wht = [soften(loft(plate), 2, [-86, -17])]
+        for fx, ln in ((29, .96), (9.5, 1.06), (-10, 1.0), (-29.5, .84)):
+            z = -87; blk.append(cyl("z", fx, 0, z - 39*ln, 6.2, 80*ln))
+            for a, b, w0, w1 in ((-1, -34*ln, 18.4, 17), (-37*ln, -60*ln, 17, 15.4), (-63*ln, -88*ln, 15.4, 10)):
+                wht.append(soften(loft([(z + b, octo(w1, w1/2, -w1/2, .6, .6, .25, .25, 4)), (z + a, octo(w0, w0/2, -w0/2, .6, .6, .25, .25, 4))]), 2, [z + a, z + b])); wht[-1].translate(V(fx, 0, 0))
+        for cx, cz, ln, w in ((49, -50, 34, 19.5), (63, -81, 28, 17)):
+            q = loft([(-ln/2, octo(w*.84, w*.42, -w*.42, .6, .6, .25, .25, 4)), (ln/2, octo(w, w/2, -w/2, .6, .6, .25, .25, 4))]); q.rotate(V(0, 0, 0), V(0, 1, 0), -24); q.translate(V(cx, -sg*5, cz)); wht.append(q)
+        t = cyl("z", 0, 0, 0, 6.5, 62); t.rotate(V(0, 0, 0), V(0, 1, 0), -24); t.translate(V(52, -sg*5, -58)); blk.append(t)
+        part(f"{side}_hand", f"{side}_hand", fuse(*blk), "black"); add(f"{side}_hand", "white", *wht)
     arm("l", 1); arm("r", -1)
 
     # ================================================================ neck and head

@@ -21,7 +21,7 @@ static bool put(uint16_t id, const uint8_t d[8]) {
 }
 static xv_joint_range_t range(const xv_config_t *c, int j) { return (xv_joint_range_t){6.2832f, c->qd_max[j] * c->belt[j], c->tau_stall[j] / c->belt[j]}; }   /* motor side of the belt */
 void can_cycle(const xv_config_t *c, const float q[XV_NJ], const float limit[XV_NJ]) {
-    /* 11 joints per 2 ms cycle: 250 Hz per joint keeps the bus below 75 % load */
+    /* 12 joints per 2 ms cycle: 250 Hz per joint, command plus status, about 82 % bus load */
     static int half; half ^= 1;
     for (int j = half; j < XV_NJ; j += 2) {
         xv_joint_range_t r = range(c, j); uint8_t d[8];

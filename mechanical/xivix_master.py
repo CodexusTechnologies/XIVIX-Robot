@@ -49,7 +49,7 @@ def motor(link, name, key, sg=1):
 for sd, sg in (("l", 1), ("r", -1)):
     motor("trunk", f"{sd}_hip_yaw", "hyaw", sg); motor(f"{sd}_thigh", f"{sd}_hip_roll", "hroll"); motor(f"{sd}_thigh", f"{sd}_hip_pitch", "hpitch"); motor(f"{sd}_thigh", f"{sd}_knee", "knee")
     motor(f"{sd}_shin", f"{sd}_ankle_pitch", "apitch"); motor(f"{sd}_shin", f"{sd}_ankle_roll", "aroll"); motor("trunk", f"{sd}_shoulder_pitch", "spitch", sg)
-    motor(f"{sd}_arm_a", f"{sd}_shoulder_roll", "sroll", sg); motor(f"{sd}_arm_a", f"{sd}_shoulder_yaw", "syaw", sg); motor(f"{sd}_forearm", f"{sd}_elbow", "elbow")
+    motor(f"{sd}_arm_a", f"{sd}_shoulder_roll", "sroll", sg); motor(f"{sd}_arm_a", f"{sd}_shoulder_yaw", "syaw", sg); motor(f"{sd}_upper_arm", f"{sd}_elbow", "elbow"); motor(f"{sd}_forearm", f"{sd}_wrist", "wrist")
 motor("trunk", "head_yaw", "hdyaw"); motor("head", "head_pitch", "hdpitch")
 ACTS["brain_board"] = ("trunk", box("brain_board", (P("board_x"), "0", P("board_z")), (P("board_t"), P("board_w"), P("board_h"))).Name)
 ACTS["battery"] = ("trunk", box("battery", (P("batt_x"), "0", P("batt_z")), (P("batt_d"), P("batt_w"), P("batt_h"))).Name)
@@ -112,7 +112,7 @@ for idx, size in enumerate(SIZES, start=1):
         f = f"{OUT}/print/mini"; shutil.rmtree(f, ignore_errors=True); os.makedirs(f)
         for part, (link, q) in shapes.items():
             b = q.BoundBox
-            if part.endswith("bracket") or part in ("waist", "neck_ring"): mesh([q], .05).write(f"{f}/{part}.stl"); continue
+            if part.endswith("bracket") or part.endswith("hand") or part in ("waist", "neck_ring"): mesh([q], .05).write(f"{f}/{part}.stl"); continue
             cx, B = (b.XMin + b.XMax) / 2, 400      # two-part shells: split on the coronal plane through the part centre
             mesh([q.common(Part.makeBox(B, B*2, B*2, App.Vector(cx, -B, -B)))], .05).write(f"{f}/{part}_front.stl"); mesh([q.common(Part.makeBox(B, B*2, B*2, App.Vector(cx - B, -B, -B)))], .05).write(f"{f}/{part}_back.stl")
     print("SIZE", size, "facets", sum(m.CountFacets for m in FULL.values()), "invalid", [k for k, v in parts.items() if not v["valid"]])

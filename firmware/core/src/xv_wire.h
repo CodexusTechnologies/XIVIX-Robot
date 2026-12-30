@@ -39,11 +39,12 @@ typedef struct { uint8_t type, seq; const uint8_t *data; uint16_t len; } xv_link
 bool xv_link_feed(xv_link_rx_t *rx, uint8_t byte, xv_link_msg_t *m);
 uint16_t xv_crc16_ccitt(const uint8_t *d, size_t n);
 
+#define XV_WIRE_NJ 24           /* same as XV_NJ, checked at compile time in xv_app.c */
 #pragma pack(push, 1)
-typedef struct {                /* 22 joints, 10 Hz to the cloud, 50 Hz to a local client */
+typedef struct {                /* XV_WIRE_NJ joints, 10 Hz to the cloud, 50 Hz to a local client */
     uint32_t t_ms; uint8_t state; uint8_t battery_pct; uint32_t faults;
-    int16_t q_mrad[22]; int16_t tau_mnm_s[22];   /* torque scaled: 1/1000 of stall */
-    uint8_t temp_c[22]; int8_t drag_pm5[22];     /* drag in units of 0.5 % of stall */
+    int16_t q_mrad[XV_WIRE_NJ]; int16_t tau_mnm_s[XV_WIRE_NJ];   /* torque scaled: 1/1000 of stall */
+    uint8_t temp_c[XV_WIRE_NJ]; int8_t drag_pm5[XV_WIRE_NJ];     /* drag in units of 0.5 % of stall */
     int16_t roll_mrad, pitch_mrad, yaw_mrad;
     uint16_t vbat_mv, ibat_ma; uint16_t force_dn[2]; /* per foot, 0.1 N */
     int16_t vx_mm_s; uint32_t steps; uint16_t falls; uint16_t tof_mm;

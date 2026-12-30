@@ -6,7 +6,7 @@ Servo prices are from the maker's US shop, December 2026. Lines marked estimate 
 | Item | Qty | USD each | USD | LKR | Source |
 |---|--:|--:|--:|--:|---|
 | Knee, hip-roll and ankle-pitch servo DYNAMIXEL XC330-M288-T | 6 | 89.90 | 539.40 | 180,699 | robotis.us |
-| Servo DYNAMIXEL XL330-M288-T | 16 | 27.49 | 439.84 | 147,346 | robotis.us |
+| Servo DYNAMIXEL XL330-M288-T | 18 | 27.49 | 494.82 | 165,765 | robotis.us |
 | Brain board components | 1 | 37.90 | 37.90 | 12,696 | electronics/brain/fabrication/bom.csv |
 | Brain board, 6 layers, assembled, share of 5 | 1 | 45.00 | 45.00 | 15,075 | estimate |
 | Battery 3S 850 mAh with protection board | 1 | 14.00 | 14.00 | 4,690 | estimate |
@@ -14,13 +14,13 @@ Servo prices are from the maker's US shop, December 2026. Lines marked estimate 
 | Camera OV2640 with 24-pin cable | 1 | 5.00 | 5.00 | 1,675 | estimate |
 | Distance sensor module VL53L1X | 1 | 6.00 | 6.00 | 2,010 | estimate |
 | Speaker, e-stop button, LED strip | 1 | 8.00 | 8.00 | 2,680 | estimate |
-| Rods with ball links, pairs | 10 | 3.00 | 30.00 | 10,050 | estimate |
+| Rods with ball links, pairs | 12 | 3.00 | 36.00 | 12,060 | estimate |
 | Knee brackets, 2 mm aluminium | 2 | 5.00 | 10.00 | 3,350 | estimate |
 | Screws, idlers, inserts | 1 | 12.00 | 12.00 | 4,020 | estimate |
 | Cables and connectors | 1 | 12.00 | 12.00 | 4,020 | estimate |
 | PETG and PLA, 600 g | 1 | 13.00 | 13.00 | 4,355 | estimate |
-| **Total** | | | **1204** | **403,387** | |
+| **Total** | | | **1265** | **423,815** | |
 
-Servos are 81 % of the cost. The cheapest ways down: buy servos through a distributor in quantity, or fit simpler servos in the arms and head, which use less than 10 % of their torque.
+Servos are 82 % of the cost. The cheapest ways down: buy servos through a distributor in quantity, or fit simpler servos in the arms and head, which use less than 10 % of their torque.
 
 The board parts list, with maker part numbers, is in `electronics/brain/fabrication/bom.csv` (187 parts, 75 lines).

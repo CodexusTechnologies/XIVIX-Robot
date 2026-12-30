@@ -6,7 +6,7 @@ import numpy as np
 from .model import Robot, SIZES, ROOT
 from .sim import Sim
 OUT = ROOT / "simulation/reports"
-GROUPS = ["hip_yaw", "hip_roll", "hip_pitch", "knee", "ankle_pitch", "ankle_roll", "arm", "head"]
+GROUPS = ["hip_yaw", "hip_roll", "hip_pitch", "knee", "ankle_pitch", "ankle_roll", "arm", "head", "wrist"]
 
 
 def unit(r): return r.s / r.gait["step_time"]                     # speed unit: scaled step length per step time

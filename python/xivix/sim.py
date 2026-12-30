@@ -43,7 +43,9 @@ def mjcf(r: Robot, meshes=False, floor=True):
         elif n.endswith("upper_arm"):
             hull("capsule", (.045*s, g["upper_arm"]*.5 - .05*s), (-g["shoulder_yaw_x"], 0, -g["upper_arm"]*.5))
         elif n.endswith("forearm"):
-            hull("capsule", (.04*s, g["forearm"]*.5 + .03*s), (0, 0, -g["forearm"]*.5 - .06*s))
+            hull("capsule", (.04*s, g["forearm"]*.5 - .04*s), (-.01*s, 0, -g["forearm"]*.5))
+        elif n.endswith("hand"):
+            hull("box", (.04*s, .015*s, .07*s), (0, 0, -.09*s))
         elif n == "head":
             hull("sphere", (.095*s,), (0, 0, .09*s))
         elif n.endswith("foot"):
@@ -102,6 +104,7 @@ class Sim:
         self.r = Robot(size, overrides)
         self.m = mujoco.MjModel.from_xml_string(mjcf(self.r, meshes))
         self.d = mujoco.MjData(self.m)
+        self.qi, self.vi = (np.array([getattr(self.m.joint(j.name), k)[0] for j in self.r.joints]) for k in ("qposadr", "dofadr"))      # MuJoCo sorts joints by tree, the firmware by id
         self.rng = np.random.default_rng(seed); self.noise = noise
         self.ctl = Controller(size, tune)
         J, A = self.r.joints, lambda k: np.array([j.act[k] for j in self.r.joints], float)
@@ -137,7 +140,7 @@ class Sim:
         s, d, n = self.ctl.s, self.d, self.noise
         a = d.sensor("acc").data.copy(); w = d.sensor("gyro").data.copy()
         if n: a += self.rng.normal(0, 0.06, 3); w += self.gyro_bias + self.rng.normal(0, 0.006, 3)
-        q, qd = d.qpos[7:].copy(), d.qvel[6:].copy()
+        q, qd = d.qpos[self.qi].copy(), d.qvel[self.vi].copy()
         if n: q = np.round(q * 4096 / (2*np.pi)) * (2*np.pi) / 4096
         f = d.sensordata[6:14].copy()
         if n: f = np.maximum(0, f * (1 + self.rng.normal(0, .03, 8)))
@@ -155,7 +158,7 @@ class Sim:
         if self.held and self.ctl.state in ("stand", "walk", "gesture"):
             self.held = False; self.d.eq_active[0] = 0      # the assembly stand lets go
         for _ in range(int(round(self.CTRL_DT / m.opt.timestep))):
-            q, qd = d.qpos[7:], d.qvel[6:]
+            q, qd = d.qpos[self.qi], d.qvel[self.vi]
             if pw_prev and not self.estop:
                 t = self.kp * (q_prev - q) - self.kd * qd
                 room = np.clip(1 - np.sign(t) * qd / self.speed, 0, 1)
@@ -168,7 +171,7 @@ class Sim:
             if self.push and self.push[0] <= d.time < self.push[1]: d.xfrc_applied[1, :3] = self.push[2]
             mujoco.mj_step(m, d)
         # electrical and thermal bookkeeping
-        mech = np.maximum(self.tau * d.qvel[6:], 0)
+        mech = np.maximum(self.tau * d.qvel[self.vi], 0)
         loss = self.loss * (self.tau / self.stall) ** 2
         p = np.sum(loss + mech + (self.idle_a * self.volt if self.power else 0)) / 0.9
         p += self.r.sz["electronics"]["idle_w"]

@@ -21,7 +21,7 @@ static size_t toJson(const xv_telemetry_t &t, int64_t ts, char *b, size_t cap) {
   size_t n = snprintf(b, cap, "{\"v\":1,\"ts\":%lld,\"state\":\"%s\",\"faults\":%lu,\"bat\":%u,\"vbat\":%.2f,\"ibat\":%.2f,\"rpy\":[%.3f,%.3f,%.3f],\"foot\":[%.1f,%.1f],\"vx\":%.3f,\"steps\":%lu,\"falls\":%u,\"tof\":%u,\"rssi\":%d",
     (long long)ts, STATES[t.state < 12 ? t.state : 10], (unsigned long)t.faults, t.battery_pct, t.vbat_mv / 1000.0, t.ibat_ma / 1000.0, t.roll_mrad / 1000.0, t.pitch_mrad / 1000.0, t.yaw_mrad / 1000.0,
     t.force_dn[0] / 10.0, t.force_dn[1] / 10.0, t.vx_mm_s / 1000.0, (unsigned long)t.steps, t.falls, t.tof_mm, WiFi.RSSI());
-  auto arr = [&](const char *k, auto f, const char *fmt) { n += snprintf(b + n, n < cap ? cap - n : 0, ",\"%s\":[", k); for (int i = 0; i < 22; i++) n += snprintf(b + n, n < cap ? cap - n : 0, fmt, f(i), i < 21 ? "," : "]"); };
+  auto arr = [&](const char *k, auto f, const char *fmt) { n += snprintf(b + n, n < cap ? cap - n : 0, ",\"%s\":[", k); for (int i = 0; i < XV_WIRE_NJ; i++) n += snprintf(b + n, n < cap ? cap - n : 0, fmt, f(i), i < XV_WIRE_NJ - 1 ? "," : "]"); };
   arr("q", [&](int i) { return t.q_mrad[i] / 1000.0; }, "%.3f%s"); arr("load", [&](int i) { return t.tau_mnm_s[i] / 1000.0; }, "%.2f%s"); arr("temp", [&](int i) { return (int)t.temp_c[i]; }, "%d%s"); arr("drag", [&](int i) { return t.drag_pm5[i] / 200.0; }, "%.3f%s");
   n += snprintf(b + n, n < cap ? cap - n : 0, "}");
   return n < cap ? n : 0;

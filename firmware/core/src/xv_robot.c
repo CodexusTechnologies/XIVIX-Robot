@@ -236,7 +236,7 @@ void xv_robot_step(xv_robot_t *r, const xv_sensors_t *s, xv_outputs_t *o, float 
         break;
     case XV_FALLING: {
         /* tuck the limbs with low torque so that gears and housings see less shock */
-        static const float TUCK[XV_NJ] = {0,0,-0.8f,1.5f,-0.7f,0, 0,0,-0.8f,1.5f,-0.7f,0, -0.5f,0.25f,0,-1.5f, -0.5f,-0.25f,0,-1.5f, 0,0.3f};
+        static const float TUCK[XV_NJ] = {0,0,-0.8f,1.5f,-0.7f,0, 0,0,-0.8f,1.5f,-0.7f,0, -0.5f,0.25f,0,-1.5f, -0.5f,-0.25f,0,-1.5f, 0,0.3f, 0,0};
         float k = dt / (dt + 0.06f);
         for (int i = 0; i < XV_NJ; i++) r->q_ref[i] += k * (TUCK[i] - r->q_ref[i]);
         lim = 0.30f;

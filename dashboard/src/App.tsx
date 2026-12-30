@@ -7,7 +7,7 @@ type Page = 'twin' | 'fleet' | 'detail' | 'motions' | 'alerts' | 'maintenance' |
 const PAGES: Page[] = ['twin', 'fleet', 'detail', 'motions', 'alerts', 'maintenance', 'settings']
 const BAD = ['falling', 'fallen', 'fault', 'estop']
 const alertName = (c: string) => c.startsWith('wear:') ? `${t('a.wear')}: ${joint(c.slice(5))}` : t('a.' + c)
-const JN = ['l', 'r'].flatMap(s => ['hip_yaw', 'hip_roll', 'hip_pitch', 'knee', 'ankle_pitch', 'ankle_roll'].map(j => `${s}_${j}`)).concat(['l', 'r'].flatMap(s => ['shoulder_pitch', 'shoulder_roll', 'shoulder_yaw', 'elbow'].map(j => `${s}_${j}`)), 'head_yaw', 'head_pitch')
+const JN = ['l', 'r'].flatMap(s => ['hip_yaw', 'hip_roll', 'hip_pitch', 'knee', 'ankle_pitch', 'ankle_roll'].map(j => `${s}_${j}`)).concat(['l', 'r'].flatMap(s => ['shoulder_pitch', 'shoulder_roll', 'shoulder_yaw', 'elbow'].map(j => `${s}_${j}`)), 'head_yaw', 'head_pitch', 'l_wrist', 'r_wrist')
 const route = (): Page => { const h = location.hash.slice(2) as Page; return PAGES.includes(h) ? h : 'twin' }
 
 export function App() {
@@ -25,7 +25,7 @@ function Login({ done, relabel }: { done: (u: User) => void; relabel: () => void
     try { const r = await api<User & { token: string }>('/auth/login', 'POST', { email: f.get('email'), password: f.get('password') }); setToken(r.token); done(r) } catch (x) { setErr((x as Error).message) } finally { setBusy(false) } }
   return <main className="login"><Twin size="human" get={() => IDLE} /><form onSubmit={go}><h1 className="mark">XIVIX</h1><label>{t('email')}<input name="email" type="email" autoComplete="username" required /></label><label>{t('password')}<input name="password" type="password" autoComplete="current-password" required /></label>{err && <p className="error" role="alert">{err}</p>}<button className="primary" disabled={busy}>{t('signin')}</button><Langs relabel={relabel} /></form></main>
 }
-const IDLE: Telemetry = { ts: 0, state: 'stand', faults: 0, bat: 100, vbat: 0, ibat: 0, rpy: [0, 0, 0], foot: [0, 0], vx: 0, steps: 0, rssi: 0, q: Object.assign(Array(22).fill(0), { 1: .05, 5: -.05, 7: -.05, 11: .05, 13: .07, 15: -.2, 17: -.07, 19: -.2, 20: .15 }), load: Array(22).fill(0), temp: Array(22).fill(25) }
+const IDLE: Telemetry = { ts: 0, state: 'stand', faults: 0, bat: 100, vbat: 0, ibat: 0, rpy: [0, 0, 0], foot: [0, 0], vx: 0, steps: 0, rssi: 0, q: Object.assign(Array(24).fill(0), { 1: .05, 5: -.05, 7: -.05, 11: .05, 13: .07, 15: -.2, 17: -.07, 19: -.2, 20: .15 }), load: Array(24).fill(0), temp: Array(24).fill(25) }
 
 function Shell({ user, out, relabel }: { user: User; out: () => void; relabel: () => void }) {
   const [page, setPage] = useState<Page>(route), [robots, setRobots] = useState<Robot[] | null>(null), [sel, setSel] = useState(''), [up, setUp] = useState(false), [toast, setToast] = useState(''), [alerts, setAlerts] = useState<Alert[]>([])
@@ -76,7 +76,7 @@ function LiveTwin({ robot, get, now, fresh, lag, send, can, say }: { robot: Robo
     <Twin size={robot.size} get={get} />
     <div className="hud">
       <h1>{t('t.' + (st || 'boot'))}</h1><p className="muted">{robot.name}{robot.site && `, ${robot.site}`}</p>
-      {now && <dl><Stat k={t('battery')} v={now.bat} u="%" warn={now.bat < 20} /><Stat k={t('power')} v={(now.vbat * now.ibat).toFixed(1)} u="W" /><Stat k={t('speed')} v={(now.vx * 100).toFixed(1)} u="cm/s" /><Stat k={t('tilt')} v={(Math.hypot(now.rpy[0], now.rpy[1]) * 57.3).toFixed(1)} u="°" /><Stat k={t('hottest')} v={now.temp[hot]} u="°C" sub={joint(JN[hot])} warn={now.temp[hot] >= 60} /><Stat k={t('weight')} v={`${now.foot[0].toFixed(1)} / ${now.foot[1].toFixed(1)}`} u="N" />{fresh && lag !== undefined && <Stat k={t('delay')} v={Math.round(lag)} u="ms" />}</dl>}
+      {now && <dl><Stat k={t('battery')} v={now.bat} u="%" warn={now.bat < 20} /><Stat k={t('power')} v={(now.vbat * now.ibat).toFixed(1)} u="W" /><Stat k={t('speed')} v={(now.vx * 100).toFixed(1)} u="cm/s" /><Stat k={t('tilt')} v={(Math.acos(Math.cos(now.rpy[0]) * Math.cos(now.rpy[1])) * 57.3).toFixed(1)} u="°" /><Stat k={t('hottest')} v={now.temp[hot]} u="°C" sub={joint(JN[hot])} warn={now.temp[hot] >= 60} /><Stat k={t('weight')} v={`${now.foot[0].toFixed(1)} / ${now.foot[1].toFixed(1)}`} u="N" />{fresh && lag !== undefined && <Stat k={t('delay')} v={Math.round(lag)} u="ms" />}</dl>}
     </div>
     <div className="controls">
       <div className="row">{BAD.includes(st) ? <button className="primary" disabled={!can || !fresh} onClick={() => send('clear')}>{t('clear')}</button> : <><button className="primary" disabled={!can || !fresh || st !== 'ready'} onClick={() => send('stand')}>{t('stand')}</button><button disabled={!can || !fresh || st !== 'stand'} onClick={() => send('rest')}>{t('rest')}</button></>}<button disabled={!can || !fresh} onClick={() => send('stop')}>{t('stop')}</button></div>
@@ -106,7 +106,7 @@ function Detail({ robot, now }: { robot: Robot; now: Telemetry | null }) {
   const s = (f: (p: Point) => number | null) => h.map(p => ({ t: p.t, v: f(p) }))
   return <section><div className="head"><h1>{robot.name}</h1><p className="muted">{robot.id}</p></div>
     <h2>{t('lasthour')}</h2><div className="charts"><Chart title={t('battery')} unit="%" max={100} data={s(p => p.bat)} /><Chart title={t('power')} unit="W" digits={1} data={s(p => p.vbat !== null && p.ibat !== null ? p.vbat * p.ibat : null)} /><Chart title={t('temp')} unit="°C" max={70} data={s(p => p.temp_max)} /><Chart title={t('load')} unit="%" max={100} data={s(p => p.load_max !== null ? p.load_max * 100 : null)} /></div>
-    <div className="two"><div><h2>22 joints</h2><table className="tight"><thead><tr><th /><th className="n">°</th><th className="n">%</th><th className="n">°C</th></tr></thead><tbody>{JN.map((n, i) => <tr key={n}><td>{joint(n)}</td><td className="n">{now ? (now.q[i] * 57.3).toFixed(1) : '–'}</td><td className="n">{now ? Math.abs(now.load[i] * 100).toFixed(0) : '–'}</td><td className="n">{now?.temp[i] ?? '–'}</td></tr>)}</tbody></table></div>
+    <div className="two"><div><h2>{JN.length} joints</h2><table className="tight"><thead><tr><th /><th className="n">°</th><th className="n">%</th><th className="n">°C</th></tr></thead><tbody>{JN.map((n, i) => <tr key={n}><td>{joint(n)}</td><td className="n">{now ? (now.q[i] * 57.3).toFixed(1) : '–'}</td><td className="n">{now ? Math.abs(now.load[i] * 100).toFixed(0) : '–'}</td><td className="n">{now?.temp[i] ?? '–'}</td></tr>)}</tbody></table></div>
       <div><h2>{t('events')}</h2><ul className="events">{ev.slice(0, 24).map(e => <li key={e.id}><time>{new Date(e.ts).toLocaleTimeString()}</time>{e.type === 'state' ? t('t.' + e.detail.split(':')[0]) : `${e.type}: ${e.detail}`}</li>)}</ul></div></div>
   </section>
 }

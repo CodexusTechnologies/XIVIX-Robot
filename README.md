@@ -11,9 +11,9 @@ One body, three scales: a 43 cm Mini (1:4), an 85 cm Junior (1:2) and a 1.7 m Hu
 | | Mini | Junior | Human |
 |---|--:|--:|--:|
 | Height | 43 cm | 85 cm | 170 cm |
-| Mass | 0.88 kg | 8.5 kg | 39.5 kg |
-| Joints | 22 | 22 | 22 |
-| Walking time per charge | 72 min | 110 min | 164 min |
+| Mass | 0.93 kg | 9.0 kg | 40.4 kg |
+| Joints | 24 | 24 | 24 |
+| Walking time per charge | 71 min | 103 min | 158 min |
 | Randomised walks finished | 30 of 30 | 30 of 30 | 30 of 30 |
 
 ![The Mini greets with ayubowan and walks, in simulation](docs/images/xivix_mini_walk.gif)

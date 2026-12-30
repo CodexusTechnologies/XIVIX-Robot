@@ -26,7 +26,7 @@ export const setLang = (l: Lang) => { lang = l; document.documentElement.lang = 
 document.documentElement.lang = lang
 export const t = (k: string) => { const r = T[k]; return r ? r[lang === 'si' ? 1 : lang === 'ta' ? 2 : 0] : k }
 const SIDE = { l: ['Left', 'වම්', 'இடது'], r: ['Right', 'දකුණු', 'வலது'] }
-const PART: Record<string, string[]> = { hip_yaw: ['hip turn', 'උකුල හැරීම', 'இடுப்பு திருப்பம்'], hip_roll: ['hip side', 'උකුල පැත්ත', 'இடுப்பு பக்கம்'], hip_pitch: ['hip swing', 'උකුල පැද්දීම', 'இடுப்பு ஊசல்'], knee: ['knee', 'දණහිස', 'முழங்கால்'], ankle_pitch: ['ankle swing', 'වළලුකර පැද්දීම', 'கணுக்கால் ஊசல்'], ankle_roll: ['ankle side', 'වළලුකර පැත්ත', 'கணுக்கால் பக்கம்'], shoulder_pitch: ['shoulder swing', 'උරහිස පැද්දීම', 'தோள் ஊசல்'], shoulder_roll: ['shoulder side', 'උරහිස පැත්ත', 'தோள் பக்கம்'], shoulder_yaw: ['shoulder turn', 'උරහිස හැරීම', 'தோள் திருப்பம்'], elbow: ['elbow', 'වැලමිට', 'முழங்கை'] }
+const PART: Record<string, string[]> = { hip_yaw: ['hip turn', 'උකුල හැරීම', 'இடுப்பு திருப்பம்'], hip_roll: ['hip side', 'උකුල පැත්ත', 'இடுப்பு பக்கம்'], hip_pitch: ['hip swing', 'උකුල පැද්දීම', 'இடுப்பு ஊசல்'], knee: ['knee', 'දණහිස', 'முழங்கால்'], ankle_pitch: ['ankle swing', 'වළලුකර පැද්දීම', 'கணுக்கால் ஊசல்'], ankle_roll: ['ankle side', 'වළලුකර පැත්ත', 'கணுக்கால் பக்கம்'], shoulder_pitch: ['shoulder swing', 'උරහිස පැද්දීම', 'தோள் ஊசல்'], shoulder_roll: ['shoulder side', 'උරහිස පැත්ත', 'தோள் பக்கம்'], shoulder_yaw: ['shoulder turn', 'උරහිස හැරීම', 'தோள் திருப்பம்'], elbow: ['elbow', 'වැලමිට', 'முழங்கை'], wrist: ['wrist', 'මැණික් කටුව', 'மணிக்கட்டு'] }
 export const joint = (n: string) => {
   const i = lang === 'si' ? 1 : lang === 'ta' ? 2 : 0
   if (n === 'head_yaw') return ['Head turn', 'හිස හැරීම', 'தலை திருப்பம்'][i]

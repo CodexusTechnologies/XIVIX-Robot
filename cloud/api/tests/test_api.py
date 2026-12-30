@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "python"))
 
 
 def frame(ts=None, **k):
-    d = dict(v=1, ts=ts or int(time.time()*1000), state="stand", faults=0, bat=80, vbat=11.8, ibat=.5, rpy=[0, 0, 0], foot=[4, 4], vx=0, steps=0, falls=0, tof=900, rssi=-50, q=[0]*22, load=[0.1]*22, temp=[31]*22, drag=[0.02]*22); d.update(k); return json.dumps(d)
+    d = dict(v=1, ts=ts or int(time.time()*1000), state="stand", faults=0, bat=80, vbat=11.8, ibat=.5, rpy=[0, 0, 0], foot=[4, 4], vx=0, steps=0, falls=0, tof=900, rssi=-50, q=[0]*24, load=[0.1]*24, temp=[31]*24, drag=[0.02]*24); d.update(k); return json.dumps(d)
 
 
 def device(conf, d, user=None, pw=None):

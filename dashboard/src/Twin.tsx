@@ -6,6 +6,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import type { Telemetry } from './api'
 import { t } from './i18n'
 type Def = { height: number; hip: number; joints: { name: string; parent: string; child: string; axis: number[]; origin: number[]; stall: number }[] }
+const GR = 1.9                     // floor radius in body heights
 const heat = new THREE.Color('#ff5a36'), white = new THREE.Color('#eceef4')
 
 /** Live 3D twin: joint angles, body tilt and per-joint heat, all taken from telemetry. */
@@ -21,7 +22,9 @@ export function Twin({ size, get, onReady }: { size: string; get: () => Telemetr
     const scene = new THREE.Scene(), pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(new RoomEnvironment(), .03).texture; scene.environmentIntensity = .32
     const cam = new THREE.PerspectiveCamera(26, 1, .01, 50), ctl = new OrbitControls(cam, gl.domElement); ctl.enableDamping = true; ctl.enablePan = false; ctl.maxPolarAngle = 1.62
     const root = new THREE.Group(); scene.add(root); root.rotation.x = -Math.PI / 2      // robot z-up to three.js y-up
-    const links: Record<string, THREE.Group> = {}, mats: Record<string, THREE.MeshPhysicalMaterial> = {}; let def: Def, H = 1
+    const links: Record<string, THREE.Group> = {}, mats: Record<string, THREE.MeshPhysicalMaterial> = {}; let def: Def, H = 1, grid: THREE.Texture | null = null
+    const G = { a: 0, x: 0, y: 0 }, step = { foot: '', a: 0, x: 0, y: 0 }                // floor pose seen from the robot; last pose of the standing foot
+    const moveGrid = () => { const c = Math.cos(G.a), s = Math.sin(G.a), k = 2 * GR * H / (H * .2), q = GR * H / (H * .2), u = 1 / (H * .2); grid!.matrix.set(c * k, s * k, -(c + s) * q - (c * G.x + s * G.y) * u, -s * k, c * k, (s - c) * q + (s * G.x - c * G.y) * u, 0, 0, 1) }
     const file = (e: string) => `/models/xivix_${size}.${e}`
     Promise.all([fetch(file('json')).then(r => r.json()), new GLTFLoader().loadAsync(file('glb'))]).then(([d, g]) => {
       if (dead) return
@@ -34,22 +37,28 @@ export function Twin({ size, get, onReady }: { size: string; get: () => Telemetr
       for (const m of meshes) {
         let o: THREE.Object3D | null = m; while (o && !o.userData.name?.includes('|') && !/(white|black|cyan)/.test(o.name)) o = o.parent
         const [ln, col] = String(o?.userData.name ?? o?.name).split('|').length === 2 ? String(o?.userData.name ?? o?.name).split('|') : [String(o?.name).replace(/(white|black|cyan).*$/, ''), String(o?.name).match(/(white|black|cyan)/)?.[1] ?? 'white']
-        const mat = new THREE.MeshPhysicalMaterial(col === 'white' ? { color: white, roughness: .24, clearcoat: .8, clearcoatRoughness: .12 } : col === 'cyan' ? { color: '#04161c', emissive: '#00b4ff', emissiveIntensity: 1.15, roughness: .6 } : { color: '#0b0c10', roughness: .38, metalness: .25, clearcoat: .35 })
+        const mat = new THREE.MeshPhysicalMaterial(col === 'white' ? { color: white, roughness: .24, clearcoat: .8, clearcoatRoughness: .12 } : col === 'cyan' ? { color: '#04161c', emissive: '#00b4ff', emissiveIntensity: 1.8, roughness: .6 } : { color: '#0b0c10', roughness: .38, metalness: .25, clearcoat: .35 })
         if (col === 'black') mats[ln] = mat
         const x = new THREE.Mesh(m.geometry, mat); x.castShadow = x.receiveShadow = true; links[ln]?.add(x)
       }
       root.position.y = def.hip
       const key = new THREE.DirectionalLight('#fff', 3.2); key.position.set(H * 1.1, H * 2.1, -H * 1.5); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 5; key.shadow.bias = -.0004; key.shadow.normalBias = .002 * H
       Object.assign(key.shadow.camera, { left: -H, right: H, top: H, bottom: -H, near: .01, far: 6 * H }); scene.add(key)
-      const rim = new THREE.DirectionalLight('#9fdcff', 1.3); rim.position.set(-H * 1.6, H * 1.3, H * 1.2); scene.add(rim)
+      const rim = new THREE.DirectionalLight('#eef3ff', .8); rim.position.set(-H * 1.6, H * 1.3, H * 1.2); scene.add(rim)
       const floor = new THREE.Mesh(new THREE.CircleGeometry(H * 3, 64), new THREE.ShadowMaterial({ opacity: .55 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor)
       const ring = new THREE.Mesh(new THREE.RingGeometry(H * .40, H * .404, 128), new THREE.MeshBasicMaterial({ color: '#19d8ff', transparent: true, opacity: .45 })); ring.rotation.x = -Math.PI / 2; ring.position.y = .001 * H; scene.add(ring)
-      cam.position.set(H * 2.3, H * .78, -H * 1.0); ctl.target.set(0, H * .49, 0); ctl.minDistance = H * .7; ctl.maxDistance = H * 5
+      // floor grid: its texture is moved so that the foot on the ground never slides
+      const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g2 = cv.getContext('2d')!; g2.strokeStyle = '#7f93a8'; g2.lineWidth = 3; g2.strokeRect(0, 0, 256, 256)
+      const tex = new THREE.CanvasTexture(cv); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.matrixAutoUpdate = false; tex.anisotropy = 8; tex.colorSpace = THREE.SRGBColorSpace
+      const geo = new THREE.CircleGeometry(GR * H, 64), cn = geo.attributes.position.count, col = new Float32Array(cn * 4).fill(1); for (let i = 1; i < cn; i++) col[i * 4 + 3] = 0
+      geo.setAttribute('color', new THREE.BufferAttribute(col, 4))
+      const gm = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, vertexColors: true, opacity: .85, depthWrite: false, blending: THREE.AdditiveBlending })); gm.rotation.x = -Math.PI / 2; gm.position.y = -.001 * H; scene.add(gm); grid = tex; moveGrid()
+      cam.position.set(H * 2.42, H * .76, -H * .68); ctl.target.set(0, H * .49, 0); ctl.minDistance = H * .7; ctl.maxDistance = H * 5
       resize(); setReady(true); onReady?.()
     }).catch(() => !dead && setError('The 3D model could not be loaded.'))
     const resize = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; gl.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < .75 ? 34 : 26; cam.updateProjectionMatrix() }
     const ro = new ResizeObserver(resize); ro.observe(el)
-    const axis = new THREE.Vector3(), q = new THREE.Quaternion(), now: number[] = []; let last = performance.now(), sink = 0
+    const axis = new THREE.Vector3(), q = new THREE.Quaternion(), now: number[] = []; let last = performance.now()
     const loop = () => {
       raf = requestAnimationFrame(loop); const n = performance.now(), k = 1 - Math.exp(-(n - last) / 55); last = n
       const d = src.current()
@@ -57,13 +66,18 @@ export function Twin({ size, get, onReady }: { size: string; get: () => Telemetr
         def.joints.forEach((j, i) => {                              // ease between 10 Hz frames
           now[i] = (now[i] ?? d.q[i]) + (d.q[i] - (now[i] ?? d.q[i])) * k
           links[j.child].quaternion.copy(q.setFromAxisAngle(axis.fromArray(j.axis), now[i]))
-          const m = mats[j.child]; if (m) { const h = Math.min(1, Math.max(0, (d.temp[i] - 45) / 25)); m.emissive.copy(heat); m.emissiveIntensity = h * 1.4 }
+          const m = mats[j.child]; if (m) { const h = Math.min(1, Math.max(0, (d.temp[i] - 55) / 17)); m.emissive.copy(heat); m.emissiveIntensity = h * .8 }
         })
         const tr = links.trunk; tr.quaternion.slerp(q.setFromEuler(new THREE.Euler(d.rpy[0], d.rpy[1], 0, 'ZYX')), k)
-        tr.updateWorldMatrix(true, true)                            // keep the lower foot on the floor
-        let low = Infinity; for (const s of ['l_foot', 'r_foot']) low = Math.min(low, links[s].getWorldPosition(axis).y)
-        const lying = Math.abs(d.rpy[0]) > .7 || Math.abs(d.rpy[1]) > .7
-        sink += ((lying ? def.hip - H * .1 : low - (root.position.y - def.hip) - 0 - footH(def)) - sink) * (lying ? k : 1); root.position.y = def.hip - sink
+        tr.updateWorldMatrix(true, true)
+        const lying = Math.acos(Math.cos(d.rpy[0]) * Math.cos(d.rpy[1])) > .6
+        let low = Infinity                                          // rest the lower foot, or the whole body after a fall, on the floor
+        if (lying) for (const n in links) for (const c of links[n].children) { const g = (c as THREE.Mesh).geometry; if (!g) continue; if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox!; for (let i = 0; i < 8; i++) low = Math.min(low, axis.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(c.matrixWorld).y) }
+        else { for (const s of ['l_foot', 'r_foot']) low = Math.min(low, links[s].getWorldPosition(axis).y); low -= footH(def) }
+        root.position.y -= low; ctl.target.y += (H * (lying ? .2 : .49) - ctl.target.y) * Math.min(1, k * .15)
+        const foot = d.foot[0] >= d.foot[1] ? 'l_foot' : 'r_foot', e = links[foot].matrixWorld.elements, fx = e[12], fy = -e[14], fa = Math.atan2(-e[2], e[0])
+        if (grid && step.foot === foot && d.state === 'walk') { const da = Math.atan2(Math.sin(fa - step.a), Math.cos(fa - step.a)), c = Math.cos(da), s = Math.sin(da), x = G.x - step.x, y = G.y - step.y; G.a += da; G.x = fx + c * x - s * y; G.y = fy + s * x + c * y; moveGrid() }
+        Object.assign(step, { foot, a: fa, x: fx, y: fy })
       }
       ctl.update(); gl.render(scene, cam)
     }

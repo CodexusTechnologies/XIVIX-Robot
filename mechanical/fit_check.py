@@ -70,7 +70,7 @@ def main():
     walk = dict(l_hip_pitch=D(-38), l_knee=D(62), l_ankle_pitch=D(-26), r_hip_pitch=D(-8), r_knee=D(24), r_ankle_pitch=D(-16), l_shoulder_pitch=D(12), r_shoulder_pitch=D(-12), l_elbow=D(-20), r_elbow=D(-20), l_shoulder_roll=D(7), r_shoulder_roll=D(-7))
     pose = lambda sp, sr, sy, e: {f"{k}_{n}": D(v) for k, sg in (("l", 1), ("r", -1)) for n, v in (("shoulder_pitch", sp), ("shoulder_roll", sg*sr), ("shoulder_yaw", sg*sy), ("elbow", e))}
     sway = lambda a: {**walk, **{f"{k}_{n}": D(v) for k in "lr" for n, v in (("hip_roll", a), ("ankle_roll", -a), ("hip_yaw", a))}}
-    poses = dict(straight={}, stand=r.crouch_pose(), walk=walk, sway=sway(8), sway_back=sway(-8), arms_out=pose(0, 70, 0, -10), ayubowan=pose(-50, 0, -39, -85), wave=pose(-150, 26, 0, -40), celebrate=pose(-160, 20, 0, -15), celebrate_out=pose(-140, 27, 0, -60), point=pose(-88, 6, 0, -3), look_left=dict(head_yaw=D(80)), look_down=dict(head_pitch=D(24)), look_up=dict(head_pitch=D(-15)))
+    poses = dict(straight={}, stand=r.crouch_pose(), walk=walk, sway=sway(8), sway_back=sway(-8), arms_out=pose(0, 70, 0, -10), ayubowan={**pose(-66, -3, -88, -85), "l_wrist": D(80), "r_wrist": D(-80)}, wave=pose(-150, 26, 0, -40), celebrate=pose(-160, 20, 0, -15), celebrate_out=pose(-140, 27, 0, -60), point=pose(-88, 6, 0, -3), look_left=dict(head_yaw=D(80)), look_down=dict(head_pitch=D(24)), look_up=dict(head_pitch=D(-15)))
     motion = {k: [dict(a=a, b=b, cm3=v) for a, b, v in overlap(S, r, q, allp)] for k, q in poses.items()}
     for s in SIZES:
         M, rs = motors(s), Robot(s); res[s]["clashes_moving"] = {k: h for k, q in poses.items() if (h := motor_hits(M, rs, q))}

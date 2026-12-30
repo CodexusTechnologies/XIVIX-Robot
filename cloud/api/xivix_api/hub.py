@@ -17,7 +17,7 @@ def valid(d):
     """Accept only well-formed telemetry; a robot is a remote device and its data is not trusted."""
     num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and abs(v) < 1e13
     return isinstance(d, dict) and all(num(d.get(k)) for k in ("ts", "faults", "bat", "vbat", "ibat", "vx", "steps")) and isinstance(d.get("state"), str) and len(d["state"]) < 16 \
-        and all(isinstance(d.get(k), list) and len(d[k]) == n and all(num(v) and abs(v) < 1e4 for v in d[k]) for k, n in (("rpy", 3), ("foot", 2), ("q", 22), ("load", 22), ("temp", 22), ("drag", 22)))
+        and all(isinstance(d.get(k), list) and len(d[k]) == n and all(num(v) and abs(v) < 1e4 for v in d[k]) for k, n in (("rpy", 3), ("foot", 2), ("q", 24), ("load", 24), ("temp", 24), ("drag", 24)))
 
 
 class Hub:

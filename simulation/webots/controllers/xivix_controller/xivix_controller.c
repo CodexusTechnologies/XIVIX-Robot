@@ -12,7 +12,7 @@
 #include <string.h>
 #include "xv_app.h"
 static const char *J[XV_NJ] = {"l_hip_yaw","l_hip_roll","l_hip_pitch","l_knee","l_ankle_pitch","l_ankle_roll","r_hip_yaw","r_hip_roll","r_hip_pitch","r_knee","r_ankle_pitch","r_ankle_roll",
-    "l_shoulder_pitch","l_shoulder_roll","l_shoulder_yaw","l_elbow","r_shoulder_pitch","r_shoulder_roll","r_shoulder_yaw","r_elbow","head_yaw","head_pitch"};
+    "l_shoulder_pitch","l_shoulder_roll","l_shoulder_yaw","l_elbow","r_shoulder_pitch","r_shoulder_roll","r_shoulder_yaw","r_elbow","head_yaw","head_pitch","l_wrist","r_wrist"};
 static WbDeviceTag motor[XV_NJ], enc[XV_NJ], foot[8], acc, gyr;
 static float q[XV_NJ], qd[XV_NJ], tau[XV_NJ], q_ref[XV_NJ], lim[XV_NJ]; static int power; static xv_app_t app; static const xv_config_t *C;
 

@@ -18,8 +18,8 @@ CREATE TABLE IF NOT EXISTS motions(name text PRIMARY KEY, category text, seconds
 """
 MOTIONS = [("wave", "greeting", 2.7, {"en": "Wave", "si": "අත වැනීම", "ta": "கை அசைத்தல்"}), ("ayubowan", "greeting", 4.4, {"en": "Ayubowan", "si": "ආයුබෝවන්", "ta": "வணக்கம்"}),
            ("nod", "expression", 1.3, {"en": "Nod", "si": "හිස වැනීම", "ta": "தலையசைத்தல்"}), ("shake", "expression", 1.6, {"en": "Shake head", "si": "හිස දෙපසට", "ta": "தலை ஆட்டல்"}),
-           ("point", "guide", 2.8, {"en": "Point", "si": "පෙන්වීම", "ta": "சுட்டிக்காட்டு"}), ("celebrate", "show", 2.6, {"en": "Celebrate", "si": "ප්‍රීති වීම", "ta": "கொண்டாட்டம்"}),
-           ("squat", "exercise", 3.0, {"en": "Squat", "si": "ඇණ තියාගැනීම", "ta": "குந்துதல்"}), ("dance", "show", 5.2, {"en": "Dance", "si": "නැටුම", "ta": "நடனம்"})]
+           ("point", "guide", 2.8, {"en": "Point", "si": "පෙන්වීම", "ta": "சுட்டிக்காட்டு"}), ("celebrate", "show", 4.3, {"en": "Celebrate", "si": "ප්‍රීති වීම", "ta": "கொண்டாட்டம்"}),
+           ("squat", "exercise", 3.0, {"en": "Squat", "si": "ඇණ තියාගැනීම", "ta": "குந்துதல்"}), ("dance", "show", 7.2, {"en": "Dance", "si": "නැටුම", "ta": "நடனம்"})]
 pool = ConnectionPool(config.DATABASE_URL, min_size=1, max_size=8, open=False, kwargs=dict(row_factory=dict_row, autocommit=True))
 
 
@@ -33,7 +33,7 @@ def start():
             c.execute("SELECT create_hypertable('telemetry','ts',if_not_exists=>true,migrate_data=>true)")
             c.execute("SELECT add_retention_policy('telemetry',INTERVAL '180 days',if_not_exists=>true)")
         except Exception as e: logging.warning("TimescaleDB not available, using plain tables: %s", str(e).splitlines()[0])
-        for n, k, s, l in MOTIONS: c.execute("INSERT INTO motions VALUES(%s,%s,%s,true,%s) ON CONFLICT DO NOTHING", (n, k, s, json.dumps(l)))
+        for n, k, s, l in MOTIONS: c.execute("INSERT INTO motions VALUES(%s,%s,%s,true,%s) ON CONFLICT(name) DO UPDATE SET seconds=excluded.seconds, labels=excluded.labels WHERE motions.builtin", (n, k, s, json.dumps(l)))
 
 
 def q(sql, *a):

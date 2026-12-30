@@ -19,7 +19,7 @@ Commands: `stand`, `rest`, `walk {vx, vy, wz}`, `stop`, `gesture {name}`, `head 
 ```json
 {"v":1,"ts":1798617600000,"state":"walk","faults":0,"bat":82,"vbat":11.7,"ibat":0.62,
  "rpy":[0.01,0.02,0.4],"foot":[4.2,4.7],"vx":0.06,"steps":128,"falls":0,"tof":900,"rssi":-52,
- "q":[22 numbers],"load":[22],"temp":[22],"drag":[22]}
+ "q":[24 numbers],"load":[24],"temp":[24],"drag":[24]}
 ```
 
 `q` in rad, `load` as a fraction of stall torque, `temp` in °C, `drag` is the share of torque that opposes motion, used to spot wear. Joint order is in the [joint map](05-joint-map.md).

@@ -6,9 +6,9 @@ from model import HealthModel, JOINTS
 
 
 def feed(h, n, wear=None, rate=0., busy=1., seed=0):
-    rng = np.random.default_rng(seed); base = np.array([.05, .2, .15, .25, .18, .1]*2 + [.05]*10); out = None; first = None
+    rng = np.random.default_rng(seed); base = np.array([.05, .2, .15, .25, .18, .1]*2 + [.05]*12); out = None; first = None
     for k in range(n):
-        L = base*busy*rng.normal(1, .05, 22)
+        L = base*busy*rng.normal(1, .05, 24)
         if wear is not None: L[wear] *= 1 + rate*k
         out = h.update(L)
         if first is None and wear is not None and out[wear]["status"] in ("wear", "replace"): first = k
@@ -21,7 +21,7 @@ def test_wear_is_found_and_only_on_the_worn_joint():
 
 def test_no_false_alarms_or_state_loss():
     h = HealthModel(); feed(h, 25); out, _ = feed(h, 400, seed=2); assert all(x["status"] == "ok" for x in out)
-    g = HealthModel(json.loads(json.dumps(h.state()))); assert g.update([.1]*22) == h.update([.1]*22) and len(JOINTS) == 22
+    g = HealthModel(json.loads(json.dumps(h.state()))); assert g.update([.1]*24) == h.update([.1]*24) and len(JOINTS) == 24
 
 
 def test_voice_report(): r = json.loads((ROOT/"ai/voice/report.json").read_text()); assert r["accuracy"] > .85

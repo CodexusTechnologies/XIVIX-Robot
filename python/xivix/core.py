@@ -2,7 +2,7 @@
 import ctypes as C, subprocess, tempfile, os
 from pathlib import Path
 from .model import ROOT
-NJ = 22
+NJ = 24
 CORE = ROOT / "firmware" / "core"
 CMD = dict(stand=1, rest=2, walk=3, stop=4, gesture=5, head=6, clear=7, estop=8)
 GESTURES = ["wave", "ayubowan", "nod", "shake", "point", "celebrate", "squat", "dance"]

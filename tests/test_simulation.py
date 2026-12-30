@@ -19,7 +19,7 @@ def test_turns_left_and_right():
 def test_gestures_are_stable():
     from xivix.core import GESTURES
     s = Sim("mini", seed=4); s.stand_up()
-    for g in GESTURES: assert s.ctl.command("gesture", g); s.run(6.2); assert s.ctl.state == "stand" and s.upright, g
+    for g in GESTURES: assert s.ctl.command("gesture", g); s.run(8.2); assert s.ctl.state == "stand" and s.upright, g
 
 
 def test_push_recovery(): s = Sim("mini", seed=5); s.stand_up(); s.push_trunk((.04, .05), .08); s.run(3); assert s.upright and s.ctl.state == "stand"
@@ -37,7 +37,7 @@ def test_one_body_three_scales():
     """The three sizes are the same robot times a scale: every joint position, link and wall."""
     ref = Robot("human")
     for n, k in (("mini", .25), ("junior", .5)):
-        r = Robot(n); assert r.s == k and abs(r.g["height"] - 1.70*k) < 1e-6 and len(r.joints) == 22 and r.mass > 0
+        r = Robot(n); assert r.s == k and abs(r.g["height"] - 1.70*k) < 1e-6 and len(r.joints) == 24 and r.mass > 0
         assert all(abs(r.g[q] - ref.g[q]*k) < 1e-9 for q in ref.g)
         assert all(np.allclose(a.origin, b.origin*k) and (a.lo, a.hi) == (b.lo, b.hi) for a, b in zip(r.joints, ref.joints))
         assert abs(r.gait["step_time"]/ref.gait["step_time"] - k**.5) < 1e-6
@@ -51,7 +51,9 @@ def test_exterior_matches_the_geometry_and_fits():
     for s in SIZES: assert not fit[s]["clashes"] and not fit[s]["clashes_moving"] and min(fit[s]["inside_shell"].values()) > .97
 
 
-def test_ayubowan_hands_meet_in_front_of_the_chest():
+def test_ayubowan_palms_meet_in_front_of_the_chest():
     s = Sim("mini", seed=4); s.stand_up(); s.ctl.command("gesture", "ayubowan"); s.run(2.2); r = s.r; k = r.s
-    T = r.fk({j.name: float(s.d.joint(j.name).qpos[0]) for j in r.joints}); tip = [(T[f"{x}_forearm"] @ [0, 0, -.395*k, 1])[:3] / k for x in "lr"]
-    assert np.linalg.norm(tip[0] - tip[1]) < .07 and all(.50 < t[2] < .64 and t[0] > .3 for t in tip)
+    T = r.fk({j.name: float(s.d.joint(j.name).qpos[0]) for j in r.joints}); L, R = T["l_hand"], T["r_hand"]
+    assert -L[:3, 1] @ -R[:3, 1] > .93                                      # palms parallel, within 20 degrees
+    for z in (-.05, -.16): a, b = ((M @ [0, 0, z*k, 1])[:3] / k for M in (L, R)); assert np.linalg.norm(a - b) < .075 and .42 < a[2] < .65 and a[0] > .28
+    assert -L[2, 2] > .75                                                   # fingers up

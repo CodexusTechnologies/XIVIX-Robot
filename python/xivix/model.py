@@ -103,10 +103,10 @@ class Robot:
 
         CAD, packaging check and simulation all read this table. Joints are driven directly where the motor fits on
         the axis. Elsewhere rods (hip yaw, hip roll, ankle) or a toothed belt (Junior and Human knee) carry the motion,
-        which is what lets all three sizes share the same slim limbs. The elbow motor lies in the forearm and drives by rod. The hip-roll motor sits in the thigh: its rod ends on
+        which is what lets all three sizes share the same slim limbs. The elbow motor lies in the upper arm and the wrist motor in the forearm; both drive by rod. The hip-roll motor sits in the thigh: its rod ends on
         the hip-pitch axis, so swinging the leg does not disturb it."""
         s, g, A, servo = self.s, self.g, self.act, self.sz["bus"] == "servo"
-        ya, ro, hp, kn, an, ap, ar, hd = (A(k) for k in ("hip_yaw", "hip_roll", "hip_pitch", "knee", "ankle_roll", "ankle_pitch", "arm", "head"))
+        ya, ro, hp, kn, an, ap, ar, hd = (A(k) for k in ("hip_yaw", "hip_roll", "hip_pitch", "knee", "ankle_roll", "ankle_pitch", "arm", "head")); wr = A("wrist")
         off = lambda a: a["size"][1] / 2 - a["axis_from_end"]      # axis to body centre
         def env(a, ax, flat=False):
             w, h, d = a["size"]
@@ -120,13 +120,13 @@ class Robot:
             z = -.060*s; pl["apitch"] = ((-.014*s, 0, z - ap["size"][0]/2), *env(ap, "y", True)); z -= ap["size"][0] + .003*s
             pl["aroll"] = ((-.004*s, 0, z - an["size"][1]/2), *env(an, "x"))
             aw, ah, ad = ar["size"]; pl["spitch"] = ((0, .1445*s - ad/2, g["shoulder_height"] - off(ar)), *env(ar, "y"))
-            pl["sroll"] = ((0, off(ar), 0), (ad, ah, aw), None); pl["syaw"] = ((0, g["shoulder_drop_y"], -aw/2 - .0005 - ad/2), *env(ar, "z")); pl["elbow"] = ((0, 0, -.030*s - ah/2), *env(ar, "x"))
+            pl["sroll"] = ((0, off(ar), 0), (ad, ah, aw), None); pl["syaw"] = ((0, g["shoulder_drop_y"], -aw/2 - .0005 - ad/2), *env(ar, "z")); pl["elbow"] = ((-g["shoulder_yaw_x"] - .012*s, 0, -.147*s - ah/2), *env(ar, "x")); pl["wrist"] = ((-.012*s, 0, -.050*s - wr["size"][1]/2), *env(wr, "x"))
             pl["hdyaw"] = ((-off(hd), 0, g["neck_height"] - .066*s - hd["size"][2]/2), *env(hd, "z")); pl["hdpitch"] = ((0, 0, off(hd)), *env(hd, "y"))
         else:
             pl["hpitch"] = ((0, 0, 0), *env(hp, "y")); z = -.058*s; pl["hroll"] = ((.004*s, 0, z - R(ro)), *env(ro, "y")); z -= 2*R(ro) + .001*s; pl["knee"] = ((.004*s, 0, z - R(kn)), *env(kn, "y"))
             z = -.058*s; pl["apitch"] = ((-.012*s, 0, z - R(ap)), *env(ap, "y")); z -= 2*R(ap) + .001*s; pl["aroll"] = ((-.005*s, 0, z - R(an)), *env(an, "y"))
             pl["spitch"] = ((0, .1445*s - ar["size"][2]/2, g["shoulder_height"] - max(0, R(ar) - .040*s)), *env(ar, "y"))
-            pl["sroll"] = ((0, g["shoulder_drop_y"] if R(ar) > .038*s else 0, 0), *env(ar, "x")); pl["syaw"] = ((0, g["shoulder_drop_y"], -R(ar) - .001*s - ar["size"][2]/2), *env(ar, "z")); pl["elbow"] = ((0, 0, -.034*s - R(ar)), *env(ar, "y"))
+            pl["sroll"] = ((0, g["shoulder_drop_y"] if R(ar) > .038*s else 0, 0), *env(ar, "x")); pl["syaw"] = ((0, g["shoulder_drop_y"], -R(ar) - .001*s - ar["size"][2]/2), *env(ar, "z")); pl["elbow"] = ((-g["shoulder_yaw_x"] - .008*s, 0, -max(2*R(ar) + ar["size"][2] + .003*s, .205*s)), *env(ar, "y")); pl["wrist"] = ((-.008*s, 0, -.050*s - R(wr)), *env(wr, "y"))
             pl["hdyaw"] = ((0, 0, g["neck_height"] - .001 - hd["size"][2]/2), *env(hd, "z")); pl["hdpitch"] = ((0, 0, .020*s), *env(hd, "y"))
         return pl
 
@@ -174,11 +174,11 @@ class Robot:
             shell(f"{side}_shoulder", "shoulder_yoke", (0, 0, 0), .06*s, .08*s, .08*s)
             act(f"{side}_arm_a", f"{side}_shoulder_roll_act", "arm", "sroll", sg)
             shell(f"{side}_arm_a", "pauldron", (0, sg*.042*s, -0.030*s), .124*s, .155*s, .20*s)
-            shell(f"{side}_upper_arm", "upper_arm", (-g["shoulder_yaw_x"], 0, -.20*s), .094*s, .104*s, .11*s)
+            shell(f"{side}_upper_arm", "upper_arm", (-g["shoulder_yaw_x"], 0, -.225*s), .096*s, .118*s, .15*s)
             act(f"{side}_arm_a", f"{side}_shoulder_yaw_act", "arm", "syaw", sg)
-            shell(f"{side}_forearm", "forearm", (0, 0, -.115*s), .092*s, .115*s, .19*s)
-            act(f"{side}_forearm", f"{side}_elbow_act", "arm", "elbow")
-            shell(f"{side}_forearm", "hand", (0, 0, -g["forearm"] - g["hand"]*.45), .035*s, .09*s, g["hand"]*.8)
+            shell(f"{side}_forearm", "forearm", (0, 0, -.115*s), .096*s, .118*s, .17*s)
+            act(f"{side}_upper_arm", f"{side}_elbow_act", "arm", "elbow"); act(f"{side}_forearm", f"{side}_wrist_act", "wrist", "wrist")
+            shell(f"{side}_hand", "hand", (0, 0, -g["hand"]*.45), .035*s, .09*s, g["hand"]*.8)
         act("trunk", "head_yaw_act", "head", "hdyaw")
         shell("neck", "neck_ring", (0, 0, .034*s), .09*s, .09*s, .07*s)
         shell("head", "head", (0, 0, .080*s), .155*s, .200*s, .225*s)
@@ -191,7 +191,7 @@ class Robot:
                     "knee": (0, 0, -g["thigh"]), "ankle_pitch": (0, 0, -g["shin"]), "ankle_roll": (0,)*3,
                     "shoulder_pitch": (0, side*g["shoulder_offset_y"], g["shoulder_height"]), "shoulder_roll": (0,)*3,
                     "shoulder_yaw": (g["shoulder_yaw_x"], side*g["shoulder_drop_y"], 0), "elbow": (-g["shoulder_yaw_x"], 0, -g["upper_arm"]),
-                    "head_yaw": (0, 0, g["neck_height"]), "head_pitch": (0, 0, g["neck_to_head"])}[n[2:] if n[1] == "_" else n]
+                    "wrist": (0, 0, -g["forearm"]), "head_yaw": (0, 0, g["neck_height"]), "head_pitch": (0, 0, g["neck_to_head"])}[n[2:] if n[1] == "_" else n]
         self.joints = [Joint(j["name"], j["parent"], j["child"], j["axis"], *np.radians(j["lim"]), j["group"], j["id"],
                              np.array(org(j["name"]), float), A(j["group"]), self.sz["actuators"][j["group"]]) for j in self.cfg["joints"]]
 

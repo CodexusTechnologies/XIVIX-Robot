@@ -9,11 +9,11 @@
 typedef struct { USART_TypeDef *u; DMA_Stream_TypeDef *tx, *rx; uint32_t ch; volatile uint32_t *tx_fcr; uint32_t tx_clr; GPIO_TypeDef *dp; int dn; int first, n; } bus_t;
 static const bus_t B[2] = {
     {USART1, DMA2_Stream7, DMA2_Stream2, 4, &DMA2->HIFCR, 0x3Du << 22, GPIOA, 8, 0, 12},
-    {USART6, DMA2_Stream6, DMA2_Stream1, 5, &DMA2->HIFCR, 0x3Du << 16, GPIOC, 8, 12, 10} };
+    {USART6, DMA2_Stream6, DMA2_Stream1, 5, &DMA2->HIFCR, 0x3Du << 16, GPIOC, 8, 12, 12} };
 static uint8_t txbuf[2][256], rxbuf[2][RXN]; static uint16_t tail[2];
 static uint8_t cur_sent[XV_NJ]; static const xv_config_t *C; static int temp_i; static uint8_t miss[XV_NJ];
 /* +1/-1 so that positive joint angles follow the right-hand rule of config/xivix.yaml; zero offsets come from calibration */
-static const int8_t SIGN[XV_NJ] = {1,1,1,1,1,1, 1,1,-1,-1,-1,1, 1,1,1,1, -1,1,1,-1, 1,1};
+static const int8_t SIGN[XV_NJ] = {1,1,1,1,1,1, 1,1,-1,-1,-1,1, 1,1,1,1, -1,1,1,-1, 1,1, 1,1};
 typedef struct { uint32_t magic; int16_t zero[XV_NJ]; uint16_t crc; } calib_t;
 #define CAL ((const calib_t *)0x08060000u)                /* flash sector 7 */
 static int16_t zero[XV_NJ];

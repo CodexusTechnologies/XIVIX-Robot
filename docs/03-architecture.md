@@ -3,7 +3,7 @@
 ```mermaid
 flowchart LR
   subgraph Robot
-    S[22 joints<br/>IMU, foot force,<br/>current, temperature] <--> M[STM32F446<br/>balance, walking, safety<br/>500 Hz]
+    S[24 joints<br/>IMU, foot force,<br/>current, temperature] <--> M[STM32F446<br/>balance, walking, safety<br/>500 Hz]
     M <-->|UART 921600| E[ESP32-S3<br/>Wi-Fi, BLE, camera, voice]
     X[E-stop loop] -->|hardware| P[Motor power]
     M --> P
@@ -20,7 +20,7 @@ flowchart LR
 |---|---|
 | One parameter file, `config/xivix.yaml` | CAD, URDF, simulators, firmware constants and reports cannot disagree |
 | One exterior for every size, `mechanical/skin.py` | Mini, Junior and Human are the same solids times 0.25, 0.5 and 1. Motors were placed to suit the body, not the other way round |
-| Hip-roll motors in the thighs, ankle motors in the calves, elbow motors in the forearms, driven by rods | Slim limbs, a clean back, less weight at the foot |
+| Hip-roll motors in the thighs, ankle motors in the calves, elbow motors in the upper arms, wrist motors in the forearms, driven by rods | Slim limbs, a clean back, less weight at the foot |
 | Belt or rod reductions in the Junior's legs, 1:1 belts in the Human's | Full-size round modules do not fit on every joint axis inside the shared limbs |
 | Control core in plain C with no hardware access | The same code runs on the STM32, in MuJoCo, in Webots and in the tests |
 | Two processors | Wi-Fi trouble can never delay balance. The STM32 is safe on its own |

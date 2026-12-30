@@ -19,8 +19,8 @@ geometry:            # reference body, taken from the approved concept image
   shoulder_drop_y: 0.040
   shoulder_height: 0.538     # above the hip centre
   shoulder_yaw_x: 0.030      # arm-yaw axis ahead of the arm centre line, so the Mini servo sits centred in the arm
-  upper_arm: 0.276
-  forearm: 0.225
+  upper_arm: 0.318
+  forearm: 0.222
   hand: 0.170
   neck_height: 0.612         # head-yaw axis above the hip centre
   neck_to_head: 0.058        # head-pitch axis above head-yaw origin
@@ -51,6 +51,8 @@ joints:
   - {name: r_elbow,          parent: r_upper_arm, child: r_forearm,  axis: y, lim: [-85, 0],    group: arm,      id: 20}
   - {name: head_yaw,         parent: trunk,      child: neck,        axis: z, lim: [-80, 80],   group: head,     id: 21}
   - {name: head_pitch,       parent: neck,       child: head,        axis: y, lim: [-30, 40],   group: head,     id: 22}
+  - {name: l_wrist,          parent: l_forearm,  child: l_hand,      axis: x, lim: [-60, 80],   group: wrist,    id: 23}
+  - {name: r_wrist,          parent: r_forearm,  child: r_hand,      axis: x, lim: [-80, 60],   group: wrist,    id: 24}
 
 # "RS00 1.5:1" means the motor drives the joint through a 1.5:1 reduction (belt or rods): 1.5 x torque, 1/1.5 speed.
 sizes:
@@ -61,9 +63,10 @@ sizes:
     shell: {density: 1240, frame_factor: 1.30}   # PLA/PETG print
     battery: {cells: 3, voltage: 11.1, capacity_ah: 0.85, mass: 0.075, max_a: 15.0}   # 3S 850 mAh Li-ion polymer, 57x30x21 mm
     electronics: {mass: 0.060, idle_w: 2.6}
-    actuators: {hip_yaw: XL330-M288, hip_roll: XC330-M288, hip_pitch: XL330-M288, knee: XC330-M288, ankle_pitch: XC330-M288, ankle_roll: XL330-M288, arm: XL330-M288, head: XL330-M288}
+    actuators: {hip_yaw: XL330-M288, hip_roll: XC330-M288, hip_pitch: XL330-M288, knee: XC330-M288, ankle_pitch: XC330-M288, ankle_roll: XL330-M288, arm: XL330-M288, head: XL330-M288, wrist: XL330-M288}
     bracket: 0.0020   # bent aluminium sheet
-    balance: {tilt: 0.55, rate: 0.05, step: 0.0, double_support: 0.34}
+    balance: {tilt: 0.33, rate: 0.06, step: 0.0, double_support: 0.34}
+    gait: {crouch: 0.030}
   junior:
     scale: 0.5
     label: XIVIX Junior
@@ -71,7 +74,7 @@ sizes:
     shell: {density: 1010, frame_factor: 1.6}    # PA12 shells on aluminium frame
     battery: {cells: 13, voltage: 46.8, capacity_ah: 4.0, mass: 1.30, max_a: 40.0}
     electronics: {mass: 0.45, idle_w: 12}
-    actuators: {hip_yaw: RS05, hip_roll: "RS05 2.5:1", hip_pitch: RS05, knee: "RS05 3:1", ankle_pitch: "RS05 2.5:1", ankle_roll: "RS05 2:1", arm: RS05, head: RS05}
+    actuators: {hip_yaw: RS05, hip_roll: "RS05 2.5:1", hip_pitch: RS05, knee: "RS05 3:1", ankle_pitch: "RS05 2.5:1", ankle_roll: "RS05 2:1", arm: RS05, head: RS05, wrist: RS05}
     bracket: 0.005
     balance: {tilt: 0.32, rate: 0.07, step: 0.0, double_support: 0.34}
     gait: {crouch: 0.035}
@@ -82,7 +85,7 @@ sizes:
     shell: {density: 600, frame_factor: 2.0}    # carbon-skinned foam sandwich on aluminium frame
     battery: {cells: 13, voltage: 46.8, capacity_ah: 20.0, mass: 6.5, max_a: 120.0}
     electronics: {mass: 1.5, idle_w: 45}
-    actuators: {hip_yaw: RS06, hip_roll: RS04, hip_pitch: RS03, knee: RS04, ankle_pitch: RS04, ankle_roll: RS03, arm: RS00, head: RS05}
+    actuators: {hip_yaw: RS06, hip_roll: RS04, hip_pitch: RS03, knee: RS04, ankle_pitch: RS04, ankle_roll: RS03, arm: RS00, head: RS05, wrist: RS05}
     bracket: 0.010
     balance: {tilt: 0.30, rate: 0.10, step: 0.0, double_support: 0.34}
     gait: {crouch: 0.025, step_height: 0.045}

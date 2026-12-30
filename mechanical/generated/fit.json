@@ -11,7 +11,8 @@
    "l_shoulder_pitch": 0.9908,
    "l_shoulder_roll": 0.9937,
    "l_shoulder_yaw": 0.9892,
-   "l_elbow": 0.9825,
+   "l_elbow": 0.9827,
+   "l_wrist": 0.993,
    "head_yaw": 1.0,
    "head_pitch": 0.9937,
    "brain_board": 0.9986,
@@ -32,7 +33,8 @@
    "l_shoulder_pitch": 0.9855,
    "l_shoulder_roll": 1.0,
    "l_shoulder_yaw": 0.9964,
-   "l_elbow": 0.9771,
+   "l_elbow": 0.9934,
+   "l_wrist": 0.9905,
    "head_yaw": 0.995,
    "head_pitch": 1.0,
    "brain_board": 1.0,
@@ -54,6 +56,7 @@
    "l_shoulder_roll": 1.0,
    "l_shoulder_yaw": 1.0,
    "l_elbow": 1.0,
+   "l_wrist": 1.0,
    "head_yaw": 1.0,
    "head_pitch": 1.0,
    "brain_board": 1.0,
@@ -109,7 +112,7 @@
   "l_hip_roll": {
    "armour_free_deg": [
     -3,
-    21
+    18
    ],
    "limit_deg": [
     -20,
@@ -214,6 +217,16 @@
    "limit_deg": [
     -30,
     40
+   ]
+  },
+  "l_wrist": {
+   "armour_free_deg": [
+    -19,
+    80
+   ],
+   "limit_deg": [
+    -60,
+    80
    ]
   }
  },

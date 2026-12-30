@@ -7,6 +7,7 @@ void xv_app_control(xv_app_t *a, float dt) { xv_hal_read(&a->s); xv_robot_step(&
 
 static int16_t i16(float v) { return (int16_t)lroundf(xv_clamp(v, -32767.f, 32767.f)); }
 static uint16_t u16(float v) { return (uint16_t)lroundf(xv_clamp(v, 0.f, 65535.f)); }
+_Static_assert(XV_WIRE_NJ == XV_NJ && sizeof(xv_telemetry_t) <= XV_LINK_MAX - 4, "telemetry frame");
 static uint8_t percent(const xv_robot_t *r) {
     static const float V[] = {3.10f, 3.45f, 3.60f, 3.70f, 3.80f, 3.95f, 4.15f}, P[] = {0, 8, 25, 45, 60, 80, 100};
     float v = r->vbat_f / (float)r->c->cells;
