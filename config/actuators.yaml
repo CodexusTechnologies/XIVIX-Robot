@@ -1,0 +1,23 @@
+# Actuator catalogue used by the auto-selection sheet and every simulation.
+# stall/rated in N*m, speed in rad/s (no load), size [w, h, d] in m with the output axis along d.
+# RobStride housing sizes and stall currents are estimates: confirm against the maker's STEP files.
+# loss_peak_w is the winding loss at stall torque (servos: stall current x voltage; RobStride: estimate).
+# armature is reflected to the output and is an ENGINEERING ESTIMATE (not published by the makers).
+XL330-M288:
+  {maker: ROBOTIS, bus: servo, voltage: 5.0, stall: 0.52, rated: 0.104, speed: 10.8, stall_a: 1.47, idle_a: 0.017, loss_peak_w: 7.35, mass: 0.018, size: [0.020, 0.034, 0.026], axis_from_end: 0.0095, armature: 0.0012, price_usd: 27.49, src: "robotis.us product page"}
+XC330-M288:
+  {maker: ROBOTIS, bus: servo, voltage: 5.0, stall: 0.93, rated: 0.186, speed: 6.8, stall_a: 1.80, idle_a: 0.017, loss_peak_w: 9.0, mass: 0.023, size: [0.020, 0.034, 0.026], axis_from_end: 0.0095, armature: 0.0014, price_usd: 89.90, src: "robotis.us / robotshop.com product pages"}
+STS3032:
+  {maker: FEETECH, bus: servo, voltage: 6.0, stall: 0.441, rated: 0.147, speed: 11.6, stall_a: 1.20, idle_a: 0.006, loss_peak_w: 7.2, mass: 0.0206, size: [0.012, 0.032, 0.0275], axis_from_end: 0.006, armature: 0.0010, price_usd: 40.00, src: "aifitlab.com / evelta.com product pages"}
+RS05:
+  {maker: RobStride, bus: can, voltage: 48, stall: 5.5, rated: 1.8, speed: 50.3, stall_a: 11, idle_a: 0.04, loss_peak_w: 90, mass: 0.191, size: [0.055, 0.055, 0.042], axis_from_end: 0.0275, armature: 0.0060, price_usd: 0, src: "maker specification via openelab.io"}
+RS00:
+  {maker: RobStride, bus: can, voltage: 48, stall: 14, rated: 5, speed: 33.0, stall_a: 16, idle_a: 0.05, loss_peak_w: 150, mass: 0.310, size: [0.069, 0.069, 0.051], axis_from_end: 0.0345, armature: 0.010, price_usd: 0, src: "maker specification via openelab.io"}
+RS02:
+  {maker: RobStride, bus: can, voltage: 48, stall: 17, rated: 7, speed: 42.9, stall_a: 23, idle_a: 0.05, loss_peak_w: 170, mass: 0.380, size: [0.0785, 0.0785, 0.0455], axis_from_end: 0.0393, armature: 0.0042, price_usd: 0, src: "maker specification via openelab.io"}
+RS06:
+  {maker: RobStride, bus: can, voltage: 48, stall: 36, rated: 11, speed: 50.3, stall_a: 36, idle_a: 0.06, loss_peak_w: 260, mass: 0.621, size: [0.088, 0.088, 0.050], axis_from_end: 0.044, armature: 0.012, price_usd: 0, src: "maker specification via openelab.io"}
+RS03:
+  {maker: RobStride, bus: can, voltage: 48, stall: 60, rated: 21, speed: 20.4, stall_a: 43, idle_a: 0.06, loss_peak_w: 330, mass: 0.900, size: [0.106, 0.106, 0.056], axis_from_end: 0.053, armature: 0.020, price_usd: 0, src: "maker specification via openelab.io"}
+RS04:
+  {maker: RobStride, bus: can, voltage: 48, stall: 120, rated: 35, speed: 20.9, stall_a: 90, idle_a: 0.08, loss_peak_w: 550, mass: 1.420, size: [0.120, 0.120, 0.063], axis_from_end: 0.060, armature: 0.040, price_usd: 0, src: "maker specification via openelab.io"}

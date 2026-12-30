@@ -1,0 +1,9 @@
+:name: XIVIX Brain motion controller
+using sysbus
+mach create "brain"
+machine LoadPlatformDescription @platforms/cpus/stm32f4.repl
+$elf?=@build/mini/xivix.elf
+sysbus LoadELF $elf
+# clocks and pins the generic STM32F4 model cannot know: APB1 timers run at 90 MHz, the e-stop loop is closed
+timer2 Frequency 90000000
+gpioPortC OnGPIO 2 true

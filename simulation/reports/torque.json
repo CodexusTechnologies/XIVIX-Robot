@@ -1,0 +1,257 @@
+{
+ "mini": {
+  "ok": true,
+  "mass_kg": 0.91,
+  "height_m": 0.352,
+  "walk_power_w": 7.2,
+  "battery_wh": 9.4,
+  "runtime_min": 67.0,
+  "fast_speed_cm_s": 9.5,
+  "step_time_s": 0.358,
+  "max_temp_c": 37.1,
+  "joints": {
+   "hip_yaw": {
+    "actuator": "XL330-M288",
+    "p99_nm": 0.062,
+    "rms_nm": 0.023,
+    "stall_nm": 0.52,
+    "rated_nm": 0.104,
+    "peak_margin": 8.33,
+    "thermal_use": 0.22
+   },
+   "hip_roll": {
+    "actuator": "XL330-M288",
+    "p99_nm": 0.234,
+    "rms_nm": 0.1,
+    "stall_nm": 0.52,
+    "rated_nm": 0.104,
+    "peak_margin": 2.22,
+    "thermal_use": 0.96
+   },
+   "hip_pitch": {
+    "actuator": "XL330-M288",
+    "p99_nm": 0.224,
+    "rms_nm": 0.077,
+    "stall_nm": 0.52,
+    "rated_nm": 0.104,
+    "peak_margin": 2.33,
+    "thermal_use": 0.74
+   },
+   "knee": {
+    "actuator": "XC330-M288",
+    "p99_nm": 0.335,
+    "rms_nm": 0.149,
+    "stall_nm": 0.93,
+    "rated_nm": 0.186,
+    "peak_margin": 2.78,
+    "thermal_use": 0.8
+   },
+   "ankle_pitch": {
+    "actuator": "XL330-M288",
+    "p99_nm": 0.244,
+    "rms_nm": 0.095,
+    "stall_nm": 0.52,
+    "rated_nm": 0.104,
+    "peak_margin": 2.13,
+    "thermal_use": 0.92
+   },
+   "ankle_roll": {
+    "actuator": "XL330-M288",
+    "p99_nm": 0.156,
+    "rms_nm": 0.06,
+    "stall_nm": 0.52,
+    "rated_nm": 0.104,
+    "peak_margin": 3.33,
+    "thermal_use": 0.57
+   },
+   "arm": {
+    "actuator": "XL330-M288",
+    "p99_nm": 0.047,
+    "rms_nm": 0.018,
+    "stall_nm": 0.52,
+    "rated_nm": 0.104,
+    "peak_margin": 11.11,
+    "thermal_use": 0.17
+   },
+   "head": {
+    "actuator": "XL330-M288",
+    "p99_nm": 0.005,
+    "rms_nm": 0.0,
+    "stall_nm": 0.52,
+    "rated_nm": 0.104,
+    "peak_margin": 100.0,
+    "thermal_use": 0.0
+   }
+  }
+ },
+ "junior": {
+  "ok": true,
+  "mass_kg": 11.835,
+  "height_m": 0.856,
+  "walk_power_w": 117.0,
+  "battery_wh": 187.2,
+  "runtime_min": 82.0,
+  "fast_speed_cm_s": 15.0,
+  "step_time_s": 0.566,
+  "max_temp_c": 33.4,
+  "joints": {
+   "hip_yaw": {
+    "actuator": "RS05",
+    "p99_nm": 2.64,
+    "rms_nm": 0.73,
+    "stall_nm": 5.5,
+    "rated_nm": 1.8,
+    "peak_margin": 2.08,
+    "thermal_use": 0.41
+   },
+   "hip_roll": {
+    "actuator": "RS00",
+    "p99_nm": 7.0,
+    "rms_nm": 3.314,
+    "stall_nm": 14,
+    "rated_nm": 5,
+    "peak_margin": 2.0,
+    "thermal_use": 0.66
+   },
+   "hip_pitch": {
+    "actuator": "RS00",
+    "p99_nm": 4.06,
+    "rms_nm": 1.553,
+    "stall_nm": 14,
+    "rated_nm": 5,
+    "peak_margin": 3.45,
+    "thermal_use": 0.31
+   },
+   "knee": {
+    "actuator": "RS06",
+    "p99_nm": 9.72,
+    "rms_nm": 4.008,
+    "stall_nm": 36,
+    "rated_nm": 11,
+    "peak_margin": 3.7,
+    "thermal_use": 0.36
+   },
+   "ankle_pitch": {
+    "actuator": "RS02",
+    "p99_nm": 8.5,
+    "rms_nm": 2.727,
+    "stall_nm": 17,
+    "rated_nm": 7,
+    "peak_margin": 2.0,
+    "thermal_use": 0.39
+   },
+   "ankle_roll": {
+    "actuator": "RS00",
+    "p99_nm": 4.76,
+    "rms_nm": 1.789,
+    "stall_nm": 14,
+    "rated_nm": 5,
+    "peak_margin": 2.94,
+    "thermal_use": 0.36
+   },
+   "arm": {
+    "actuator": "RS05",
+    "p99_nm": 0.385,
+    "rms_nm": 0.144,
+    "stall_nm": 5.5,
+    "rated_nm": 1.8,
+    "peak_margin": 14.29,
+    "thermal_use": 0.08
+   },
+   "head": {
+    "actuator": "RS05",
+    "p99_nm": 0.055,
+    "rms_nm": 0.007,
+    "stall_nm": 5.5,
+    "rated_nm": 1.8,
+    "peak_margin": 100.0,
+    "thermal_use": 0.0
+   }
+  }
+ },
+ "human": {
+  "ok": true,
+  "mass_kg": 48.681,
+  "height_m": 1.7,
+  "walk_power_w": 357.9,
+  "battery_wh": 936.0,
+  "runtime_min": 133.0,
+  "fast_speed_cm_s": 21.3,
+  "step_time_s": 0.8,
+  "max_temp_c": 35.0,
+  "joints": {
+   "hip_yaw": {
+    "actuator": "RS06",
+    "p99_nm": 19.44,
+    "rms_nm": 5.743,
+    "stall_nm": 36,
+    "rated_nm": 11,
+    "peak_margin": 1.85,
+    "thermal_use": 0.52
+   },
+   "hip_roll": {
+    "actuator": "RS04",
+    "p99_nm": 58.8,
+    "rms_nm": 28.317,
+    "stall_nm": 120,
+    "rated_nm": 35,
+    "peak_margin": 2.04,
+    "thermal_use": 0.81
+   },
+   "hip_pitch": {
+    "actuator": "RS04",
+    "p99_nm": 34.8,
+    "rms_nm": 16.147,
+    "stall_nm": 120,
+    "rated_nm": 35,
+    "peak_margin": 3.45,
+    "thermal_use": 0.46
+   },
+   "knee": {
+    "actuator": "RS04",
+    "p99_nm": 69.6,
+    "rms_nm": 26.963,
+    "stall_nm": 120,
+    "rated_nm": 35,
+    "peak_margin": 1.72,
+    "thermal_use": 0.77
+   },
+   "ankle_pitch": {
+    "actuator": "RS04",
+    "p99_nm": 57.6,
+    "rms_nm": 21.673,
+    "stall_nm": 120,
+    "rated_nm": 35,
+    "peak_margin": 2.08,
+    "thermal_use": 0.62
+   },
+   "ankle_roll": {
+    "actuator": "RS03",
+    "p99_nm": 37.8,
+    "rms_nm": 12.481,
+    "stall_nm": 60,
+    "rated_nm": 21,
+    "peak_margin": 1.59,
+    "thermal_use": 0.59
+   },
+   "arm": {
+    "actuator": "RS00",
+    "p99_nm": 1.68,
+    "rms_nm": 0.605,
+    "stall_nm": 14,
+    "rated_nm": 5,
+    "peak_margin": 8.33,
+    "thermal_use": 0.12
+   },
+   "head": {
+    "actuator": "RS05",
+    "p99_nm": 0.22,
+    "rms_nm": 0.077,
+    "stall_nm": 5.5,
+    "rated_nm": 1.8,
+    "peak_margin": 25.0,
+    "thermal_use": 0.04
+   }
+  }
+ }
+}

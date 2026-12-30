@@ -1,0 +1,7 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+psycopg[binary,pool]>=3.2
+paho-mqtt>=2.1
+PyJWT>=2.9
+numpy>=1.26
+python-multipart>=0.0.9

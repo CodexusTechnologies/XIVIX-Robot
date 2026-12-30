@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+node_modules/
+dashboard/dist/
+firmware/stm32/deps/
+firmware/.pio/
+cloud/.env
+cloud/secrets/
+simulation/webots/controllers/xivix_controller/xivix_controller
+*.wbproj
+.*.jpg
+*.kicad_prl
+*-backups/
+fp-info-cache
+freerouting.json

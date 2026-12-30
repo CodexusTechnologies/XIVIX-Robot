@@ -1,0 +1,50 @@
+{
+ "mini": {
+  "clashes": [],
+  "inside_shell": {
+   "l_hip_yaw": 1.0,
+   "l_shoulder_pitch": 1.0,
+   "brain_board": 1.0,
+   "battery": 1.0,
+   "l_hip_pitch": 0.864,
+   "l_knee": 0.444,
+   "l_ankle_pitch": 0.444,
+   "l_shoulder_roll": 0.778,
+   "l_shoulder_yaw": 0.97,
+   "l_elbow": 0.556,
+   "head_pitch": 0.997
+  }
+ },
+ "junior": {
+  "clashes": [],
+  "inside_shell": {
+   "l_hip_yaw": 1.0,
+   "l_shoulder_pitch": 0.993,
+   "brain_board": 1.0,
+   "battery": 1.0,
+   "l_hip_pitch": 0.735,
+   "l_knee": 0.265,
+   "l_ankle_pitch": 0.122,
+   "l_shoulder_roll": 1.0,
+   "l_shoulder_yaw": 0.959,
+   "l_elbow": 0.234,
+   "head_pitch": 0.735
+  }
+ },
+ "human": {
+  "clashes": [],
+  "inside_shell": {
+   "l_hip_yaw": 1.0,
+   "l_shoulder_pitch": 1.0,
+   "brain_board": 1.0,
+   "battery": 1.0,
+   "l_hip_pitch": 0.735,
+   "l_knee": 0.122,
+   "l_ankle_pitch": 0.122,
+   "l_shoulder_roll": 1.0,
+   "l_shoulder_yaw": 0.667,
+   "l_elbow": 0.122,
+   "head_pitch": 0.878
+  }
+ }
+}

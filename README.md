@@ -1,33 +1,69 @@
 # XIVIX Robot
-### One Design. Every Size.
 
-<p align="center">
-  <img src="XIVIX%20Robot.png" alt="XIVIX Robot – Humanoid Robotics Platform" width="650"/>
-</p>
+**One design. Every size.** An open humanoid robot platform by Codexus Technologies, designed in Sri Lanka.
 
-<p align="center">
-  <strong>A Scalable Humanoid Robotics Platform</strong><br/>
-  Robotics • Electronics • Embedded Systems • IoT • AI
-</p>
+![XIVIX Mini, Junior and Human, generated from the same parameters](docs/images/xivix_family.png)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Origin-Made%20in%20Sri%20Lanka-orange?style=for-the-badge" alt="Made in Sri Lanka"/>
-  <img src="https://img.shields.io/badge/Project-Humanoid%20Robotics-blue?style=for-the-badge" alt="Humanoid Robotics"/>
-  <img src="https://img.shields.io/badge/Development-In%20Progress-yellow?style=for-the-badge" alt="Development in Progress"/>
-</p>
+One parameter file produces a 35 cm Mini, an 85 cm Junior and a 1.7 m Human: body, motors, simulation and firmware settings. All three walk in simulation with the same control code that runs on the robot's processor.
 
----
+> **Status: designed and tested in simulation. Not built yet.** Have an engineer review the circuit board before you order it. See [project status](docs/14-status.md).
 
-## About XIVIX Robot
+| | Mini | Junior | Human |
+|---|--:|--:|--:|
+| Height | 35 cm | 86 cm | 170 cm |
+| Mass | 0.91 kg | 11.8 kg | 48.7 kg |
+| Joints | 22 | 22 | 22 |
+| Walking time per charge | 67 min | 82 min | 133 min |
+| Randomised walks finished | 10 of 10 | 10 of 10 | 10 of 10 |
 
-**XIVIX Robot** is a scalable humanoid robotics platform designed to bring advanced robotics, intelligent electronics, and connected technologies together in one integrated system.
+![The Mini greets with ayubowan and walks, in simulation](docs/images/xivix_mini_walk.gif)
 
-The vision behind XIVIX is simple:
+## Try it
 
-> **One engineering design. Multiple sizes. Endless possibilities.**
+Watch the robot walk (Python 3.11 or newer and gcc):
 
-Instead of designing an entirely new robot for every application, XIVIX aims to establish a common engineering platform that can be adapted into different sizes and configurations.
+```sh
+pip install -r requirements.txt
+python -m pytest tests
+cd python && python -m xivix.study --quick
+```
 
-From an affordable educational robot to a larger humanoid platform, XIVIX explores how mechanical engineering, electronics, embedded systems, artificial intelligence, and Internet of Things (IoT) technologies can work together.
+Run the cloud and dashboard (Docker):
 
-Designed with the vision of being **Made in Sri Lanka**, XIVIX aims to contribute to local robotics innovation and create opportunities for research, development, and education.
+```sh
+cd cloud && ./setup.sh you@example.com localhost && docker compose up -d --build
+```
+
+Open https://localhost and sign in with the password in `cloud/.env`. Add a robot, download its setup file, and connect a virtual one:
+
+```sh
+cd python && python -m xivix.virtual_robot --config ../robot.json --demo
+```
+
+![Live digital twin in the dashboard](docs/images/dashboard_twin.png)
+
+## What is here
+
+| Folder | Content |
+|---|---|
+| `config/` | The parameters everything is made from |
+| `mechanical/` | FreeCAD master model, STEP, print files, stress and fit checks |
+| `simulation/` | URDF, MuJoCo and Webots models, reports |
+| `electronics/` | Brain board: schematic, layout, Gerbers, parts list, circuit simulation |
+| `firmware/` | Control core in C, STM32 and ESP32-S3 programs |
+| `cloud/` | MQTT broker, API, database |
+| `dashboard/` | Web app with the live twin, in English, Sinhala and Tamil |
+| `ai/` | Voice commands, vision, wear detection |
+| `python/xivix/` | Model, simulator, exporters, virtual robot |
+
+To change the robot, edit `config/xivix.yaml` and run `./regenerate.sh` (needs FreeCAD 1.0).
+
+## Documents
+
+[Requirements](docs/01-requirements.md) · [Comparable robots](docs/02-market.md) · [Architecture](docs/03-architecture.md) · [Scaling and results](docs/04-scaling-and-results.md) · [Joint map](docs/05-joint-map.md) · [MQTT](docs/06-mqtt-spec.md) · [Electronics](docs/07-electronics.md) · [Tests and bring-up](docs/08-test-plan.md) · [Parts cost](docs/09-bom.md) · [Assembly](docs/10-assembly.md) · [User manual](docs/11-user-manual.md) · [Risks](docs/12-risks.md) · [Licences](docs/13-licences.md) · [Status](docs/14-status.md)
+
+## Safety
+
+Lithium batteries burn and motors pinch. Read the [checklist](docs/08-test-plan.md#safety-checklist-before-every-power-up) first and keep the e-stop within reach. This is not a certified toy.
+
+MIT licence. © 2026 Codexus Technologies.

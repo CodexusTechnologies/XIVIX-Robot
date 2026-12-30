@@ -1,0 +1,16 @@
+numpy>=1.26
+scipy>=1.11
+PyYAML>=6
+mujoco>=3.2
+trimesh>=4.4
+fast-simplification>=0.1.9
+networkx>=3
+pillow>=10
+paho-mqtt>=2.1
+scikit-learn>=1.4
+scikit-image>=0.22
+opencv-python-headless>=4.9,<5
+pytest>=8
+# CAD checks only
+gmsh>=4.12
+cadquery>=2.5

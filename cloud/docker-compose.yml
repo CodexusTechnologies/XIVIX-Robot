@@ -1,0 +1,34 @@
+name: xivix
+services:
+  db:
+    image: timescale/timescaledb:2.17.2-pg16
+    environment: {POSTGRES_USER: xivix, POSTGRES_DB: xivix, POSTGRES_PASSWORD: "${DB_PASSWORD:?run ./setup.sh first}"}
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U xivix"], interval: 5s, retries: 20}
+    restart: unless-stopped
+  broker:
+    image: eclipse-mosquitto:2.0.20
+    ports: ["8883:8883"]
+    volumes: ["./broker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro", "./secrets/certs:/mosquitto/certs:ro", "./secrets/broker:/mosquitto/data"]
+    restart: unless-stopped
+  api:
+    build: {context: .., dockerfile: cloud/api/Dockerfile}
+    environment:
+      DATABASE_URL: "postgresql://xivix:${DB_PASSWORD}@db/xivix"
+      JWT_SECRET: "${JWT_SECRET}"
+      ADMIN_EMAIL: "${ADMIN_EMAIL}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD}"
+      MQTT_PASSWORD: "${MQTT_PASSWORD}"
+      MQTT_CA: /certs/ca.crt
+      PUBLIC_MQTT_URI: "mqtts://${PUBLIC_HOST}:8883"
+      PUBLIC_API: "https://${PUBLIC_HOST}"
+    volumes: ["./secrets/certs/ca.crt:/certs/ca.crt:ro", "firmware:/data/firmware"]
+    depends_on: {db: {condition: service_healthy}, broker: {condition: service_started}}
+    restart: unless-stopped
+  web:
+    build: {context: ../dashboard}
+    ports: ["443:443", "80:80"]
+    volumes: ["./secrets/certs:/certs:ro"]
+    depends_on: [api]
+    restart: unless-stopped
+volumes: {db: {}, firmware: {}}

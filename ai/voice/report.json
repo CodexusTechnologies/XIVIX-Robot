@@ -1,0 +1,17 @@
+{
+ "train_clips": 9696,
+ "test_clips": 1362,
+ "accuracy": 0.8920704845814978,
+ "command_recall": 0.8983739837398373,
+ "false_command_rate_at_threshold": 0.06891025641025642,
+ "per_class": {
+  "silence": 1.0,
+  "unknown": 0.7777777777777778,
+  "stand": 0.8944444444444445,
+  "stop": 0.8968253968253969,
+  "walk": 0.9111111111111111,
+  "hello": 0.8968253968253969,
+  "dance": 0.8888888888888888
+ },
+ "note": "synthetic speech, held-out synthetic speakers, evaluated with the C code that runs on the ESP32-S3"
+}
