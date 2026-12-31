@@ -1,0 +1,25 @@
+Item,Qty,USD each,USD,LKR,Source
+"Joint motor RobStride 04: hip roll, knee, ankle pitch",6,255.00,1530.00,512550,maker price listed by dreamingofrobots.com
+"Joint motor RobStride 03: hip pitch, ankle roll",4,225.00,900.00,301500,maker price listed by dreamingofrobots.com
+Joint motor RobStride 06: hip yaw,2,210.00,420.00,140700,maker price listed by dreamingofrobots.com
+"Joint motor RobStride 00: shoulder pitch and roll, arm yaw, elbow",8,125.00,1000.00,335000,maker price listed by dreamingofrobots.com
+"Joint motor RobStride 05: head, wrist",4,110.00,440.00,147400,robstride.com
+Gear or belt reduction 2:1 for a joint motor,4,70.00,280.00,93800,estimate
+Gear or belt reduction 3:1 for a joint motor,2,70.00,140.00,46900,estimate
+Gear or belt reduction 4:1 for a joint motor,4,70.00,280.00,93800,estimate
+Brain board components,1,37.90,37.90,12696,electronics/brain/fabrication/bom.csv
+"Brain board, 6 layers, assembled, share of 5",1,45.00,45.00,15075,estimate
+"Power board: main contactor for the e-stop, pre-charge, fuse, 48 V to 11 V converter",1,190.00,190.00,63650,estimate
+"Battery 13S, 46.8 V 20 Ah, 120 A, with protection board",1,520.00,520.00,174200,estimate
+Charger 54.6 V,1,110.00,110.00,36850,estimate
+"Force sensors, 4 per foot",8,25.00,200.00,67000,estimate
+Camera OV2640 with 24-pin cable,1,5.00,5.00,1675,estimate
+Distance sensor module VL53L1X,1,6.00,6.00,2010,estimate
+"Speaker, LED strip, e-stop button",1,30.00,30.00,10050,estimate
+"Skeleton: machined aluminium links and brackets, set",1,2100.00,2100.00,703500,estimate
+"Skins: carbon over foam, hand laid, 7.8 kg",1,2300.00,2300.00,770500,estimate
+"Bearings, shafts, rods with ball links, set",1,380.00,380.00,127300,estimate
+"Rubber palm pads and TPU hip plates, set",1,45.00,45.00,15075,estimate
+"Motor cables, CAN harness, connectors",1,230.00,230.00,77050,estimate
+"Screws, inserts, thread lock",1,95.00,95.00,31825,estimate
+Total,,,11283.90,3780106,

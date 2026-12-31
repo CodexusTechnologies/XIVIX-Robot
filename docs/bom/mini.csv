@@ -1,0 +1,16 @@
+Item,Qty,USD each,USD,LKR,Source
+"Servo DYNAMIXEL XC330-M288-T: hip roll, knee, ankle pitch",6,89.90,539.40,180699,robotis.us
+"Servo DYNAMIXEL XL330-M288-T: hip yaw, hip pitch, ankle roll, shoulder pitch and roll, arm yaw, elbow, head, wrist",18,27.49,494.82,165765,robotis.us
+Brain board components,1,37.90,37.90,12696,electronics/brain/fabrication/bom.csv
+"Brain board, 6 layers, assembled, share of 5",1,45.00,45.00,15075,estimate
+Battery 3S 850 mAh with protection board,1,14.00,14.00,4690,estimate
+"Force sensors, 4 per foot",8,4.00,32.00,10720,estimate
+Camera OV2640 with 24-pin cable,1,5.00,5.00,1675,estimate
+Distance sensor module VL53L1X,1,6.00,6.00,2010,estimate
+"Speaker, e-stop button, LED strip",1,8.00,8.00,2680,estimate
+"Rods with ball links, pairs",12,3.00,36.00,12060,estimate
+"Knee brackets, 2 mm aluminium",2,5.00,10.00,3350,estimate
+"Screws, idlers, inserts",1,12.00,12.00,4020,estimate
+Cables and connectors,1,12.00,12.00,4020,estimate
+"PETG and PLA, 600 g, with TPU for hip plates and palms",1,15.00,15.00,5025,estimate
+Total,,,1267.12,424485,

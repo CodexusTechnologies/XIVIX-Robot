@@ -1,0 +1,21 @@
+Item,Qty,USD each,USD,LKR,Source
+"Joint motor RobStride 05: hip yaw, hip roll, hip pitch, knee, ankle pitch, ankle roll, shoulder pitch and roll, arm yaw, elbow, head, wrist",24,110.00,2640.00,884400,robstride.com
+Gear or belt reduction 2.5:1 for a joint motor,6,35.00,210.00,70350,estimate
+Gear or belt reduction 2:1 for a joint motor,6,35.00,210.00,70350,estimate
+Gear or belt reduction 3:1 for a joint motor,6,35.00,210.00,70350,estimate
+Brain board components,1,37.90,37.90,12696,electronics/brain/fabrication/bom.csv
+"Brain board, 6 layers, assembled, share of 5",1,45.00,45.00,15075,estimate
+"Power board: main contactor for the e-stop, pre-charge, fuse, 48 V to 11 V converter",1,70.00,70.00,23450,estimate
+"Battery 13S, 46.8 V 4 Ah, 40 A, with protection board",1,130.00,130.00,43550,estimate
+Charger 54.6 V,1,35.00,35.00,11725,estimate
+"Force sensors, 4 per foot",8,8.00,64.00,21440,estimate
+Camera OV2640 with 24-pin cable,1,5.00,5.00,1675,estimate
+Distance sensor module VL53L1X,1,6.00,6.00,2010,estimate
+"Speaker, LED strip, e-stop button",1,20.00,20.00,6700,estimate
+"Skeleton: machined aluminium links and brackets, set",1,420.00,420.00,140700,estimate
+"Skins: PA12, laser-sintered by a print service, 1.6 kg",1,520.00,520.00,174200,estimate
+"Bearings, shafts, rods with ball links, set",1,130.00,130.00,43550,estimate
+"Rubber palm pads and TPU hip plates, set",1,20.00,20.00,6700,estimate
+"Motor cables, CAN harness, connectors",1,80.00,80.00,26800,estimate
+"Screws, inserts, thread lock",1,40.00,40.00,13400,estimate
+Total,,,4892.90,1639121,
