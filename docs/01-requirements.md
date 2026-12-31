@@ -18,12 +18,13 @@ Main uses: greet visitors, perform a gesture on request, walk under remote contr
 | F1 | 24 joints: legs 6+6, arms 5+5 with wrists, head 2 | `tests/test_simulation.py` |
 | F2 | Stand, balance, walk in all directions, turn, stop | simulation, two physics engines |
 | F3 | Eight gestures, all stable on two feet | `test_gestures_are_stable` |
-| F4 | Notice a fall, tuck, go limp | `test_hard_shove_triggers_safe_fall` |
+| F4 | Notice a fall, tuck, go limp, get up again | `test_hard_shove_triggers_safe_fall` |
 | F5 | Remote control and live view over TLS | `cloud/api/tests` |
 | F6 | Keep telemetry while offline and send it later | `test_telemetry_alerts_and_history` |
 | F7 | Voice commands on the robot in English, Sinhala, Tamil | `ai/voice/report.json` |
 | F8 | Firmware updates for both processors, hash-checked, refused while standing | `test_firmware` |
 | F9 | Dashboard in English, Sinhala, Tamil | `dashboard/src/i18n.ts` |
+| F11 | Run, jump, leap, turn in the air, get up, carry a box; each only on sizes that passed 29 of 30 varied trials | `tests/test_athletics.py`, [skills](15-skills.md) |
 | F10 | Warn of joint wear | `ai/maintenance/evaluate.py` |
 
 ## Performance targets
@@ -48,6 +49,7 @@ The Mini is quarter scale, 43 cm, instead of the planned 34 cm. All three sizes 
 - S2. Releasing the e-stop never restarts motion. A person has to clear it and command a stand.
 - S3. The robot stops by itself 1.5 s after the last walk command.
 - S4. Over-current, over-temperature, low battery, lost joint and lost balance sensor all cut motor power.
+- S7. Jumping and running are refused with a low battery, a hot joint or a box in the hands. A fallen robot gets up by itself at most three times; this can be switched off, and never happens after a motor, sensor or battery fault or an e-stop.
 - S5. Rounded shells, no gap that opens and closes on a finger between 4 and 12 mm. Review on the first print.
 - S6. A toy edition must be tested against EN 71 and IEC 62115 by an accredited laboratory before sale. This design has not been tested.
 

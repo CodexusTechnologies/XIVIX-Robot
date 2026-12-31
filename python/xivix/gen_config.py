@@ -1,5 +1,5 @@
 """Generate firmware/core/src/generated/xv_config_<size>.c from the parameter file."""
-import math, sys
+import json, math, sys
 import numpy as np
 from scipy.linalg import solve_discrete_are
 from .model import Robot, ROOT, SIZES, G
@@ -26,7 +26,14 @@ def preview_gains(zc, dt, n, qe=1.0, r=1e-6):
 def arr(v): return "{" + ", ".join(f"{float(x):.8g}f" if ("." in f"{float(x):.8g}" or "e" in f"{float(x):.8g}") else f"{float(x):.8g}.f" for x in v) + "}"
 
 
+def rows(t): return "{" + ", ".join(map(arr, t)) + "}" if t else "{{0}}"
+
+
+SKILLS = ["jump", "leap", "turn180", "turn360", "backflip", "run"]
+
+
 def render(size):
+    fdyn = ROOT / "config/athletics.json"; dyn = json.loads(fdyn.read_text()).get(size, {}) if fdyn.exists() else {}
     r = Robot(size); g, w = r.g, r.gait
     z, x = r.com_nominal()
     dt = w["preview_time"] / w["preview_n"]
@@ -41,6 +48,7 @@ const xv_config_t xv_config_{size} = {{
     .name = "{r.sz['label']}", .scale = {f(r.s)}, .mass = {f(r.mass)},
     .hip_y = {f(g['hip_offset_y'])}, .hip_z = {f(g['hip_height'])}, .thigh = {f(g['thigh'])}, .shin = {f(g['shin'])}, .ankle_h = {f(g['ankle_height'])},
     .foot_l = {f(g['foot_length'])}, .foot_w = {f(g['foot_width'])}, .foot_cx = {f(g['foot_center_x'])},
+    .upper_arm = {f(g['upper_arm'])}, .forearm = {f(g['forearm'])}, .hand = {f(g['hand'])}, .sh_y = {f(g['shoulder_offset_y'])}, .sh_z = {f(g['shoulder_height'])},
     .com_z = {f(z)}, .com_x = {f(x)},
     .step_time = {f(w['step_time'])}, .ds_ratio = {f(w['double_support'])}, .step_height = {f(w['step_height'])}, .crouch = {f(w['crouch'])},
     .foot_sep = {f(w['foot_sep'])}, .max_dx = {f(w['max_step'][0])}, .max_dy = {f(w['max_step'][1])}, .max_dyaw = {f(w['max_step'][2])},
@@ -55,6 +63,10 @@ const xv_config_t xv_config_{size} = {{
     .cells = {b['cells']}, .v_cell_warn = 3.4f, .v_cell_cut = 3.1f, .i_batt_max = {f(b['max_a'])},
     .t_warn = 60.f, .t_trip = 72.f, .bus = {'XV_BUS_CAN' if r.sz['bus'] == 'can' else 'XV_BUS_SERVO'},
     .belt = {arr(dy('belt'))},
+    .skills = {sum(1 << i for i, k in enumerate(SKILLS) if k in dyn.get('approved', []))}u, .run_vmax = {f(dyn.get('run_vmax', 0))},
+    .dyn = {{{', '.join(arr(dyn[k]) if k in dyn else '{0}' for k in SKILLS)}}},
+    .flip = {rows(dyn.get('flip'))}, .t_flip = {f(dyn.get('t_flip', 0))}, .t_touch = {f(dyn.get('t_touch', 0))},
+    .getup = {rows(dyn.get('getup'))}, .roll = {rows(dyn.get('roll'))}, .t_getup = {f(dyn.get('t_getup', 0))}, .up_strength = {f(dyn.get('up_strength', 1))},
 }};
 """
 

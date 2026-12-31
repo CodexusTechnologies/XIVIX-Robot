@@ -21,4 +21,4 @@
 4. Order the boards.
 5. Record real voices.
 
-Open software items: standing up after a fall, signed firmware images, the vendor protocol of the Junior and Human joint modules, a phone app for Bluetooth setup.
+Open software items: signed firmware images, the vendor protocol of the Junior and Human joint modules, a phone app for Bluetooth setup.

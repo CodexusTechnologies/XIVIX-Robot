@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Stress check of the knee bracket (the most loaded printed part) for every size: STEP -> gmsh -> CalculiX.
 
-Load case: the 99th-percentile knee torque from the walking simulation times the 2x design margin, carried by
-the horn holes, plus 2x body weight through the web. The web screw hole face is the fixed support."""
+Load case: a hard landing after a jump. The full stall torque of the knee drive on the horn holes (never less than
+twice the walking torque), plus 11x body weight through the web: the peak seen on one leg when a backflip lands, 8.5x, and a third more. The web screw hole face is the fixed support."""
 import json, re, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np, gmsh
@@ -12,7 +12,7 @@ MAT = {"mini": ("Aluminium 5052-H32 sheet, 2 mm", 70300, .33, 193), "junior": ("
 
 
 def run(size, torque):
-    r = Robot(size); name, E, nu, fy = MAT[size]; tb = r.sz["bracket"]*1000; W = r.mass*9.81*2
+    r = Robot(size); name, E, nu, fy = MAT[size]; tb = r.sz["bracket"]*1000; W = r.mass*9.81*11
     gmsh.initialize(); gmsh.option.setNumber("General.Terminal", 0); gmsh.model.occ.importShapes(str(HERE / f"generated/step/{size}_knee_bracket.step")); gmsh.model.occ.synchronize()
     gmsh.option.setNumber("Mesh.MeshSizeMax", tb*.75); gmsh.option.setNumber("Mesh.MeshSizeMin", tb*.25); gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 14); gmsh.model.mesh.generate(3); gmsh.model.mesh.setOrder(2)
     ids, xyz, _ = gmsh.model.mesh.getNodes(); X = dict(zip(ids, xyz.reshape(-1, 3))); et, en, enn = gmsh.model.mesh.getElements(3); tet = enn[0].reshape(-1, 10)
@@ -36,5 +36,5 @@ def run(size, torque):
 
 
 if __name__ == "__main__":
-    t = json.loads((HERE.parent / "simulation/reports/torque.json").read_text()); out = {s: run(s, 2*t[s]["joints"]["knee"]["p99_nm"]) for s in SIZES}
+    t = json.loads((HERE.parent / "simulation/reports/torque.json").read_text()); out = {s: run(s, max(2*t[s]["joints"]["knee"]["p99_nm"], t[s]["joints"]["knee"]["stall_nm"])) for s in SIZES}
     (HERE / "generated/fem.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))

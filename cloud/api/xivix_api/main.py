@@ -29,9 +29,11 @@ class Login(BaseModel): email: str = Field(max_length=200); password: str = Fiel
 class NewUser(Login): password: str = Field(min_length=10, max_length=200); role: Literal["admin", "operator", "viewer"]
 class NewRobot(BaseModel): name: str = Field(min_length=1, max_length=60); size: Literal["mini", "junior", "human"] = "mini"; edition: Literal["full", "toy"] = "full"; site: str = Field("", max_length=80)
 class Command(BaseModel):
-    cmd: Literal["stand", "rest", "walk", "stop", "gesture", "head", "clear", "estop"]
-    vx: float = Field(0, ge=-1, le=1); vy: float = Field(0, ge=-1, le=1); wz: float = Field(0, ge=-2, le=2)
+    cmd: Literal["stand", "rest", "walk", "stop", "gesture", "head", "clear", "estop", "jump", "run", "getup", "pick", "place", "autoup"]
+    vx: float = Field(0, ge=-1, le=3); vy: float = Field(0, ge=-1, le=1); wz: float = Field(0, ge=-2, le=2)
     yaw: float = Field(0, ge=-1.6, le=1.6); pitch: float = Field(0, ge=-.8, le=.8); name: str = Field("", max_length=30)
+    on: float = Field(1, ge=0, le=1)      # autoup: get up without being asked after a fall
+    width: float = Field(0, ge=0, le=.6); height: float = Field(0, ge=0, le=2)      # box to pick up, m
 class Deploy(BaseModel): robot: str; firmware: int
 
 
@@ -96,8 +98,10 @@ def history(rid: str, minutes: int = 60, points: int = 240, u=viewer):
 @app.post(V + "/robots/{rid}/commands")
 async def command(rid: str, b: Command, u=operator):
     robot(rid)
+    if b.cmd == "jump" and b.name not in ("jump", "leap", "turn180", "turn360", "backflip"): raise HTTPException(422, "Unknown jump.")
+    if b.cmd == "walk" and b.vx > 1: raise HTTPException(422, "Too fast for walking.")
     if b.cmd == "gesture" and not db.one("SELECT 1 FROM motions WHERE name=%s", b.name): raise HTTPException(422, "Unknown motion.")
-    keys = dict(walk=("vx", "vy", "wz"), gesture=("name",), head=("yaw", "pitch")).get(b.cmd, ())
+    keys = dict(walk=("vx", "vy", "wz"), gesture=("name",), head=("yaw", "pitch"), run=("vx", "wz"), jump=("name",), pick=("width", "height"), place=("width", "height"), autoup=("on",)).get(b.cmd, ())
     return await hub.command(rid, dict(cmd=b.cmd, **{k: getattr(b, k) for k in keys}), u["email"])
 
 @app.get(V + "/robots/{rid}/commands")

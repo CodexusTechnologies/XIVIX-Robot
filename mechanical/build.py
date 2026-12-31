@@ -7,7 +7,7 @@ sys.path.insert(0, str(HERE.parent / "python"))
 from xivix.model import Robot, SIZES
 
 
-ACT = dict(hyaw="hip_yaw", hroll="hip_roll", hpitch="hip_pitch", knee="knee", apitch="ankle_pitch", aroll="ankle_roll", spitch="arm", sroll="arm", syaw="arm", elbow="arm", wrist="wrist", hdyaw="head", hdpitch="head")
+ACT = dict(hyaw="hip_yaw", hroll="hip_roll", hpitch="hip_pitch", knee="knee", apitch="ankle_pitch", aroll="ankle_roll", spitch="shoulder", sroll="shoulder", syaw="arm", elbow="elbow", wrist="wrist", hdyaw="head", hdpitch="head")
 
 
 def params():

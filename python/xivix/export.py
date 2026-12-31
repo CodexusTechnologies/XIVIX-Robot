@@ -40,6 +40,16 @@ def urdf(r):
     return "\n".join(o)
 
 
+def shade(m, full):
+    """Give a reduced mesh the surface normals of the full one, so that flat armour stays flat and curves stay smooth."""
+    t = m.triangles; q = (t * .94 + t.mean(1, keepdims=True) * .06).reshape(-1, 3)
+    _, _, i = trimesh.proximity.closest_point(full, q); b = trimesh.triangles.points_to_barycentric(full.triangles[i], q); b = np.clip(np.nan_to_num(b, nan=1/3), 0, 1)
+    nv = (full.vertex_normals[full.faces[i]] * b[..., None]).sum(1); face = np.repeat(m.face_normals, 3, 0); bad = (nv * face).sum(1) < .3; nv[bad] = face[bad]
+    nv /= np.linalg.norm(nv, axis=1, keepdims=True) + 1e-12
+    key = np.c_[np.round(t.reshape(-1, 3), 3), np.round(nv, 2)]; _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
+    return trimesh.Trimesh(t.reshape(-1, 3)[first], inv.reshape(-1, 3), vertex_normals=nv[first], process=False)
+
+
 def glb(r, faces):
     """One GLB with a node per link, posed by the dashboard at runtime."""
     sc = trimesh.Scene(); T = r.fk(); tot = sum(len(trimesh.load(p).faces) for p in (MESH / r.size).glob("*.stl"))
@@ -48,9 +58,9 @@ def glb(r, faces):
             p = MESH / r.size / f"{n}_{c}.stl"
             if not p.exists(): continue
             m = trimesh.load(p); m.merge_vertices(); k = min(.97, faces / tot)
-            if len(m.faces) > 300 and (n, c) != ("trunk", "black"): m = m.simplify_quadric_decimation(percent=1 - k)
+            full = trimesh.graph.smooth_shade(m, angle=math.radians(38))
+            m = shade(m.simplify_quadric_decimation(percent=1 - k), full) if len(m.faces) > 300 and (n, c) != ("trunk", "black") else full
             m.apply_scale(.001)
-            m = trimesh.graph.smooth_shade(m, angle=math.radians(38))
             m.visual = trimesh.visual.TextureVisuals(material=trimesh.visual.material.PBRMaterial(name=c, baseColorFactor=col, metallicFactor=.05, roughnessFactor=.28 if c == "white" else .5, emissiveFactor=(.1, .85, 1) if c == "cyan" else None))
             sc.add_geometry(m, node_name=f"{n}|{c}", geom_name=f"{n}|{c}")
     return sc.export(file_type="glb", include_normals=True)
@@ -105,14 +115,20 @@ DEF XIVIX Robot {{ translation 0 0 {z:.6g} name "XIVIX" controller "xivix_contro
 '''
 
 
+def abilities(n):
+    """What this size passed its tests for; the dashboard offers nothing else."""
+    p = ROOT / "config/athletics.json"; a = json.loads(p.read_text()).get(n, {}) if p.exists() else {}; k = {"mini": .25, "junior": .5, "human": 1}[n]
+    return dict(skills=a.get("approved", []), run_vmax=a.get("run_vmax", 0), run_speed=a.get("run_speed", 0), tote=dict(width=.4*k, height=.86*k) if "carry" in a.get("approved", []) else None)
+
+
 def main():
     sim, web = ROOT / "simulation", ROOT / "dashboard/public/models"; web.mkdir(parents=True, exist_ok=True)
     for d in ("urdf", "mujoco", "webots/worlds"): (sim / d).mkdir(parents=True, exist_ok=True)
     for n in SIZES:
         r = Robot(n); (sim / f"urdf/xivix_{n}.urdf").write_text(urdf(r))
         (sim / f"mujoco/xivix_{n}.xml").write_text(mjcf(r)); (sim / f"webots/worlds/xivix_{n}.wbt").write_text(proto_world(r))
-        b = glb(r, 60000); (web / f"xivix_{n}.glb").write_bytes(b)
-        (web / f"xivix_{n}.json").write_text(json.dumps(dict(size=n, height=round(r.g["height"], 4), hip=round(r.hip_z, 4), mass=round(r.mass, 3), joints=[dict(name=j.name, parent=j.parent, child=j.child, axis=[int(x) for x in AXES[j.axis]], origin=[round(float(x), 6) for x in j.origin], lo=round(j.lo, 4), hi=round(j.hi, 4), stall=j.act["stall"]) for j in r.joints])))
+        b = glb(r, 80000); (web / f"xivix_{n}.glb").write_bytes(b)
+        (web / f"xivix_{n}.json").write_text(json.dumps(dict(size=n, **abilities(n), height=round(r.g["height"], 4), hip=round(r.hip_z, 4), mass=round(r.mass, 3), joints=[dict(name=j.name, parent=j.parent, child=j.child, axis=[int(x) for x in AXES[j.axis]], origin=[round(float(x), 6) for x in j.origin], lo=round(j.lo, 4), hi=round(j.hi, 4), stall=j.act["stall"]) for j in r.joints])))
         print(n, f"mass {r.mass:.3f} kg  glb {len(b)/1e6:.2f} MB")
 
 

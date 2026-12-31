@@ -19,7 +19,7 @@ def g_crouch(r): return r.gait['crouch']
 def _f(v): return " ".join(f"{x:.7g}" for x in np.atleast_1d(v))
 
 
-def mjcf(r: Robot, meshes=False, floor=True):
+def mjcf(r: Robot, meshes=False, floor=True, extra=""):
     s, g = r.s, r.g
     kids = {}
     for j in r.joints: kids.setdefault(j.parent, []).append(j)
@@ -94,15 +94,15 @@ def mjcf(r: Robot, meshes=False, floor=True):
 <worldbody><light pos="{_f((1.5*g['height'], -1.2*g['height'], 3*g['height']))}" dir="-.45 .35 -1" diffuse=".62 .62 .64" specular=".6 .6 .6" castshadow="true"/>
 <light pos="{_f((1.5*g['height'], 2*g['height'], 2*g['height']))}" dir="-.5 -.7 -.7" diffuse=".25 .28 .35" castshadow="false"/>
 {'<geom name="floor" type="plane" size="0 0 1" material="grid" contype="1" conaffinity="2" friction="0.9 0.01 0.0001"/>' if floor else ''}
-{''.join(out)}</worldbody><equality><weld name="stand" body1="trunk" relpose="0 0 {-(r.hip_z - g_crouch(r) + .0005):.7g} 1 0 0 0" solref="0.004 1"/></equality><actuator>{mots}</actuator><sensor>{sens}</sensor></mujoco>"""
+{''.join(out)}{extra}</worldbody><equality><weld name="stand" body1="trunk" relpose="0 0 {-(r.hip_z - g_crouch(r) + .0005):.7g} 1 0 0 0" solref="0.004 1"/></equality><actuator>{mots}</actuator><sensor>{sens}</sensor></mujoco>"""
 
 
 class Sim:
     CTRL_DT = 0.002          # 500 Hz control loop, as on the STM32
 
-    def __init__(self, size="mini", seed=0, noise=True, meshes=False, overrides=None, friction=None, mass_error=0.0, stiffness_error=0.0, tune=None):
+    def __init__(self, size="mini", seed=0, noise=True, meshes=False, overrides=None, friction=None, mass_error=0.0, stiffness_error=0.0, tune=None, extra=""):
         self.r = Robot(size, overrides)
-        self.m = mujoco.MjModel.from_xml_string(mjcf(self.r, meshes))
+        self.m = mujoco.MjModel.from_xml_string(mjcf(self.r, meshes, extra=extra))
         self.d = mujoco.MjData(self.m)
         self.qi, self.vi = (np.array([getattr(self.m.joint(j.name), k)[0] for j in self.r.joints]) for k in ("qposadr", "dofadr"))      # MuJoCo sorts joints by tree, the firmware by id
         self.rng = np.random.default_rng(seed); self.noise = noise

@@ -5,9 +5,9 @@ One development unit of each size. Motor prices are the makers' list prices, Dec
 
 | | Mini | Junior | Human |
 |---|--:|--:|--:|
-| Parts | USD 1,267 | USD 4,893 | USD 11,284 |
-| In rupees | LKR 424,485 | LKR 1,639,121 | LKR 3,780,106 |
-| Share that is an estimate | 15 % | 45 % | 62 % |
+| Parts | USD 1,267 | USD 4,893 | USD 11,344 |
+| In rupees | LKR 424,485 | LKR 1,639,121 | LKR 3,800,206 |
+| Share that is an estimate | 15 % | 45 % | 61 % |
 | Joint motors | 24 | 24 | 24 |
 
 ## XIVIX Mini
@@ -59,8 +59,8 @@ One development unit of each size. Motor prices are the makers' list prices, Dec
 
 | Item | Qty | USD each | USD | LKR | Source |
 |---|--:|--:|--:|--:|---|
-| Joint motor RobStride 04: hip roll, knee, ankle pitch | 6 | 255.00 | 1,530.00 | 512,550 | maker price listed by dreamingofrobots.com |
-| Joint motor RobStride 03: hip pitch, ankle roll | 4 | 225.00 | 900.00 | 301,500 | maker price listed by dreamingofrobots.com |
+| Joint motor RobStride 04: hip roll, hip pitch, knee, ankle pitch | 8 | 255.00 | 2,040.00 | 683,400 | maker price listed by dreamingofrobots.com |
+| Joint motor RobStride 03: ankle roll | 2 | 225.00 | 450.00 | 150,750 | maker price listed by dreamingofrobots.com |
 | Joint motor RobStride 06: hip yaw | 2 | 210.00 | 420.00 | 140,700 | maker price listed by dreamingofrobots.com |
 | Joint motor RobStride 00: shoulder pitch and roll, arm yaw, elbow | 8 | 125.00 | 1,000.00 | 335,000 | maker price listed by dreamingofrobots.com |
 | Joint motor RobStride 05: head, wrist | 4 | 110.00 | 440.00 | 147,400 | robstride.com |
@@ -82,7 +82,7 @@ One development unit of each size. Motor prices are the makers' list prices, Dec
 | Rubber palm pads and TPU hip plates, set | 1 | 45.00 | 45.00 | 15,075 | estimate |
 | Motor cables, CAN harness, connectors | 1 | 230.00 | 230.00 | 77,050 | estimate |
 | Screws, inserts, thread lock | 1 | 95.00 | 95.00 | 31,825 | estimate |
-| **Total** | | | **11,284** | **3,780,106** | |
+| **Total** | | | **11,344** | **3,800,206** | |
 
 ## Notes
 

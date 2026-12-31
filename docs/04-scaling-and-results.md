@@ -9,11 +9,11 @@ Every number here comes from a run of the firmware control core inside a physics
 |---|--:|--:|--:|
 | Scale | 0.25 | 0.5 | 1.0 |
 | Height | 43 cm | 85 cm | 170 cm |
-| Mass (bottom-up) | 0.93 kg | 9.0 kg | 40.4 kg |
+| Mass (bottom-up) | 0.93 kg | 9.0 kg | 41.3 kg |
 | Step time | 0.40 s | 0.57 s | 0.80 s |
-| Mixed walking power | 6.8 W | 93 W | 303 W |
+| Mixed walking power | 6.8 W | 92 W | 285 W |
 | Battery | 9 Wh | 187 Wh | 936 Wh |
-| Walking time per charge | 71 min | 103 min | 158 min |
+| Walking time per charge | 71 min | 103 min | 167 min |
 | Fast walk in the test | 11 cm/s | 15 cm/s | 21 cm/s |
 
 Mass does not follow s³ exactly. The outside scales exactly, but motors and batteries come in fixed sizes and each size uses its own shell material, so the Mini is heavier than the pure rule predicts. That is why the model adds up real parts instead of scaling one number.
@@ -26,13 +26,15 @@ Peak is the 99th-percentile torque over a mixed walk. Margin is stall torque div
 
 | Joint | Actuator | Peak | Stall | Margin | Heat |
 |---|---|--:|--:|--:|--:|
-| hip yaw | XL330-M288 | 0.07 N·m | 0.52 N·m | 7.69 | 0.23 |
-| hip roll | XC330-M288 | 0.24 N·m | 0.93 N·m | 3.85 | 0.74 |
+| hip yaw | XL330-M288 | 0.07 N·m | 0.52 N·m | 7.14 | 0.23 |
+| hip roll | XC330-M288 | 0.24 N·m | 0.93 N·m | 3.85 | 0.73 |
 | hip pitch | XL330-M288 | 0.20 N·m | 0.52 N·m | 2.56 | 0.63 |
 | knee | XC330-M288 | 0.33 N·m | 0.93 N·m | 2.86 | 0.77 |
 | ankle pitch | XC330-M288 | 0.29 N·m | 0.93 N·m | 3.23 | 0.51 |
 | ankle roll | XL330-M288 | 0.08 N·m | 0.52 N·m | 6.25 | 0.37 |
-| arm | XL330-M288 | 0.04 N·m | 0.52 N·m | 14.29 | 0.16 |
+| shoulder | XL330-M288 | 0.04 N·m | 0.52 N·m | 14.29 | 0.16 |
+| elbow | XL330-M288 | 0.01 N·m | 0.52 N·m | 100.0 | 0.02 |
+| arm | XL330-M288 | 0.01 N·m | 0.52 N·m | 100.0 | 0.00 |
 | head | XL330-M288 | 0.01 N·m | 0.52 N·m | 100.0 | 0.00 |
 | wrist | XL330-M288 | 0.01 N·m | 0.52 N·m | 100.0 | 0.00 |
 
@@ -44,13 +46,15 @@ Every joint meets the 2x rule.
 |---|---|--:|--:|--:|--:|
 | hip yaw | RS05 | 1.43 N·m | 5.5 N·m | 3.85 | 0.24 |
 | hip roll | RS05 2.5:1 | 5.36 N·m | 13.75 N·m | 2.56 | 0.55 |
-| hip pitch | RS05 | 2.25 N·m | 5.5 N·m | 2.44 | 0.44 |
-| knee | RS05 3:1 | 7.42 N·m | 16.5 N·m | 2.22 | 0.58 |
+| hip pitch | RS05 | 2.31 N·m | 5.5 N·m | 2.38 | 0.45 |
+| knee | RS05 3:1 | 7.26 N·m | 16.5 N·m | 2.27 | 0.58 |
 | ankle pitch | RS05 2.5:1 | 6.05 N·m | 13.75 N·m | 2.27 | 0.44 |
 | ankle roll | RS05 2:1 | 2.42 N·m | 11.0 N·m | 4.55 | 0.28 |
-| arm | RS05 | 0.44 N·m | 5.5 N·m | 12.5 | 0.18 |
+| shoulder | RS05 3:1 | 0.99 N·m | 16.5 N·m | 16.67 | 0.09 |
+| elbow | RS05 2.5:1 | 0.14 N·m | 13.75 N·m | 100.0 | 0.01 |
+| arm | RS05 2:1 | 0.11 N·m | 11.0 N·m | 100.0 | 0.00 |
 | head | RS05 | 0.06 N·m | 5.5 N·m | 100.0 | 0.00 |
-| wrist | RS05 | 0.06 N·m | 5.5 N·m | 100.0 | 0.00 |
+| wrist | RS05 2:1 | 0.11 N·m | 11.0 N·m | 100.0 | 0.00 |
 
 Every joint meets the 2x rule.
 
@@ -58,15 +62,17 @@ Every joint meets the 2x rule.
 
 | Joint | Actuator | Peak | Stall | Margin | Heat |
 |---|---|--:|--:|--:|--:|
-| hip yaw | RS06 | 17.64 N·m | 36 N·m | 2.04 | 0.48 |
-| hip roll | RS04 | 44.40 N·m | 120 N·m | 2.7 | 0.66 |
-| hip pitch | RS03 | 22.20 N·m | 60 N·m | 2.7 | 0.40 |
-| knee | RS04 | 57.60 N·m | 120 N·m | 2.08 | 0.63 |
-| ankle pitch | RS04 | 55.20 N·m | 120 N·m | 2.17 | 0.58 |
-| ankle roll | RS03 | 19.80 N·m | 60 N·m | 3.03 | 0.38 |
-| arm | RS00 | 2.80 N·m | 14 N·m | 5.0 | 0.36 |
-| head | RS05 | 0.39 N·m | 5.5 N·m | 14.29 | 0.05 |
-| wrist | RS05 | 0.11 N·m | 5.5 N·m | 50.0 | 0.02 |
+| hip yaw | RS06 | 15.12 N·m | 36 N·m | 2.38 | 0.44 |
+| hip roll | RS04 | 49.20 N·m | 120 N·m | 2.44 | 0.68 |
+| hip pitch | RS04 | 24.00 N·m | 120 N·m | 5.0 | 0.25 |
+| knee | RS04 | 54.00 N·m | 120 N·m | 2.22 | 0.60 |
+| ankle pitch | RS04 | 52.80 N·m | 120 N·m | 2.27 | 0.52 |
+| ankle roll | RS03 | 25.20 N·m | 60 N·m | 2.38 | 0.45 |
+| shoulder | RS00 4:1 | 3.36 N·m | 56.0 N·m | 16.67 | 0.08 |
+| elbow | RS00 3:1 | 0.84 N·m | 42.0 N·m | 50.0 | 0.03 |
+| arm | RS00 2:1 | 0.28 N·m | 28.0 N·m | 100.0 | 0.00 |
+| head | RS05 | 0.33 N·m | 5.5 N·m | 16.67 | 0.04 |
+| wrist | RS05 2:1 | 0.11 N·m | 11.0 N·m | 100.0 | 0.01 |
 
 Every joint meets the 2x rule.
 
@@ -76,24 +82,24 @@ Every joint meets the 2x rule.
 |---|--:|--:|--:|
 | MuJoCo: randomised walks finished | 30 of 30 | 30 of 30 | 30 of 30 |
 | Distance per walk | 3.0 m | 3.8 m | 7.5 m |
-| Largest sideways drift | 11 cm | 13 cm | 28 cm |
+| Largest sideways drift | 11 cm | 13 cm | 27 cm |
 | Standing 10 minutes | yes | yes | yes |
 | Pushes survived, standing | 32 of 32 | 32 of 32 | 32 of 32 |
 | Pushes survived, walking | 32 of 32 | 32 of 32 | 32 of 32 |
 | Webots: stand, greet, walk, stop | passed | passed | passed |
-| Webots: distance walked | 2.5 m | 5.0 m | 9.7 m |
+| Webots: distance walked | 2.6 m | 5.0 m | 9.6 m |
 
 Each walk uses different masses (±3 %), servo stiffness (±15 %), floor friction (0.6 to 0.9) and sensor noise. Pushes come from 8 directions at 20, 40, 60 and 80 % of the impulse that would tip a rigid body over the edge of its foot (0.11 N·s for the Mini).
 
 ## Structure
 
-Knee bracket under twice the peak knee torque plus twice the body weight.
+Knee bracket in a hard landing: full stall torque of the knee plus eleven times body weight on one leg.
 
 | | Material | Stress | Yield | Safety factor |
 |---|---|--:|--:|--:|
-| XIVIX Mini | Aluminium 5052-H32 sheet, 2 mm | 22.0 MPa | 193 MPa | 8.77 |
-| XIVIX Junior | Aluminium 6061-T6 | 50.1 MPa | 276 MPa | 5.51 |
-| XIVIX Human | Aluminium 7075-T6 | 47.3 MPa | 503 MPa | 10.64 |
+| XIVIX Mini | Aluminium 5052-H32 sheet, 2 mm | 33.3 MPa | 193 MPa | 5.79 |
+| XIVIX Junior | Aluminium 6061-T6 | 64.6 MPa | 276 MPa | 4.27 |
+| XIVIX Human | Aluminium 7075-T6 | 59.4 MPa | 503 MPa | 8.47 |
 
 Break-test three samples before trusting any bracket.
 
@@ -101,6 +107,6 @@ Break-test three samples before trusting any bracket.
 
 Motors, board and battery were checked against each other standing, walking, swaying and in every gesture: no overlaps in any size. At least 98 % of every motor lies inside the inner wall; the rest is corners that need a local pocket in the shell.
 
-Armour against armour, same poses: sway back: 3.2 cm³ of overlap at full size; arms out: 1.9 cm³ of overlap at full size.
+Armour against armour, same poses: sway back: 1.4 cm³ of overlap at full size; arms out: 1.9 cm³ of overlap at full size.
 
 The three exteriors are the same mesh times the scale. Largest difference found: 0.00 mm at full size.

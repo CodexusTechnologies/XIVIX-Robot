@@ -15,10 +15,16 @@
 | Walk | Hold an arrow. Let go to stop |
 | Gesture | **Motions**, pick one. The robot must be standing |
 | Voice | "Stand up", "walk", "stop", "hello", "dance", or the Sinhala and Tamil words |
+| Run | Switch from **Walk** to **Run**, then hold an arrow. Keep 3 m clear all round and 5 m ahead |
+| Jump | **Jump**, **Leap forward**, **180° jump** or **360° jump**, on the live page or under **Motions** |
+| Carry | Stand the robot 40 cm (Human) in front of the box, press **Pick up box**, walk, press **Put box down** at the next table |
+| Get up | It gets up by itself after a fall, and stops after three tries. To make it wait for you, choose **Wait for me** under **Settings**, then press **Get up** when it is safe |
 | Rest | Press **Stop**, then **Rest**. Hold the robot as it sits down and goes limp |
 | Emergency | Red button on the robot. The one in the dashboard needs a network, so never rely on it alone |
 
-After an emergency stop or a fall: put the robot on its stand, remove the cause, press **Clear fault**, then **Stand**.
+Only skills your size has passed in testing appear. Before running or jumping, clear everyone out of a circle as wide as the robot is tall on every side. If it falls, stay back: it starts to get up at once. Choose **Wait for me** when children or visitors are near.
+
+After an emergency stop, or a fall it cannot get up from: put the robot on its stand, remove the cause, press **Clear fault**, then **Stand**.
 
 ## Lights and messages
 

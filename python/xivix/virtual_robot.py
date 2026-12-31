@@ -6,7 +6,7 @@ import argparse, json, os, queue, ssl, tempfile, time
 import numpy as np
 import paho.mqtt.client as mqtt
 from .sim import Sim
-from .core import GESTURES
+from .core import GESTURES, SKILLS
 
 
 def telemetry(s: Sim, ts=None):
@@ -14,7 +14,7 @@ def telemetry(s: Sim, ts=None):
     pct = float(np.interp(v, [3.10, 3.45, 3.60, 3.70, 3.80, 3.95, 4.15], [0, 8, 25, 45, 60, 80, 100]))
     R = lambda a, n: [round(float(x), n) for x in a]
     return dict(v=1, ts=ts or int(time.time() * 1000), state=s.ctl.state, faults=int(o.faults), bat=int(pct), vbat=round(s.vbat, 2), ibat=round(s.i_bat, 2), rpy=R(r, 3),
-                foot=R([sum(q.force[:4]), sum(q.force[4:])], 1), vx=round(float(np.hypot(*s.d.qvel[:2])), 3) if s.ctl.state == "walk" else 0, steps=0, falls=0, tof=2000, rssi=-52,
+                foot=R([sum(q.force[:4]), sum(q.force[4:])], 1), alt=round(s.ctl.extra[0], 3), hold=int(s.ctl.extra[2] > 0), vx=round(float(np.hypot(*s.d.qvel[:2])), 3) if s.ctl.state in ("walk", "run") else round(s.ctl.extra[1], 3), steps=0, falls=0, tof=2000, rssi=-52,
                 q=R(q.q, 3), load=R(s.tau / s.stall, 2), temp=[int(t) for t in s.temp], drag=R(s.ctl.drag, 3))
 
 
@@ -36,10 +36,15 @@ class Virtual:
         d = json.loads(raw); k = d["cmd"]; ok, why = False, ""
         if k not in ("stop", "estop") and abs(time.time() * 1000 - d["ts"]) > 3000: why = "expired"
         elif k == "walk": ok = self.sim.ctl.command("walk", d["vx"], d["vy"], d["wz"])
+        elif k == "run": ok = self.sim.ctl.command("run", d["vx"], 0, d["wz"])
+        elif k == "jump": ok = d["name"] in SKILLS[:5] and self.sim.ctl.command("jump", d["name"])
+        elif k in ("pick", "place"): ok = self.sim.ctl.command(k, d["width"] / 2, d["height"])
+        elif k == "autoup": ok = self.sim.ctl.command("auto_up", d["on"])
+        elif k == "getup": ok = self.sim.ctl.command("getup")
         elif k == "head": ok = self.sim.ctl.command("head", d["yaw"], d["pitch"])
         elif k == "gesture": ok = d["name"] in GESTURES and self.sim.ctl.command("gesture", d["name"])
         else:
-            if k == "clear": self.sim.put_on_stand()
+            if k == "clear" and self.sim.ctl.state in ("fallen", "fault", "estop") and not self.sim.upright: self.sim.put_on_stand()
             ok = self.sim.ctl.command(k)
         self.c.publish(self.base + "ack", json.dumps(dict(id=d["id"], ok=bool(ok), reason="" if ok else why or "refused")), 1)
 
@@ -60,10 +65,11 @@ class Virtual:
                 nxt = next(plan, None)
                 if nxt is None: plan = iter([(13, "walk"), (40, "stop"), (44, "gesture wave")]); off += el - 10; nxt = next(plan)
             if walking and time.time() - keep > .4: self.sim.ctl.command("walk", 0.06, 0, 0.12); keep = time.time()
-            for _ in range(50): self.sim.step()                       # 100 ms of robot time
+            m = 25 if self.sim.ctl.state in ("jump", "run", "getup") else 50          # 100 ms of robot time, 50 ms in fast motion
+            for _ in range(m): self.sim.step()
             tel = telemetry(self.sim); self.c.publish(self.base + "telemetry", json.dumps(tel), 0)
             if (tel["state"], tel["faults"]) != last: last = (tel["state"], tel["faults"]); self.c.publish(self.base + "event", json.dumps(dict(ts=tel["ts"], type="state", detail=f"{last[0]}:{last[1]}")), 1)
-            n += 1
+            n += m / 50
             if realtime: time.sleep(max(0, t0 + n * .1 - time.time()))
         self.c.publish(self.base + "status", '{"online":false}', 1, True); time.sleep(.3); self.c.loop_stop(); self.c.disconnect(); return n
 

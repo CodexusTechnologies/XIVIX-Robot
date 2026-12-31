@@ -1,6 +1,6 @@
 Item,Qty,USD each,USD,LKR,Source
-"Joint motor RobStride 04: hip roll, knee, ankle pitch",6,255.00,1530.00,512550,maker price listed by dreamingofrobots.com
-"Joint motor RobStride 03: hip pitch, ankle roll",4,225.00,900.00,301500,maker price listed by dreamingofrobots.com
+"Joint motor RobStride 04: hip roll, hip pitch, knee, ankle pitch",8,255.00,2040.00,683400,maker price listed by dreamingofrobots.com
+Joint motor RobStride 03: ankle roll,2,225.00,450.00,150750,maker price listed by dreamingofrobots.com
 Joint motor RobStride 06: hip yaw,2,210.00,420.00,140700,maker price listed by dreamingofrobots.com
 "Joint motor RobStride 00: shoulder pitch and roll, arm yaw, elbow",8,125.00,1000.00,335000,maker price listed by dreamingofrobots.com
 "Joint motor RobStride 05: head, wrist",4,110.00,440.00,147400,robstride.com
@@ -22,4 +22,4 @@ Distance sensor module VL53L1X,1,6.00,6.00,2010,estimate
 "Rubber palm pads and TPU hip plates, set",1,45.00,45.00,15075,estimate
 "Motor cables, CAN harness, connectors",1,230.00,230.00,77050,estimate
 "Screws, inserts, thread lock",1,95.00,95.00,31825,estimate
-Total,,,11283.90,3780106,
+Total,,,11343.90,3800206,

@@ -13,3 +13,4 @@
 | Rods and belts add play | medium | medium | Ball links without slack, belt tensioners, measure play on the first leg |
 | Part supply | medium | medium | Second source per part before ordering |
 | Security breach | low | high | TLS, per-robot accounts, hash-checked updates. Signed firmware is still to do |
+| A jump, backflip or fast get-up breaks a gearbox or hurts someone | medium | high | Drop-rig tests first, tether and mats on the first real tries, clear zone, skills only on sizes that passed, get-up can be switched off |

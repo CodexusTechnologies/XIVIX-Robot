@@ -5,6 +5,12 @@
 
 #define XV_NJ 24
 #define XV_PREVIEW_MAX 96
+#define XV_NP 26                /* parameters per dynamic skill */
+#define XV_FK 72                /* backflip key poses, evenly spaced in time */
+#define XV_GK 7                 /* key poses of the get-up motion */
+#define XV_RK 4                 /* key poses that roll the robot from its back onto its front */
+#define XV_GP 15                /* s, then hip roll, hip pitch, knee, ankle, shoulder pitch, shoulder roll, elbow [rad] per side */
+enum { XV_S_JUMP, XV_S_LEAP, XV_S_TURN180, XV_S_TURN360, XV_S_BACKFLIP, XV_S_RUN, XV_S_COUNT };
 
 enum { XV_L_HIP_YAW, XV_L_HIP_ROLL, XV_L_HIP_PITCH, XV_L_KNEE, XV_L_ANKLE_PITCH, XV_L_ANKLE_ROLL,
        XV_R_HIP_YAW, XV_R_HIP_ROLL, XV_R_HIP_PITCH, XV_R_KNEE, XV_R_ANKLE_PITCH, XV_R_ANKLE_ROLL,
@@ -19,6 +25,7 @@ typedef struct {
     float scale, mass;
     /* geometry [m] */
     float hip_y, hip_z, thigh, shin, ankle_h, foot_l, foot_w, foot_cx;
+    float upper_arm, forearm, hand, sh_y, sh_z;      /* sh: shoulder pitch axis from the trunk origin */
     float com_z, com_x;              /* nominal walking pose */
     /* gait */
     float step_time, ds_ratio, step_height, crouch, foot_sep, max_dx, max_dy, max_dyaw;
@@ -35,6 +42,11 @@ typedef struct {
     float t_warn, t_trip;
     xv_bus_t bus;
     float belt[XV_NJ];          /* motor turns per joint turn; torque and speed above are at the joint */
+    uint32_t skills;            /* bit per dynamic skill that passed its tests on this size */
+    float run_vmax;             /* m/s */
+    float dyn[XV_S_COUNT][XV_NP];
+    float flip[XV_FK][6], t_flip, t_touch;       /* planned body pitch, then hip pitch, knee, ankle pitch, shoulder pitch, elbow [rad]; s in all, s to touchdown */
+    float getup[XV_GK][XV_GP], roll[XV_RK][XV_GP], t_getup, up_strength;    /* up_strength: share of the like-for-like strength of the Human to use; t_getup: s from the last key pose to standing, 0 = this size cannot */
 } xv_config_t;
 
 extern const xv_config_t xv_config_mini, xv_config_junior, xv_config_human;

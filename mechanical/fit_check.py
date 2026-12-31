@@ -64,8 +64,24 @@ def overlap(S, r, q, pairs):
         if v > 1.0: yield a, b, round(v, 1)
 
 
+HINGE = (.094, .118)          # x, z of the hip plates' hinge line in the trunk
+def plate_region(sg):          # same outline as wing() in skin.py
+    p = np.array([(18, -140), (18, -20), (42, 118), (200, 118), (200, -140)], float)[::-1] / 1000
+    if sg < 0: p = (p * [-1, 1])[::-1]
+    return mf.Manifold.extrude(mf.CrossSection([p]), .3).transform(np.array([[0, 0, 1, .014], [1, 0, 0, 0], [0, 1, 0, 0]], float))
+
+
+def plate_opening(S, r, plate, hip):
+    """How far the thigh has to push the hip plate open [deg]."""
+    th = S["l_thigh"].transform(r.fk(dict(l_hip_pitch=math.radians(hip)))["l_thigh"][:3])
+    for a in range(0, 151, 2):
+        c, s = math.cos(math.radians(a)), math.sin(math.radians(a)); x, z = HINGE        # swing forward and up about the hinge
+        if (plate.transform(np.array([[c, 0, -s, x - c*x + s*z], [0, 1, 0, 0], [s, 0, c, z - s*x - c*z]])) ^ th).volume() * 1e6 < 1: return a
+    return None
+
+
 def main():
-    res = {s: packaging(s) for s in SIZES}; S, r = solids(), Robot("human"); D = math.radians
+    res = {s: packaging(s) for s in SIZES}; S, r = solids(), Robot("human"); plate = S["trunk"] ^ plate_region(1); S["trunk"] -= plate_region(1) + plate_region(-1); D = math.radians
     allp = list(combinations(S, 2)); base = {(a, b) for a, b, _ in overlap(S, r, {}, allp)}
     walk = dict(l_hip_pitch=D(-38), l_knee=D(62), l_ankle_pitch=D(-26), r_hip_pitch=D(-8), r_knee=D(24), r_ankle_pitch=D(-16), l_shoulder_pitch=D(12), r_shoulder_pitch=D(-12), l_elbow=D(-20), r_elbow=D(-20), l_shoulder_roll=D(7), r_shoulder_roll=D(-7))
     pose = lambda sp, sr, sy, e: {f"{k}_{n}": D(v) for k, sg in (("l", 1), ("r", -1)) for n, v in (("shoulder_pitch", sp), ("shoulder_roll", sg*sr), ("shoulder_yaw", sg*sy), ("elbow", e))}
@@ -94,6 +110,7 @@ def main():
     for f in (MESH / "human").glob("*.stl"):
         h = trimesh.load(f, process=False).vertices
         for n in ("mini", "junior"): d = max(d, float(np.abs(trimesh.load(MESH / n / f.name, process=False).vertices / Robot(n).s - h).max()))
+    res["hip_plate_opening_deg"] = {str(h): plate_opening(S, r, plate, h) for h in (-30, -45, -60, -75, -90, -105)}; print("hip plate opening", res["hip_plate_opening_deg"])
     res["motion"] = motion; res["range"] = free; res["same_shape_error_mm"] = round(d, 4)
     (HERE / "generated/fit.json").write_text(json.dumps(res, indent=1))
     for s in SIZES: print(s, "clashes:", res[s]["clashes"] or "none", "| moving:", res[s]["clashes_moving"] or "none", "| leg back", res[s]["hip_back_free_deg"], "| least inside:", sorted(res[s]["inside_shell"].items(), key=lambda x: x[1])[:3])

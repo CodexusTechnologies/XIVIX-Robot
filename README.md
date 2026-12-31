@@ -11,10 +11,19 @@ One body, three scales: a 43 cm Mini (1:4), an 85 cm Junior (1:2) and a 1.7 m Hu
 | | Mini | Junior | Human |
 |---|--:|--:|--:|
 | Height | 43 cm | 85 cm | 170 cm |
-| Mass | 0.93 kg | 9.0 kg | 40.4 kg |
+| Mass | 0.93 kg | 9.0 kg | 41.3 kg |
 | Joints | 24 | 24 | 24 |
-| Walking time per charge | 71 min | 103 min | 158 min |
+| Walking time per charge | 71 min | 103 min | 167 min |
 | Randomised walks finished | 30 of 30 | 30 of 30 | 30 of 30 |
+| Carries a box between tables | 100 g | 1 kg | 5 kg |
+| Jumps | yes | also leaps and half turns | also leaps, half turns and a backflip |
+| Runs | no | no | 1.7 m/s |
+| Gets up by itself after a fall | no | no | yes |
+| Parts, development unit | about USD 1,270 | about USD 4,900 | about USD 11,300 |
+
+![The Human size does a backflip, in physics simulation](docs/images/xivix_backflip.gif) ![and runs](docs/images/xivix_run.gif)
+
+What each size can do, how it was tested and where the limits are: [skills](docs/15-skills.md).
 
 ![The Mini greets with ayubowan and walks, in simulation](docs/images/xivix_mini_walk.gif)
 
@@ -26,6 +35,7 @@ Watch the robot walk (Python 3.11 or newer and gcc):
 pip install -r requirements.txt
 python -m pytest tests
 cd python && python -m xivix.study --quick
+python -m xivix.workcell human      # carry a box from one table to another
 ```
 
 Run the cloud and dashboard (Docker):
@@ -60,7 +70,7 @@ To change the robot, edit `config/xivix.yaml` and run `./regenerate.sh` (needs F
 
 ## Documents
 
-[Requirements](docs/01-requirements.md) · [Comparable robots](docs/02-market.md) · [Architecture](docs/03-architecture.md) · [Scaling and results](docs/04-scaling-and-results.md) · [Joint map](docs/05-joint-map.md) · [MQTT](docs/06-mqtt-spec.md) · [Electronics](docs/07-electronics.md) · [Tests and bring-up](docs/08-test-plan.md) · [Parts cost](docs/09-bom.md) · [Assembly](docs/10-assembly.md) · [User manual](docs/11-user-manual.md) · [Risks](docs/12-risks.md) · [Licences](docs/13-licences.md) · [Status](docs/14-status.md)
+[Requirements](docs/01-requirements.md) · [Comparable robots](docs/02-market.md) · [Architecture](docs/03-architecture.md) · [Scaling and results](docs/04-scaling-and-results.md) · [Joint map](docs/05-joint-map.md) · [MQTT](docs/06-mqtt-spec.md) · [Electronics](docs/07-electronics.md) · [Tests and bring-up](docs/08-test-plan.md) · [Parts cost](docs/09-bom.md) · [Assembly](docs/10-assembly.md) · [User manual](docs/11-user-manual.md) · [Risks](docs/12-risks.md) · [Licences](docs/13-licences.md) · [Status](docs/14-status.md) · [Skills](docs/15-skills.md)
 
 ## Safety
 

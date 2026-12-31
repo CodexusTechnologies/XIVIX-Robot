@@ -4,9 +4,10 @@ from pathlib import Path
 from .model import ROOT
 NJ = 24
 CORE = ROOT / "firmware" / "core"
-CMD = dict(stand=1, rest=2, walk=3, stop=4, gesture=5, head=6, clear=7, estop=8)
+CMD = dict(stand=1, rest=2, walk=3, stop=4, gesture=5, head=6, clear=7, estop=8, jump=9, run=10, getup=11, pick=12, place=13, auto_up=14)
+SKILLS = ["jump", "leap", "turn180", "turn360", "backflip", "run"]
 GESTURES = ["wave", "ayubowan", "nod", "shake", "point", "celebrate", "squat", "dance"]
-STATES = ["boot", "calibrating", "ready", "rising", "stand", "walk", "gesture", "lowering", "falling", "fallen", "fault", "estop"]
+STATES = ["boot", "calibrating", "ready", "rising", "stand", "walk", "gesture", "lowering", "falling", "fallen", "fault", "estop", "jump", "run", "getup"]
 
 
 class Sensors(C.Structure):
@@ -18,11 +19,12 @@ class Sensors(C.Structure):
 class Config(C.Structure):
     """Mirror of xv_config_t, used to try tuning values without recompiling."""
     _fields_ = [("name", C.c_char_p), ("scale", C.c_float), ("mass", C.c_float)] + [(n, C.c_float) for n in
-                "hip_y hip_z thigh shin ankle_h foot_l foot_w foot_cx com_z com_x step_time ds_ratio step_height crouch foot_sep max_dx max_dy max_dyaw".split()] + [
+                "hip_y hip_z thigh shin ankle_h foot_l foot_w foot_cx upper_arm forearm hand sh_y sh_z com_z com_x step_time ds_ratio step_height crouch foot_sep max_dx max_dy max_dyaw".split()] + [
                 ("n_preview", C.c_int), ("dt_gait", C.c_float), ("ki", C.c_float), ("kx", C.c_float*3), ("kp", C.c_float*96),
                 ("k_tilt", C.c_float), ("k_rate", C.c_float), ("k_step", C.c_float), ("q_min", C.c_float*NJ), ("q_max", C.c_float*NJ),
                 ("tau_stall", C.c_float*NJ), ("tau_rated", C.c_float*NJ), ("qd_max", C.c_float*NJ), ("v_cell_warn", C.c_float), ("v_cell_cut", C.c_float),
-                ("cells", C.c_int), ("i_batt_max", C.c_float), ("t_warn", C.c_float), ("t_trip", C.c_float), ("bus", C.c_int), ("belt", C.c_float*NJ)]
+                ("cells", C.c_int), ("i_batt_max", C.c_float), ("t_warn", C.c_float), ("t_trip", C.c_float), ("bus", C.c_int), ("belt", C.c_float*NJ),
+                ("skills", C.c_uint32), ("run_vmax", C.c_float), ("dyn", (C.c_float*26)*6), ("flip", (C.c_float*6)*72), ("t_flip", C.c_float), ("t_touch", C.c_float), ("getup", (C.c_float*15)*7), ("roll", (C.c_float*15)*4), ("t_getup", C.c_float), ("up_strength", C.c_float)]
 
 
 class Outputs(C.Structure):
@@ -50,12 +52,18 @@ class Controller:
         L.xv_robot_step.argtypes = [C.c_void_p, C.POINTER(Sensors), C.POINTER(Outputs), C.c_float]
         self.mem = C.create_string_buffer(L.xv_robot_sizeof())
         self.cfg = Config.from_buffer_copy(Config.in_dll(L, f"xv_config_{size}"))
-        for k, v in (tune or {}).items(): setattr(self.cfg, k, v)
+        for k, v in (tune or {}).items():
+            if k == "dyn":
+                for i, p in v.items(): self.cfg.dyn[SKILLS.index(i)][:len(p)] = list(map(float, p)); self.cfg.skills |= 1 << SKILLS.index(i)
+            elif k in ("getup", "roll", "flip"):
+                for i, row in enumerate(v): getattr(self.cfg, k)[i][:] = list(map(float, row))
+            else: setattr(self.cfg, k, v)
         L.xv_robot_init(self.mem, C.byref(self.cfg))
         self.s, self.o = Sensors(), Outputs()
 
     def command(self, name, a=0., b=0., c=0.):
         if name == "gesture" and isinstance(a, str): a = GESTURES.index(a)
+        if name == "jump" and isinstance(a, str): a = SKILLS.index(a)
         return bool(self.lib.xv_robot_command(self.mem, CMD[name], a, b, c))
 
     def step(self, dt):
@@ -63,6 +71,9 @@ class Controller:
 
     @property
     def drag(self): b = (C.c_float*NJ)(); self.lib.xv_robot_get_drag(self.mem, b); return list(b)
+
+    @property
+    def extra(self): b = (C.c_float*4)(); self.lib.xv_robot_get_extra(self.mem, b); return list(b)      # foot height in flight, speed, box phase, felt load
 
     @property
     def state(self): return STATES[self.o.state]

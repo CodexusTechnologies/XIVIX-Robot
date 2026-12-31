@@ -47,6 +47,13 @@ stateDiagram-v2
   stand --> falling
   falling --> fallen
   fallen --> calibrating: clear
+  fallen --> getup: get up
+  ready --> getup: get up, when lying
+  getup --> stand
+  stand --> jump
+  jump --> stand
+  stand --> run
+  run --> stand: stop
   fault --> calibrating: clear
   estop --> calibrating: clear
 ```

@@ -113,7 +113,7 @@ class Robot:
             return {"y": (h, d, w) if flat else (w, d, h), "x": (d, w, h), "z": (h, w, d)}[ax], None if servo else ax
         R = lambda a: a["size"][0] / 2; drum = .058*s; pl = {}
         # pelvis: both yaw motors side by side on the centre line
-        pl["hyaw"] = ((0, ya["size"][0]/2 + .001*s, drum + ya["size"][2]/2), *env(ya, "z"))
+        pl["hyaw"] = ((0, ya["size"][0]/2 + .001*s, (drum if servo else max(drum, math.hypot(R(hp), hp["size"][2]/2) + .0006)) + ya["size"][2]/2), *env(ya, "z"))
         if servo:
             pl["hpitch"] = ((0, 0, -off(hp)), *env(hp, "y")); pl["knee"] = ((0, 0, -g["thigh"] + off(kn)), *env(kn, "y"))
             pl["hroll"] = ((.002*s, 0, -.103*s - ro["size"][1]/2), *env(ro, "x"))
@@ -123,7 +123,7 @@ class Robot:
             pl["sroll"] = ((0, off(ar), 0), (ad, ah, aw), None); pl["syaw"] = ((0, g["shoulder_drop_y"], -aw/2 - .0005 - ad/2), *env(ar, "z")); pl["elbow"] = ((-g["shoulder_yaw_x"] - .012*s, 0, -.147*s - ah/2), *env(ar, "x")); pl["wrist"] = ((-.012*s, 0, -.050*s - wr["size"][1]/2), *env(wr, "x"))
             pl["hdyaw"] = ((-off(hd), 0, g["neck_height"] - .066*s - hd["size"][2]/2), *env(hd, "z")); pl["hdpitch"] = ((0, 0, off(hd)), *env(hd, "y"))
         else:
-            pl["hpitch"] = ((0, 0, 0), *env(hp, "y")); z = -.058*s; pl["hroll"] = ((.004*s, 0, z - R(ro)), *env(ro, "y")); z -= 2*R(ro) + .001*s; pl["knee"] = ((.004*s, 0, z - R(kn)), *env(kn, "y"))
+            pl["hpitch"] = ((0, 0, 0), *env(hp, "y")); z = -max(.058*s, R(hp) + .001*s); pl["hroll"] = ((.004*s, 0, z - R(ro)), *env(ro, "y")); z -= 2*R(ro) + .001*s; pl["knee"] = ((.004*s, 0, z - R(kn)), *env(kn, "y"))
             z = -.058*s; pl["apitch"] = ((-.012*s, 0, z - R(ap)), *env(ap, "y")); z -= 2*R(ap) + .001*s; pl["aroll"] = ((-.005*s, 0, z - R(an)), *env(an, "y"))
             pl["spitch"] = ((0, .1445*s - ar["size"][2]/2, g["shoulder_height"] - max(0, R(ar) - .040*s)), *env(ar, "y"))
             pl["sroll"] = ((0, g["shoulder_drop_y"] if R(ar) > .038*s else 0, 0), *env(ar, "x")); pl["syaw"] = ((0, g["shoulder_drop_y"], -R(ar) - .001*s - ar["size"][2]/2), *env(ar, "z")); pl["elbow"] = ((-g["shoulder_yaw_x"] - .008*s, 0, -max(2*R(ar) + ar["size"][2] + .003*s, .205*s)), *env(ar, "y")); pl["wrist"] = ((-.008*s, 0, -.050*s - R(wr)), *env(wr, "y"))
@@ -158,6 +158,7 @@ class Robot:
         lump("trunk", "electronics", self.sz["electronics"]["mass"], (0.070*s, 0, 0.42*s), (.03*s, .20*s, .22*s))
         for side, sg in (("l", 1), ("r", -1)):
             act("trunk", f"{side}_hip_yaw_act", "hip_yaw", "hyaw", sg)
+            shell("trunk", f"{side}_hip_plate", (.075*s, sg*.085*s, .040*s), .08*s, .02*s, .14*s)
             act(f"{side}_thigh", f"{side}_hip_roll_act", "hip_roll", "hroll")
             shell(f"{side}_hip_a", "hip_yoke_a", (-.03*s, 0, .02*s), .09*s, .12*s, .07*s)
             shell(f"{side}_hip_b", "hip_yoke_b", (0, 0, 0), .10*s, .07*s, .07*s)
@@ -170,14 +171,14 @@ class Robot:
             shell(f"{side}_ankle", "ankle_cross", (0, 0, 0), .07*s, .06*s, .06*s)
             shell(f"{side}_foot", "foot", (g["foot_center_x"], 0, -g["ankle_height"]*.66), g["foot_width"], g["foot_length"], .07*s)
             # arms
-            act("trunk", f"{side}_shoulder_pitch_act", "arm", "spitch", sg)
+            act("trunk", f"{side}_shoulder_pitch_act", "shoulder", "spitch", sg)
             shell(f"{side}_shoulder", "shoulder_yoke", (0, 0, 0), .06*s, .08*s, .08*s)
-            act(f"{side}_arm_a", f"{side}_shoulder_roll_act", "arm", "sroll", sg)
+            act(f"{side}_arm_a", f"{side}_shoulder_roll_act", "shoulder", "sroll", sg)
             shell(f"{side}_arm_a", "pauldron", (0, sg*.042*s, -0.030*s), .124*s, .155*s, .20*s)
             shell(f"{side}_upper_arm", "upper_arm", (-g["shoulder_yaw_x"], 0, -.225*s), .096*s, .118*s, .15*s)
             act(f"{side}_arm_a", f"{side}_shoulder_yaw_act", "arm", "syaw", sg)
             shell(f"{side}_forearm", "forearm", (0, 0, -.115*s), .096*s, .118*s, .17*s)
-            act(f"{side}_upper_arm", f"{side}_elbow_act", "arm", "elbow"); act(f"{side}_forearm", f"{side}_wrist_act", "wrist", "wrist")
+            act(f"{side}_upper_arm", f"{side}_elbow_act", "elbow", "elbow"); act(f"{side}_forearm", f"{side}_wrist_act", "wrist", "wrist")
             shell(f"{side}_hand", "hand", (0, 0, -g["hand"]*.45), .035*s, .09*s, g["hand"]*.8)
         act("trunk", "head_yaw_act", "head", "hdyaw")
         shell("neck", "neck_ring", (0, 0, .034*s), .09*s, .09*s, .07*s)

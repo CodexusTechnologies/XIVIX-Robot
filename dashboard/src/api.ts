@@ -1,4 +1,5 @@
-export type Telemetry = { ts: number; state: string; faults: number; bat: number; vbat: number; ibat: number; rpy: number[]; foot: number[]; vx: number; steps: number; rssi: number; q: number[]; load: number[]; temp: number[] }
+export type Telemetry = { ts: number; state: string; faults: number; bat: number; vbat: number; ibat: number; rpy: number[]; foot: number[]; vx: number; alt?: number; hold?: number; steps: number; rssi: number; q: number[]; load: number[]; temp: number[] }
+export type Skills = { skills: string[]; run_vmax: number; run_speed?: number; tote?: { width: number; height: number } }
 export type Health = { joint: string; health: number; status: 'learning' | 'ok' | 'wear' | 'replace'; score: number; minutes_left: number | null }
 export type Robot = { id: string; name: string; size: 'mini' | 'junior' | 'human'; edition: string; site: string; online: boolean; last_seen: string | null; fw: string | null; last: Telemetry | null; health: Health[] | null; open_alerts?: number }
 export type Alert = { id: number; robot: string; name: string; code: string; severity: string; detail: string; opened: string; closed: string | null; acked_by: string | null }

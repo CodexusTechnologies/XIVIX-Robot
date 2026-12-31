@@ -77,6 +77,10 @@ def test_command_round_trip_and_timeout(stack, bot, tmp_path):
     c.on_message = lambda c, u, m: c.publish(f"xivix/v1/{r}/ack", json.dumps(dict(id=json.loads(m.payload)["id"], ok=True, reason="")), 1); c.subscribe(f"xivix/v1/{r}/cmd"); time.sleep(.3)
     assert stack.admin.post(f"/robots/{r}/commands", json=dict(cmd="gesture", name="ayubowan")).json()["ok"]
     assert stack.admin.post(f"/robots/{r}/commands", json=dict(cmd="gesture", name="nope")).status_code == 422 and stack.admin.post(f"/robots/{r}/commands", json=dict(cmd="walk", vx=9)).status_code == 422
+    got = []; c.on_message = lambda c, u, m: (got.append(json.loads(m.payload)), c.publish(f"xivix/v1/{r}/ack", json.dumps(dict(id=json.loads(m.payload)["id"], ok=True, reason="")), 1))
+    for want in (dict(cmd="jump", name="backflip"), dict(cmd="run", vx=1.5, wz=.1), dict(cmd="pick", width=.4, height=.86), dict(cmd="place", width=.4, height=.86), dict(cmd="autoup", on=0), dict(cmd="getup")):
+        assert stack.admin.post(f"/robots/{r}/commands", json=want).json()["ok"]; assert want.items() <= got[-1].items(), "every value must reach the robot"
+    assert stack.admin.post(f"/robots/{r}/commands", json=dict(cmd="jump", name="moon")).status_code == 422
     c.disconnect()
 
 

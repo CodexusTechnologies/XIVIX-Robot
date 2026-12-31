@@ -26,7 +26,7 @@ void xv_app_telemetry(const xv_app_t *a, xv_telemetry_t *t) {
     t->roll_mrad = i16(r->ahrs.roll * 1000); t->pitch_mrad = i16(r->ahrs.pitch * 1000); t->yaw_mrad = i16(r->ahrs.yaw * 1000);
     t->vbat_mv = u16(s->vbat * 1000); t->ibat_ma = u16(s->ibat * 1000);
     t->force_dn[0] = u16(r->load[0] * 10); t->force_dn[1] = u16(r->load[1] * 10);
-    t->vx_mm_s = r->state == XV_WALK ? i16(r->cmd_f[0] * 1000) : 0; t->steps = r->gait.steps; t->falls = (uint16_t)r->falls; t->tof_mm = u16(s->tof_mm);
+    t->vx_mm_s = r->state == XV_WALK ? i16(r->cmd_f[0] * 1000) : (r->state == XV_JUMP || r->state == XV_RUN ? i16(r->dyn.v0[0] * 1000) : 0); t->alt_mm = r->state == XV_JUMP || r->state == XV_RUN ? u16(r->dyn.alt * 1000) : 0; t->holding = r->hold.ph != XV_H_NONE; t->steps = r->gait.steps; t->falls = (uint16_t)r->falls; t->tof_mm = u16(s->tof_mm);
 }
 static void send(xv_app_t *a, uint8_t type, const void *p, size_t n) {
     uint8_t f[XV_LINK_MAX + 16]; size_t k = xv_link_encode(f, sizeof f, type, a->seq++, p, n);

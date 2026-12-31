@@ -47,7 +47,7 @@ typedef struct {                /* XV_WIRE_NJ joints, 10 Hz to the cloud, 50 Hz 
     uint8_t temp_c[XV_WIRE_NJ]; int8_t drag_pm5[XV_WIRE_NJ];     /* drag in units of 0.5 % of stall */
     int16_t roll_mrad, pitch_mrad, yaw_mrad;
     uint16_t vbat_mv, ibat_ma; uint16_t force_dn[2]; /* per foot, 0.1 N */
-    int16_t vx_mm_s; uint32_t steps; uint16_t falls; uint16_t tof_mm;
+    int16_t vx_mm_s; uint32_t steps; uint16_t falls; uint16_t tof_mm; uint16_t alt_mm; uint8_t holding;    /* feet above the floor; 1 while a box is held */
 } xv_telemetry_t;
 typedef struct { uint8_t cmd; float a, b, c; } xv_command_t;
 #pragma pack(pop)

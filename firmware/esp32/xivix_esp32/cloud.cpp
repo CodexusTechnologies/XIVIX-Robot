@@ -12,15 +12,17 @@
 #include <atomic>
 static Settings *S; static esp_mqtt_client_handle_t mq; static std::atomic<bool> up{false};
 static String base; static QueueHandle_t inbox;
-static const char *STATES[] = {"boot","calibrating","ready","rising","stand","walk","gesture","lowering","falling","fallen","fault","estop"};
+static const char *STATES[] = {"boot","calibrating","ready","rising","stand","walk","gesture","lowering","falling","fallen","fault","estop","jump","run","getup"};
+static const char *JUMPS[] = {"jump","leap","turn180","turn360","backflip"};
+#define N_STATES (sizeof STATES / sizeof *STATES)
 static const char *GEST[] = {"wave","ayubowan","nod","shake","point","celebrate","squat","dance"};
 bool cloudOnline() { return up; }
 static int64_t epochMs() { struct timeval t; gettimeofday(&t, nullptr); return (int64_t)t.tv_sec * 1000 + t.tv_usec / 1000; }
 
 static size_t toJson(const xv_telemetry_t &t, int64_t ts, char *b, size_t cap) {
-  size_t n = snprintf(b, cap, "{\"v\":1,\"ts\":%lld,\"state\":\"%s\",\"faults\":%lu,\"bat\":%u,\"vbat\":%.2f,\"ibat\":%.2f,\"rpy\":[%.3f,%.3f,%.3f],\"foot\":[%.1f,%.1f],\"vx\":%.3f,\"steps\":%lu,\"falls\":%u,\"tof\":%u,\"rssi\":%d",
-    (long long)ts, STATES[t.state < 12 ? t.state : 10], (unsigned long)t.faults, t.battery_pct, t.vbat_mv / 1000.0, t.ibat_ma / 1000.0, t.roll_mrad / 1000.0, t.pitch_mrad / 1000.0, t.yaw_mrad / 1000.0,
-    t.force_dn[0] / 10.0, t.force_dn[1] / 10.0, t.vx_mm_s / 1000.0, (unsigned long)t.steps, t.falls, t.tof_mm, WiFi.RSSI());
+  size_t n = snprintf(b, cap, "{\"v\":1,\"ts\":%lld,\"state\":\"%s\",\"faults\":%lu,\"bat\":%u,\"vbat\":%.2f,\"ibat\":%.2f,\"rpy\":[%.3f,%.3f,%.3f],\"foot\":[%.1f,%.1f],\"vx\":%.3f,\"steps\":%lu,\"falls\":%u,\"tof\":%u,\"alt\":%.3f,\"hold\":%u,\"rssi\":%d",
+    (long long)ts, STATES[t.state < N_STATES ? t.state : 10], (unsigned long)t.faults, t.battery_pct, t.vbat_mv / 1000.0, t.ibat_ma / 1000.0, t.roll_mrad / 1000.0, t.pitch_mrad / 1000.0, t.yaw_mrad / 1000.0,
+    t.force_dn[0] / 10.0, t.force_dn[1] / 10.0, t.vx_mm_s / 1000.0, (unsigned long)t.steps, t.falls, t.tof_mm, t.alt_mm / 1000.0, t.holding, WiFi.RSSI());
   auto arr = [&](const char *k, auto f, const char *fmt) { n += snprintf(b + n, n < cap ? cap - n : 0, ",\"%s\":[", k); for (int i = 0; i < XV_WIRE_NJ; i++) n += snprintf(b + n, n < cap ? cap - n : 0, fmt, f(i), i < XV_WIRE_NJ - 1 ? "," : "]"); };
   arr("q", [&](int i) { return t.q_mrad[i] / 1000.0; }, "%.3f%s"); arr("load", [&](int i) { return t.tau_mnm_s[i] / 1000.0; }, "%.2f%s"); arr("temp", [&](int i) { return (int)t.temp_c[i]; }, "%d%s"); arr("drag", [&](int i) { return t.drag_pm5[i] / 200.0; }, "%.3f%s");
   n += snprintf(b + n, n < cap ? cap - n : 0, "}");
@@ -55,6 +57,11 @@ static void command(const char *txt) {
   else if (c == "walk") ok = linkCommand(3, num(j, "vx"), num(j, "vy"), num(j, "wz"));
   else if (c == "stop") ok = linkCommand(4);
   else if (c == "gesture") { for (int i = 0; i < 8; i++) if (!strcmp(GEST[i], str(j, "name"))) ok = linkCommand(5, i); }
+  else if (c == "jump") { for (int i = 0; i < 5; i++) if (!strcmp(JUMPS[i], str(j, "name"))) ok = linkCommand(9, i); }
+  else if (c == "run") ok = linkCommand(10, num(j, "vx"), 0, num(j, "wz"));
+  else if (c == "getup") ok = linkCommand(11);
+  else if (c == "autoup") ok = linkCommand(14, num(j, "on"));
+  else if (c == "pick") ok = linkCommand(12, num(j, "width") / 2, num(j, "height")); else if (c == "place") ok = linkCommand(13, num(j, "width") / 2, num(j, "height"));
   else if (c == "head") ok = linkCommand(6, num(j, "yaw"), num(j, "pitch"));
   else if (c == "clear") ok = linkCommand(7); else if (c == "estop") ok = linkCommand(8);
   else why = "unknown";
@@ -95,7 +102,7 @@ static bool ota(const char *txt) {
     mem.p = img; mem.n = n; bool ok = k == n && sha == o && linkFlashStm32(mem, n); free(img); return ok;
   }
   if (target != "esp32") return false;
-  xv_telemetry_t t; if (linkTelemetry(t) && t.state != 2 && t.state < 9) return false;
+  xv_telemetry_t t; if (linkTelemetry(t) && t.state != 2 && t.state != 9 && t.state != 10 && t.state != 11) return false;
   HTTPClient h; NetworkClientSecure net; if (!get(h, net, path)) return false;
   size_t n = h.getSize(); if (!Update.begin(n)) return false;
   HashStream hs(h.getStream()); uint8_t b[1024]; size_t at = 0;
@@ -124,8 +131,8 @@ void cloudLoop() {
   }
   xv_telemetry_t t; static char js[1600]; uint32_t now = millis();
   if (!linkTelemetry(t)) return;
-  if (t.state != last || t.faults != lastF) { char d[48]; snprintf(d, sizeof d, "%s:%lu", STATES[t.state < 12 ? t.state : 10], (unsigned long)t.faults); cloudEvent("state", d); last = t.state; lastF = t.faults; }
-  if (up && now - tPub >= TELEMETRY_MS) {
+  if (t.state != last || t.faults != lastF) { char d[48]; snprintf(d, sizeof d, "%s:%lu", STATES[t.state < N_STATES ? t.state : 10], (unsigned long)t.faults); cloudEvent("state", d); last = t.state; lastF = t.faults; }
+  if (up && now - tPub >= (t.state >= 12 ? TELEMETRY_MS / 2 : TELEMETRY_MS)) {
     tPub = now; if (toJson(t, epochMs(), js, sizeof js)) esp_mqtt_client_publish(mq, (base + "telemetry").c_str(), js, 0, 0, 0);
     if (count) {                                   // replay two stored frames per live frame, oldest first
       for (int k = 0; k < 2 && count; k++) { int i = (head - count + OFFLINE_FRAMES) % OFFLINE_FRAMES; if (!toJson(ring[i], rts[i], js, sizeof js) || esp_mqtt_client_enqueue(mq, (base + "backlog").c_str(), js, 0, 1, 0, true) < 0) break; count--; }

@@ -48,7 +48,7 @@
   "inside_shell": {
    "l_hip_yaw": 1.0,
    "l_hip_roll": 1.0,
-   "l_hip_pitch": 1.0,
+   "l_hip_pitch": 0.9859,
    "l_knee": 1.0,
    "l_ankle_pitch": 1.0,
    "l_ankle_roll": 1.0,
@@ -65,6 +65,14 @@
   "clashes_moving": {},
   "hip_back_free_deg": 40
  },
+ "hip_plate_opening_deg": {
+  "-30": 0,
+  "-45": 0,
+  "-60": 86,
+  "-75": 114,
+  "-90": 150,
+  "-105": null
+ },
  "motion": {
   "straight": [],
   "stand": [],
@@ -74,7 +82,7 @@
    {
     "a": "l_thigh",
     "b": "trunk",
-    "cm3": 3.2
+    "cm3": 1.4
    }
   ],
   "arms_out": [
@@ -102,11 +110,11 @@
   "l_hip_yaw": {
    "armour_free_deg": [
     -34,
-    40
+    34
    ],
    "limit_deg": [
-    -40,
-    40
+    -34,
+    34
    ]
   },
   "l_hip_roll": {
@@ -121,11 +129,11 @@
   },
   "l_hip_pitch": {
    "armour_free_deg": [
-    -45,
+    -84,
     40
    ],
    "limit_deg": [
-    -75,
+    -105,
     40
    ]
   },
@@ -176,7 +184,7 @@
    ],
    "limit_deg": [
     -3,
-    70
+    62
    ]
   },
   "l_shoulder_yaw": {
@@ -225,7 +233,7 @@
     80
    ],
    "limit_deg": [
-    -60,
+    -20,
     80
    ]
   }

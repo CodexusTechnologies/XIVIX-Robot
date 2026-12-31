@@ -2,31 +2,31 @@
  "mini": {
   "material": "Aluminium 5052-H32 sheet, 2 mm",
   "elements": 6644,
-  "torque_nm": 0.652,
-  "axial_n": 18.2,
-  "stress_mpa": 20.9,
+  "torque_nm": 0.93,
+  "axial_n": 99.9,
+  "stress_mpa": 33.3,
   "yield_mpa": 193,
-  "safety": 9.24,
+  "safety": 5.79,
   "deflection_mm": 0.002
  },
  "junior": {
   "material": "Aluminium 6061-T6",
   "elements": 5556,
-  "torque_nm": 14.85,
-  "axial_n": 176.4,
-  "stress_mpa": 50.1,
+  "torque_nm": 16.5,
+  "axial_n": 967.8,
+  "stress_mpa": 64.6,
   "yield_mpa": 276,
-  "safety": 5.51,
-  "deflection_mm": 0.008
+  "safety": 4.27,
+  "deflection_mm": 0.009
  },
  "human": {
   "material": "Aluminium 7075-T6",
   "elements": 5565,
-  "torque_nm": 115.2,
-  "axial_n": 792.5,
-  "stress_mpa": 47.3,
+  "torque_nm": 120,
+  "axial_n": 4456.4,
+  "stress_mpa": 59.4,
   "yield_mpa": 503,
-  "safety": 10.64,
-  "deflection_mm": 0.015
+  "safety": 8.47,
+  "deflection_mm": 0.016
  }
 }

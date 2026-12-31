@@ -1,0 +1,173 @@
+{
+ "mini": {
+  "jump": {
+   "passed": 30,
+   "trials": 30,
+   "clear": 0.046,
+   "air": 0.105,
+   "dx": 0.006,
+   "yaw": 5.872,
+   "hit": 3.455,
+   "rot": -0.013,
+   "amps": 4.367,
+   "worst_amps": 4.7
+  },
+  "carry": {
+   "passed": 10,
+   "trials": 10,
+   "t": 105.254,
+   "worst_amps": 0.0
+  }
+ },
+ "junior": {
+  "jump": {
+   "passed": 30,
+   "trials": 30,
+   "clear": 0.273,
+   "air": 0.3,
+   "dx": 0.055,
+   "yaw": -1.272,
+   "hit": 9.404,
+   "rot": -0.481,
+   "amps": 17.78,
+   "worst_amps": 18.2
+  },
+  "leap": {
+   "passed": 30,
+   "trials": 30,
+   "clear": 0.282,
+   "air": 0.302,
+   "dx": 0.206,
+   "yaw": 1.087,
+   "hit": 9.934,
+   "rot": -0.307,
+   "amps": 17.775,
+   "worst_amps": 17.8
+  },
+  "turn180": {
+   "passed": 30,
+   "trials": 30,
+   "clear": 0.26,
+   "air": 0.289,
+   "dx": 0.548,
+   "yaw": 171.582,
+   "hit": 10.293,
+   "rot": 3.473,
+   "amps": 17.86,
+   "worst_amps": 18.3
+  },
+  "run": {
+   "passed": 23,
+   "trials": 30,
+   "v": 0.822,
+   "top_speed": 0.993,
+   "air": 0.214,
+   "amps": 18.483,
+   "worst_amps": 20.7
+  },
+  "carry": {
+   "passed": 10,
+   "trials": 10,
+   "t": 176.97,
+   "worst_amps": 0.0
+  }
+ },
+ "human": {
+  "jump": {
+   "passed": 30,
+   "trials": 30,
+   "clear": 0.315,
+   "air": 0.477,
+   "dx": -0.072,
+   "yaw": 5.137,
+   "hit": 7.265,
+   "rot": -0.291,
+   "amps": 74.85,
+   "worst_amps": 77.3
+  },
+  "leap": {
+   "passed": 30,
+   "trials": 30,
+   "clear": 0.334,
+   "air": 0.48,
+   "dx": 0.352,
+   "yaw": 20.487,
+   "hit": 7.462,
+   "rot": -0.862,
+   "amps": 68.13,
+   "worst_amps": 75.5
+  },
+  "turn180": {
+   "passed": 30,
+   "trials": 30,
+   "clear": 0.277,
+   "air": 0.445,
+   "dx": 0.22,
+   "yaw": 170.067,
+   "hit": 7.428,
+   "rot": 17.901,
+   "amps": 86.902,
+   "worst_amps": 87.5
+  },
+  "turn360": {
+   "passed": 13,
+   "trials": 30,
+   "clear": 0.323,
+   "air": 0.467,
+   "dx": -0.03,
+   "yaw": 361.455,
+   "hit": 8.534,
+   "rot": -48.549,
+   "amps": 90.122,
+   "worst_amps": 92.4
+  },
+  "backflip": {
+   "passed": 30,
+   "trials": 30,
+   "clear": 1.573,
+   "air": 0.473,
+   "dx": -0.86,
+   "yaw": -24.566,
+   "hit": 15.532,
+   "rot": -360.212,
+   "amps": 102.054,
+   "worst_amps": 103.5
+  },
+  "run": {
+   "passed": 29,
+   "trials": 30,
+   "v": 1.447,
+   "top_speed": 1.683,
+   "air": 0.209,
+   "amps": 64.957,
+   "worst_amps": 82.5
+  },
+  "getup": {
+   "passed": 27,
+   "trials": 30,
+   "t": 5.815,
+   "amps": 78.566,
+   "worst_amps": 90.6
+  },
+  "getup_back": {
+   "passed": 28,
+   "trials": 30,
+   "t": 7.702,
+   "amps": 78.416,
+   "worst_amps": 92.2
+  },
+  "recover": {
+   "passed": 30,
+   "trials": 30,
+   "t": 5.728,
+   "falls": 1.033,
+   "worst_amps": 0.0
+  },
+  "carry": {
+   "passed": 10,
+   "trials": 10,
+   "t": 256.472,
+   "worst_amps": 0.0
+  }
+ }
+}

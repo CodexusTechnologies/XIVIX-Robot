@@ -128,14 +128,19 @@ def build():
     P = [(-76, octo(84, 53, -50, .6, .6, .3, .3, 12)), (-50, octo(140, 72, -72, .5, .6, .34, .3, 16)), (0, octo(238, 90, -94, .44, .56, .38, .32, 18)), (46, octo(286, 97, -106, .44, .54, .38, .34, 18)), (90, octo(270, 95, -104, .46, .56, .34, .33, 18)), (130, octo(248, 92, -97, .5, .6, .32, .3, 18)), (166, octo(224, 86, -90, .52, .6, .32, .3, 18))]
     pel = soften(loft(P), 5, [-76, 166]); pel_in = loft(P, WALL, WALL, 2)
     # leg openings: straight high-cut lines from the hip to the crotch
-    legs = [prism([(sg*13, -140), (sg*14, -86), (sg*17, -64), (sg*42, -44), (sg*112, 24), (sg*168, 48), (sg*260, 50), (sg*260, -140)], "x", -300, 300) for sg in (1, -1)]
+    legs = [prism([(sg*7, -140), (sg*8, -86), (sg*12, -64), (sg*42, -44), (sg*112, 24), (sg*168, 48), (sg*260, 50), (sg*260, -140)], "x", -300, 300) for sg in (1, -1)]
     pel = cut(pel, pel_in, *legs)
     B = [(z, inset(p, -7)) for z, p in P[1:]]
     belt = loft(B, 0, 0, -3).cut(loft([(z, inset(p, 1)) for z, p in P[1:]], 0, -1, 3))
     vee = prism([(-300, 190), (300, 190), (300, 60), (150, 46), (52, -2), (34, -10), (-34, -10), (-52, -2), (-150, 46), (-300, 60)], "x", 0, 300)
     vee = cut(vee, prism([(-300, 60), (300, 60), (300, 190), (-300, 190)], "x", 0, 300).cut(prism([(-300, 60), (300, 60), (300, 76), (150, 76), (92, 112), (-92, 112), (-150, 76), (-300, 76)], "x", 0, 300)))
     belt = cut(belt.common(vee), *legs)
-    part("trunk", "pelvis", fuse(pel, belt)); ENV["trunk"] += [pel_in, cyl("z", 0, 0, 180, 84, 34)]
+    # the front corners of the hip armour are loose plates, hinged along their top edge with a light spring: the thigh
+    # pushes them open when the leg comes up past 45 degrees, as in a deep squat, and they fall shut again
+    whole = fuse(pel, belt); wing = lambda sg, g: prism([(sg*(18 + g), -140), (sg*(18 + g), -20), (sg*(42 + g), 118 - g), (sg*200, 118 - g), (sg*200, -140)], "x", 14 + g, 300)
+    part("trunk", "pelvis", cut(whole, wing(1, 0), wing(-1, 0)))
+    for side, sg in (("l", 1), ("r", -1)): part("trunk", f"{side}_hip_plate", whole.common(wing(sg, 2.2)))
+    ENV["trunk"] += [pel_in, cyl("z", 0, 0, 180, 84, 34)]
 
     # ================================================================ legs
     def leg(side, sg):
